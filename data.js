@@ -363,7 +363,7 @@ Pille danach|Verhütung,schwanger,Apotheke,vergessen,Sex
 Wingman|flirten,helfen,Freund,Bar,ansprechen
 Paartherapie|Beziehung,reden,Couch,streiten,retten`;
 
-const MIME = `Kontaktlinsen einsetzen;Luftgitarre spielen;Selfie am Abgrund;Mit dem Hund Gassi gehen;Zu enge Jeans anziehen;Eine Mücke jagen;Betrunken die Haustür aufschließen;Im Fahrstuhl feststecken;Ein IKEA-Regal aufbauen;Heimlich pupsen;Auf Glatteis laufen;Eine Spinne entdecken;Pizza in der Luft drehen;Kellner mit vollem Tablett;Beim Zahnarzt sitzen;Türsteher;Ein Baby wickeln;Aus einem Flugzeug springen;Tauziehen;Jemanden wiederbeleben;Zu scharf gegessen;Hula-Hoop;Schwiegereltern begrüßen;Marionette;Auf dem Laufband stolpern;Einen Korken nicht rausbekommen;Seekrank auf einem Boot;Dirigent;Geister beschwören;Auf Lego treten;Sumoringer;Zwiebeln schneiden;Verschlafen;Pinguin;Handy ins Klo gefallen;Bogenschießen;In der U-Bahn einschlafen;Zu früh geklatscht;Yoga im Park;Einparken nach Gehör;Kater am Morgen;Skifahren;Schlangenbeschwörer;Bobfahren;Wäsche aufhängen;Gegen eine Glastür laufen;Heiratsantrag;Oma am Smartphone;Unsichtbare Wand;Roboter ohne Akku;Auf ein Pferd steigen;Beine mit Wachs enthaaren;Durch Laser schleichen;Ketchup aus der Flasche klopfen;Stille Post;Affe im Zoo;Nackt aus der Dusche rennen;Popcorn im Kino teilen;DJ;Straßenmusiker;Tango tanzen;Kaugummi im Haar;Fallschirm geht nicht auf;Zombie;Torwart beim Elfmeter;Barista;Gewichtheben;Im Regen auf den Bus warten;Vogel füttern und angegriffen werden;Flugbegleiter bei der Sicherheitseinweisung;Im Bett auf dem Handy gegen das Gesicht;Schnürsenkel im Aufzug eingeklemmt;Paket ohne Schere öffnen;Einen Kaugummi unter dem Schuh haben;Mit Stäbchen kämpfen;Heimlich im Unterricht schlafen;Eine Wespe am Kuchen;Barfuß über heißen Sand;Tür mit falschem Schlüssel;Fotograf beim Klassenfoto;Rückwärts einparken mit Beifahrer;Auf der Tanzfläche allein;Angler mit riesigem Fisch;Koffer viel zu voll;Ersten Schluck heißen Kaffee trinken;Marionettenspieler;Schlecht getarnter Spion;Zahnseide benutzen;Ein Zelt im Sturm aufbauen;Oma am Steuer;Krabbe am Strand;Wein verkosten und ausspucken;Statue im Museum;Boxer in der letzten Runde;Auf dem Sofa verschüttete Chips suchen;Den Bus verpassen;Jongleur;Eiskunstläufer;Eis tropft auf die Hose;Mit dem Staubsauger tanzen;Gegen einen Automaten treten;Schlafwandeln;Betrunken Pizza bestellen;Einen Ohrwurm loswerden;Känguru mit Baby;Klettern ohne Seil;Schwerelos im Weltall;Hai entdecken beim Schwimmen;Beim Lügen ertappt;Bergsteiger am Gipfel;Friseur bei der Arbeit;Taschendieb;Schwertschlucker;Auf Zehenspitzen heimkommen;Einen Hund baden;Die Rechnung im Restaurant sehen;Ein Geschenk nicht mögen;Müll rausbringen im Schlafanzug;Im Fitnessstudio angeben;Hypnotiseur;Auf dem Karussell schlecht werden;Regenschirm klappt um;Sich im Spiegel üben;Golfspieler trifft nicht;Handtuch rutscht;Zu lange Umarmung;Rapper;Opernsängerin;Eine Glühbirne wechseln;Aus Versehen geliked;Eine Schlange häutet sich;Bienen auf der Flucht;Kind will an der Kasse Süßes;Lehrer mit Kreide;Bodyguard;Koch mit Zwiebeln;Pantomime spielt Pantomime;Ritter mit klemmendem Visier;Mumie;Ballerina;Cowboy im Duell;Limbo tanzen;Schaufensterpuppe;Kartoffelsack-Rennen;Uhr aufziehen;Faultier;Einen Pickel ausdrücken;Muskelkater auf der Treppe;Astronaut aufs Klo;Zu starker Händedruck;Luftballon aufblasen;Sardinen in der Bahn;Gurkenglas nicht aufbekommen;Mit dem Navi streiten;Schneemann bauen;Einen Fisch küssen;Kaffee ohne Koffein;Frosch;Flamenco tanzen;Unsichtbarer Hund`.split(';');
+const MIME = `Angeln;Zahnarzt;Pinguin;Yoga;Zombie;Boxen;Friseur;Tango;Roboter;Affe;Marionette;Dirigent;Torwart;Mumie;Skifahren;Golf;Schwimmen;Fallschirm;Kellner;Türsteher;Polizist;Ballett;Zauberer;Cowboy;Ritter;Vampir;Werwolf;Gespenst;Hexe;König;Baby;Oma;Koch;Pizza;Spaghetti;Zwiebel;Banane;Eis;Kaffee;Popcorn;Kaugummi;Suppe;Sushi;Sekt;Kater;Schluckauf;Niesen;Schnarchen;Gähnen;Kitzeln;Frieren;Schwitzen;Weinen;Lachen;Eifersucht;Angst;Langeweile;Verliebt;Müde;Betrunken;Seekrank;Muskelkater;Sonnenbrand;Mückenstich;Hund;Katze;Känguru;Schlange;Krokodil;Elefant;Giraffe;Hai;Krabbe;Spinne;Huhn;Frosch;Gorilla;Faultier;Biene;Pferd;Kamel;Schildkröte;Flamingo;Hase;Adler;Tennis;Fußball;Basketball;Bowling;Surfen;Klettern;Reiten;Bogenschießen;Gewichtheben;Fechten;Judo;Marathon;Trampolin;Seilspringen;Schlittschuhlaufen;Limbo;Breakdance;Gitarre;Schlagzeug;Klavier;Geige;Trompete;Karaoke;DJ;Opernsänger;Rapper;Selfie;Handy;Computer;Staubsauger;Bügeln;Fahrstuhl;Rolltreppe;Drehtür;Regenschirm;Spiegel;Schlüssel;Leiter;Hängematte;Dusche;Toilette;Zähneputzen;Rasieren;Schminken;Fahrrad;Motorrad;Busfahrer;Pilot;Astronaut;U-Boot;Achterbahn;Karussell;Stau;Einparken;Heiratsantrag;Hochzeit;Silvester;Schneemann;Weihnachtsmann;Osterhase;Geburtstag;Massage;Tätowierer;Bodybuilder;Detektiv;Einbrecher;Spion;Pirat;Clown;Jongleur;Hypnose;Statue;Zeitlupe;Schlafwandler;Lagerfeuer;Gewitter;Sturm;Erdbeben;Kettensäge;Hammer;Maler;Gärtner;Holzfäller;Windeln;Umarmung;Kuss;Flirten`.split(';');
 
 const DRAW = `Diskokugel;Kater;Leuchtturm;Handyvertrag;Wolkenkratzer;Döner;Faultier;Zahnfee;Achterbahn;Stau;Heiratsantrag;WLAN;Schneekugel;Regenbogen;Vulkan;Ohrwurm;Bierpong;Fahrschule;Spiegelei;Kaktus;Flugzeugtoilette;Meerjungfrau;Schubkarre;Gartenzwerg;U-Boot;Toilettenpapier;Dinosaurier;Pizzabote;Schatzkarte;Riesenrad;Mückenstich;Tischkicker;Zahnspange;Wasserrutsche;Glühwein;Einhorn;Hängematte;Sonnenbrand;Kopfstand;Campingplatz;Schlüsselbund;Ampel;Wasserpistole;Vogelscheuche;Zeitreise;Raclette;Wackelkontakt;Marionette;Eiffelturm;Fledermaus;Waschbär;Brieftaube;Hamsterrad;Luftschloss;Bauchnabel;Schweinehund;Nachtisch;Hexenschuss;Handschuhfach;Zebrastreifen;Eselsbrücke;Löwenzahn;Fingerhut;Schildkröte;Hochstapler;Kuhglocke;Glühbirne;Geisterfahrer;Wasserhahn;Donauwelle;Pinguin;Schlagzeug;Kaffeefahrt;Ananas;Katzenklo;Bohrmaschine;Geisterbahn;Wurstbrot;Fahrstuhl;Krokodil;Zahnbürste;Festivalzelt;Skilift;Glatze;Heißluftballon;Taucher;Müllabfuhr;Banküberfall;Brautpaar;Kühlschrank;Kuckucksuhr;Gießkanne;Bademeister;Windmühle;Hochzeitstorte;Schlafmütze;Osterhase;Boxring;Popcorn;Rucksack;Schatten;Dönerspieß;Fischstäbchen;Himmelbett;Handstand;Maulwurf;Fahrradtour;Schlange;Wäscheleine;Froschkönig;Eishockey;Kirschkuchen;Regenwurm;Blumentopf;Tintenfisch;Spinnennetz;Hai;Pyramide;Bierkrug;Raupe;Kompass;Lagerfeuer;Drachenboot;Ohrring;Schornsteinfeger;Tresor;Leiter;Kopfhörer;Meerschweinchen;Hotdog;Schaukel;Sandburg;Rollschuhe;Brücke;Sternschnuppe;Ritterburg;Schnurrbart;Toaster;Giraffe;Ventilator;Luftballon;Trampolin;Bumerang;Seiltänzer;Quietscheente;Wachhund;Doppelbett;Pechsträhne;Wolkenbruch;Bücherwurm;Schwarzfahrer;Tomatensaft;Mondlandung;Blitzableiter;Flaschenpost;Apfelstrudel;Kettenkarussell;Lampenfieber;Affenhitze;Stubenhocker;Elefantenrüssel;Schnapsglas;Kartenhaus;Sauna;Gewitter;Ohrfeige;Nachtwächter;Zeitungsente;Partyhut;Trojanisches Pferd`.split(';');
 
@@ -1046,7 +1046,37 @@ const FALL = {
 
 /* Letzte Runde: versteckte Stufe. Ablehnen kostet hier nie etwas. */
 const SCHARF = {
-  los: `{a}, was war dein bestes Mal, und was hat es so gut gemacht?
+  los: `{a}, zeig mit den Händen, wie groß dein Schwanz ist, oder der größte, den du je hattest. Die Runde darf nachfragen.
+{a}, zeig mit den Händen deine Wunschgröße. Zu ehrgeizig? Dann {i1}.
+{a}, Blowjob, Lecken oder Sex: Auf was könntest du nie verzichten, und warum?
+{a}, was ist deine Lieblingsstellung, und was macht sie so gut?
+{a}, wann hast du es dir zuletzt selbst gemacht, und woran hast du gedacht?
+{a}, wie oft in der Woche machst du es dir selbst? Ehrlich oder {i2}.
+{a}, wo kommst du am liebsten hin, oder wo soll man bei dir kommen?
+{a}, schlucken, spucken oder gar nicht erst so weit? Deine Meinung, egal von welcher Seite.
+{a}, führ mit einer Flasche oder Banane vor, wie ein guter Blowjob anfängt. Die Runde vergibt Noten.
+{a}, erklär mit zwei Fingern in der Luft, wie man jemanden richtig fingert.
+{a}, was war der schlechteste Sex deines Lebens? Fang mit dem ersten Warnsignal an.
+{a}, rasiert, getrimmt oder Natur: Was magst du, und was trägst du gerade?
+{a}, welcher Porno-Suchbegriff beschreibt dich am besten?
+{a}, was ist das Versauteste, das du je im Bett gesagt hast? Bitte im Originalton.
+{a}, Analsex: schon gemacht, neugierig oder niemals?
+{a}, mit wie vielen Leuten hast du geschlafen? Zahl nennen oder {i3}.
+{a}, wie lange hältst du durch, wenn du dir richtig Mühe gibst?
+{a}, wie schnell warst du beim schnellsten Mal fertig?
+{a}, was muss jemand mit der Zunge können?
+{a}, wo willst du geleckt werden, wenn du es dir aussuchen darfst?
+{a}, stell mit einem Kissen deine Lieblingsstellung nach. Fünf Sekunden reichen.
+{a}, wurdest du schon mal beim Selbermachen erwischt? Wer stand in der Tür?
+{a}, hart, schnell, langsam oder tief? Bring die richtige Reihenfolge.
+{a}, welches Sexspielzeug besitzt du oder hättest du gern?
+{a}, was machst du, damit dein Gegenüber kommt? Die Runde macht sich Notizen.
+{a}, hast du dich schon mal beim Sex gefilmt? Und wo ist das Video jetzt?
+{a}, wen aus der Runde hältst du für am besten im Bett, und woran machst du das fest?
+{a}, was turnt dich an, obwohl es dir peinlich ist?
+{a}, beschreib deinen letzten Orgasmus wie eine Wettervorhersage.
+{a}, gib deinem besten Stück oder deiner Oberweite einen Namen. Er gilt bis zum Schluss.
+{a}, was war dein bestes Mal, und was hat es so gut gemacht?
 {a}, beschreib deine geheimste Fantasie in genau fünf Wörtern.
 {a}, was macht dich sofort schwach? Sei konkret.
 {a}, welcher war der riskanteste Ort, an dem du Sex hattest?
@@ -1082,7 +1112,15 @@ const SCHARF = {
 {a}, wann hattest du zuletzt richtig guten Sex? Datum reicht.
 {a}, beschreib {b} so, dass die ganze Runde plötzlich ein Date will.
 {a}, welche Stelle an deinem Körper sollte man kennen, aber kaum jemand kennt sie?`.split('\n'),
-  duell: `{a} und {b} schauen sich aus zehn Zentimetern Abstand in die Augen. Wer zuerst zurückweicht oder küsst, verliert.
+  duell: `{a} und {b} führen an einer Flasche ihre beste Mundtechnik vor. Die Runde entscheidet.
+{a} und {b} täuschen gleichzeitig einen Orgasmus vor. Der überzeugendere gewinnt.
+{a} und {b} ziehen blind ein Kondom über eine Banane oder Flasche. Schneller gewinnt. Keins da? Dann nur pantomimisch.
+{a} und {b} nennen abwechselnd Wörter für Schwanz. Wer hängt, verliert.
+{a} und {b} nennen abwechselnd Wörter für Muschi. Wer hängt, verliert.
+{a} und {b} stellen angezogen eine Stellung nach, wenn beide mögen. Die Runde rät, welche es ist.
+{a} und {b} machen je zehn Sekunden Dirty Talk mit einem Stuhl. Die Runde entscheidet.
+{a} und {b} nennen gleichzeitig die Zahl ihrer Bettgeschichten. Die höhere gewinnt.
+{a} und {b} schauen sich aus zehn Zentimetern Abstand in die Augen. Wer zuerst zurückweicht oder küsst, verliert.
 {a} und {b} liefern sich einen Lapdance-Wettbewerb mit einem Stuhl. Die Runde entscheidet.
 {a} und {b} flüstern sich abwechselnd etwas Verdorbenes ins Ohr. Wer lacht oder rot wird, verliert.
 {a} und {b} ziehen abwechselnd ein Teil aus. Wer zuerst aufhört, verliert. Aufhören ist jederzeit okay.
@@ -1098,7 +1136,19 @@ const SCHARF = {
 {a} und {b} tanzen eng, bis jemand zuerst Abstand nimmt. Diese Person verliert.
 {a} und {b} essen eine Frucht oder einen Snack so verführerisch wie möglich. Die Runde entscheidet.
 {a} und {b} verkaufen sich als perfekte Affäre. Die Runde entscheidet.`.split('\n'),
-  alle: `Alle, die schon mal Sex im Freien hatten, {T2}.
+  alle: `Alle, die heute schon Sex hatten oder es sich selbst gemacht haben, {V3}.
+Alle, die diese Woche einen Porno geschaut haben, {T1}.
+Alle, die schon mal Analsex hatten, {T2}.
+Alle, die schon mal beim Blowjob oder Lecken lachen mussten, {T2}.
+Alle, die ihren Schwanz schon mal gemessen haben, {T2}. Und alle, die schon mal einen gemessen haben, auch.
+Alle, die gerade keine Unterwäsche tragen, {V3}.
+Alle, die schon mal ein Nacktbild an die falsche Person geschickt haben, {T3}.
+Alle, die schon mal Sex hatten, während nebenan jemand wach war, {T2}.
+Alle, die schon mal ohne Vorspiel losgelegt und es bereut haben, {T1}.
+Alle, die im Intimbereich gerade rasiert sind, {T1}.
+Alle, die schon mal einen Porno gedreht haben, und sei es nur fürs eigene Handy, {T3}.
+Alle, die beim Sex schon mal vom Bett gefallen sind, {T2}.
+Alle, die schon mal Sex im Freien hatten, {T2}.
 Alle, die schon mal einen Orgasmus vorgetäuscht haben, {T2}.
 Alle, die schon mal beim Sex erwischt wurden, {T2}.
 Alle, die schon mal ein heißes Bild verschickt haben, {T1}.
@@ -1122,7 +1172,10 @@ Alle, die schon mal am Arbeitsplatz etwas hatten, {T3}.
 Alle, die nach dem ersten Date schon mal zusammen aufgewacht sind, {T1}.
 Alle, die gerade unpassende Unterwäsche tragen, {T1}. Beweise sind freiwillig.
 Alle, die eine Liste führen, und sei es im Kopf, {T2}.`.split('\n'),
-  regel: `Vor jedem Satz sagt {a} „Schatz“. Sonst {pt1} {a}.
+  regel: `{a} sagt statt „Glas“ nur noch „Schwanz“. Sonst {pt1} {a}.
+Wer trinkt, stöhnt danach. Wer es vergisst, {t1}.
+{a} kommentiert jede Karte mit „So mag ich das“. Sonst {pt1} {a}.
+Vor jedem Satz sagt {a} „Schatz“. Sonst {pt1} {a}.
 {a} und {b} dürfen nur noch flüstern, wenn sie miteinander sprechen. Sonst {B1}.
 Das Wort „Sex“ ist verboten. Wer es sagt, {t1}. Findet andere Wörter.
 {a} beendet jeden Satz mit „im Bett“. Sonst {pt1} {a}.
@@ -1132,7 +1185,16 @@ Wer ein Kompliment bekommt, muss ein heißeres zurückgeben. Sonst {t1}.
 {a} und {b} halten Körperkontakt, egal wie klein. Sonst {B1}. Aufhören ist jederzeit okay.
 Wer wegschaut, wenn jemand Blickkontakt hält, {t1}.
 {a} spricht mit Schlafzimmerstimme. Sonst {pt1} {a}.`.split('\n'),
-  wahl: `Wer hatte die meisten One-Night-Stands?
+  wahl: `Wer hat den Größten? Reine Vermutung.
+Wer gibt den besten Blowjob?
+Wer leckt am besten?
+Wer kommt am schnellsten?
+Wer macht es sich am häufigsten selbst?
+Wer hat die längste Liste?
+Wer steht auf richtig hart?
+Wer schaut die seltsamsten Pornos?
+Wer würde sich beim Sex filmen lassen?
+Wer hatte die meisten One-Night-Stands?
 Wer ist im Bett am lautesten?
 Wer hat die schmutzigste Fantasie?
 Wer tut unschuldig und ist es überhaupt nicht?
@@ -1152,7 +1214,13 @@ Wer hat die beste Ausdauer?
 Wer redet mittendrin noch über die Arbeit?
 Wer hat hier schon mal an jemanden aus der Runde gedacht?
 Wer geht heute nicht allein nach Hause?`.split('\n'),
-  reihum: `Orte für ein spontanes Abenteuer
+  reihum: `Wörter für Selbstbefriedigung
+Sachen, die man beim Sex stöhnen kann
+Dinge, die ungefähr so groß sind wie ein Schwanz
+Porno-Titel, frei erfunden
+Sexspielzeuge
+Dinge, die man beim Blowjob nicht sagen sollte
+Orte für ein spontanes Abenteuer
 Wörter für Sex, ohne das Wort zu benutzen
 Dinge, die sexy klingen, es aber nicht sind
 Stellungen, die es geben sollte
@@ -1166,7 +1234,17 @@ Lieder für die perfekte Schlafzimmer-Playlist, nur der Titel
 Gründe, morgens noch liegen zu bleiben
 Titel für einen Erotikfilm in eurer Stadt
 Ausreden, wenn plötzlich jemand reinkommt`.split('\n'),
-  oder: `Oben|Unten
+  oder: `Schlucken|Spucken
+Groß und ahnungslos|Klein und genial
+Blowjob|Lecken
+Von hinten|Von vorn
+Nur noch Oralsex|Nie wieder Oralsex
+Zu früh kommen|Gar nicht kommen
+Rasiert|Natur
+Dreier mit zwei Männern|Dreier mit zwei Frauen
+Quickie auf dem Klo|Drei Stunden im Bett
+Porno schauen|Porno drehen
+Oben|Unten
 Langsam|Wild
 Führen|Geführt werden
 Augen verbinden|Hände festhalten
@@ -1183,7 +1261,10 @@ Dessous|Gar nichts
 Kratzer auf dem Rücken|Knutschfleck am Hals
 Dein Ex liest deine Fantasien|Deine Mutter liest deine Chats
 Massage|Striptease`.split('\n'),
-  fluch: `Die Kerze flackert: {a} sucht sich jemanden, der Lust hat. Beide verschwinden zwei Minuten vor die Tür. Was passiert, bleibt dort.
+  fluch: `Handmaß: Alle zeigen auf drei mit den Händen ihre Lieblingsgröße. Wer am weitesten vom Rest weg ist, {t2}.
+Chor der Lust: Alle stöhnen gleichzeitig, von leise bis laut. {a} dirigiert und bestimmt, wer {n2} bekommt.
+Beichtzettel: Alle nennen reihum ihre Zahl an Bettgeschichten. Wer schweigt, {t1}, und niemand fragt nach.
+Die Kerze flackert: {a} sucht sich jemanden, der Lust hat. Beide verschwinden zwei Minuten vor die Tür. Was passiert, bleibt dort.
 Schankraum-Tausch: Alle setzen sich neben die Person, die sie am attraktivsten finden. Kein Kommentar erlaubt.
 Der Wirt dimmt das Licht. Bis zur nächsten Karte sprechen alle nur im Flüsterton.
 Der Rabe hat etwas gehört: {a} erzählt ein heißes Gerücht über sich selbst. Die Runde rät, ob es stimmt.
