@@ -8,6 +8,10 @@ const EMB = {
   letter: P_('M8 18H56V48H8Z') + P_('M8 18L32 36L56 18') + thin('M8 48L25 31M56 48L39 31') + `<circle cx="32" cy="36" r="6.500" fill="var(--sl,#8e1220)"/>` + fil('M32 33.500l.8 1.400 2.600-1.200-.6 3-1.500-.2L32 39l-1.300-2.500-1.500.2-.6-3 2.600 1.200z') + thin('M20 12L23 15M32 9V13.500M44 12L41 15'),
   dagger: P_('M29 26L32 58L35 26Z') + thin('M32 27V54') + P_('M19 22Q32 27 45 22Q46 19 42 19Q32 22 22 19Q18 19 19 22Z') + P_('M30 19V8H34V19') + thin('M30 11H34M30 13.500H34M30 16H34') + `<circle cx="32" cy="5.500" r="2.600"/>` + P_('M8 44Q18 36 28 42M36 42Q46 48 56 38') + thin('M14 40q-3-5 0-8q4 4 0 8M20 38q3-5 7-3q-1 5-7 3M44 44q5 3 8-1q-4-4-8 1M50 42q0 5 4 7'),
   krug: P_('M14 22H42V54Q42 58 38 58H18Q14 58 14 54Z') + P_('M42 28Q56 26 56 38Q56 50 42 48M42 33Q50 32 50 38Q50 44 42 43') + P_('M12 22Q8 14 16 13Q18 5 26 8Q32 3 38 9Q47 9 44 18Q46 22 42 22Q40 27 36 23Q32 29 27 23Q22 28 19 22Z') + thin('M21 30V52M28 30V52M35 30V52M14 34H42M14 48H42'),
+  wolf: P_('M14 58Q16 44 24 38L20 24L30 30Q34 22 44 18L52 8L52 20Q56 22 57 27L48 31Q44 38 45 46Q46 54 50 58Z') + P_('M30 30L36 26') + thin('M24 58Q26 50 32 46M36 58Q36 50 38 44') + fil('M43 23.500a1.500 1.500 0 1 0 .1 0Z') + `<path d="M8 30A17 17 0 0 1 32 8" stroke-width="1.2"/>` + thin('M6 12l3 3M14 5l1 4M4 22h4'),
+  krone: P_('M8 48L5 20L20 33L32 10L44 33L59 20L56 48Z') + P_('M9 52H55V58H9Z') + thin('M14 44H50') + `<circle cx="32" cy="8" r="3"/><circle cx="5" cy="17" r="2.500"/><circle cx="59" cy="17" r="2.500"/>` + fil('M32 34l4 6-4 6-4-6z'),
+  muenzen: P_('M8 46a14 5 0 1 0 28 0a14 5 0 1 0-28 0ZM8 46V53a14 5 0 0 0 28 0V46M8 39a14 5 0 1 0 28 0a14 5 0 1 0-28 0ZM8 39V46M36 39V46') + `<circle cx="44" cy="22" r="14"/>` + thin('M44 12a10 10 0 1 0 .1 0Z') + fil('M44 15l2 5 5 .5-4 3.300 1.200 5-4.200-2.700-4.200 2.700 1.200-5-4-3.300 5-.5z'),
+  handys: P_('M8 14Q8 10 12 10H28Q32 10 32 14V50Q32 54 28 54H12Q8 54 8 50Z') + P_('M36 20Q36 16 40 16H52Q56 16 56 20V46Q56 50 52 50H40Q36 50 36 46Z') + thin('M17 14H23M43 20H49M17 49H23') + fil('M20 24l2.500 5 5.500.8-4 3.900.9 5.500-4.900-2.600-4.900 2.600.9-5.500-4-3.900 5.500-.8z'),
   flamme: P_('M32 5Q35 18 45 27Q54 36 50 46Q46 59 32 59Q18 59 14 46Q11 35 20 27Q21 34 26 35Q22 18 32 5Z') + P_('M32 34Q40 42 39 48Q37 54 32 54Q27 54 25 48Q25 42 32 34Z') + thin('M18 44Q18 38 20 35M46 44Q46 39 43 35'),
   /* Disziplinen */
   mime: P_('M22 56V44Q16 38 13 30Q12 27 14.500 26.500Q17 26 18.500 29L22 35V15Q22 12 24.500 12Q27 12 27 15V28V10Q27 7 29.700 7Q32.400 7 32.400 10V28V12Q32.400 9 35 9Q37.600 9 37.600 12V30V17Q37.600 14.500 40 14.500Q42.400 14.500 42.400 17V38Q42 46 38 49V56Z') + P_('M20 56H40V61H20Z') + thin('M24.500 40Q31 36 38 41M22 52H38') + fil('M50 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM8 12l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z'),
@@ -40,18 +44,18 @@ const EMB = {
 };
 const EM = (n, c = '') => `<svg class="em ${c}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EMB[n]}</svg>`;
 
-/* Mordnacht: Verdächtige (Kennung, Name, Farbe), Tatwaffen, Räume */
+/* Mordnacht: Verdächtige (Kennung, Name, Farbe), Motive, Räume des Schlosses */
 const KRI = {
-  who: [['morwen', 'Gräfin Morwen', '#d43a4c'], ['eisenfels', 'Baron Eisenfels', '#8f5be0'], ['nachtweih', 'Doktor Nachtweih', '#3f8ae0'], ['grimm', 'Butler Grimm', '#e9dcc4'], ['zora', 'Mönch Zoran', '#eba02e'], ['wolfram', 'Barde Wolfram', '#35a873']],
-  arm: [['dolch', 'Dolch', 'dagger', 'dem Dolch'], ['kelch', 'Giftkelch', 'chalice', 'dem Giftkelch'], ['leuchter', 'Kerzenleuchter', 'candle', 'dem Kerzenleuchter'], ['armbrust', 'Armbrust', 'crossbow', 'der Armbrust'], ['haken', 'Schürhaken', 'poker', 'dem Schürhaken'], ['pflock', 'Holzpflock', 'stake', 'dem Holzpflock']],
-  room: [['turm', 'Turmzimmer', 'tower', 'im Turmzimmer'], ['kapelle', 'Kapelle', 'chapel', 'in der Kapelle'], ['biblio', 'Bibliothek', 'library', 'in der Bibliothek'], ['speise', 'Speisesaal', 'dining', 'im Speisesaal'], ['musik', 'Musikzimmer', 'music', 'im Musikzimmer'], ['keller', 'Weinkeller', 'cellar', 'im Weinkeller'], ['gruft', 'Gruft', 'crypt', 'in der Gruft'], ['halle', 'Große Halle', 'hall', 'in der Großen Halle'], ['hof', 'Schlosshof', 'yard', 'im Schlosshof']]
+  who: [['morwen', 'Gräfin Morwen', '#d43a4c'], ['eisenfels', 'Baron Eisenfels', '#8f5be0'], ['nachtweih', 'Doktor Nachtweih', '#3f8ae0'], ['grimm', 'Kämmerer Grimm', '#e9dcc4'], ['zora', 'Mönch Zoran', '#eba02e'], ['wolfram', 'Barde Wolfram', '#35a873']],
+  arm: [['erbe', 'Erbschaft', 'ring', 'wegen der Erbschaft'], ['rache', 'Rache', 'dagger', 'aus Rache'], ['eifer', 'Eifersucht', 'mask', 'aus Eifersucht'], ['druck', 'Erpressung', 'letter', 'wegen einer Erpressung'], ['macht', 'Machthunger', 'krone', 'aus Machthunger'], ['schuld', 'Spielschulden', 'muenzen', 'wegen Spielschulden']],
+  room: [['stern', 'Sternwarte', 'orb', 'in der Sternwarte'], ['glocke', 'Glockenturm', 'bell', 'im Glockenturm'], ['thron', 'Thronsaal', 'krone', 'im Thronsaal'], ['archiv', 'Archiv', 'library', 'im Archiv'], ['kraut', 'Kräuterkammer', 'potion', 'in der Kräuterkammer'], ['kueche', 'Schlossküche', 'dining', 'in der Schlossküche'], ['wache', 'Wachstube', 'crossbow', 'in der Wachstube'], ['kerker', 'Kerker', 'yard', 'im Kerker'], ['krypta', 'Krypta', 'crypt', 'in der Krypta']]
 };
-/* Spielbrett: 19 x 23 Felder. Raum = [Spalte, Zeile, Breite, Höhe], Tür = [Raum, Türfeld im Raum, Feld davor] */
-const BRETT = {
-  c: 19, r: 23,
-  rooms: { turm: [0, 0, 5, 6], kapelle: [7, 0, 5, 6], biblio: [14, 0, 5, 6], speise: [0, 8, 6, 7], musik: [13, 8, 6, 3], keller: [13, 12, 6, 3], gruft: [0, 17, 5, 6], halle: [7, 17, 5, 6], hof: [14, 17, 5, 6] },
-  mitte: [8, 9, 3, 5],
-  doors: [['turm', 3, 5, 3, 6], ['kapelle', 7, 4, 6, 4], ['kapelle', 11, 4, 12, 4], ['kapelle', 9, 5, 9, 6], ['biblio', 15, 5, 15, 6], ['speise', 5, 9, 6, 9], ['speise', 3, 14, 3, 15], ['musik', 13, 9, 12, 9], ['musik', 16, 10, 16, 11], ['keller', 13, 13, 12, 13], ['gruft', 3, 17, 3, 16], ['halle', 8, 17, 8, 16], ['halle', 10, 17, 10, 16], ['halle', 7, 20, 6, 20], ['halle', 11, 20, 12, 20], ['hof', 15, 17, 15, 16]],
-  start: { morwen: '5,0', eisenfels: '13,0', nachtweih: '18,7', grimm: '12,22', zora: '6,22', wolfram: '0,7' },
-  geheim: { turm: 'hof', hof: 'turm', biblio: 'gruft', gruft: 'biblio' }
+/* Schloss im Querschnitt: Räume [x, y, Breite, Höhe], Trittsteine [x, y], Türen, Startplätze, Falltüren */
+const BURG = {
+  rooms: {"stern": [16, 62, 100, 66], "glocke": [286, 48, 98, 80], "thron": [142, 108, 116, 88], "archiv": [10, 176, 106, 72], "kraut": [286, 166, 104, 74], "kueche": [142, 246, 116, 74], "wache": [10, 298, 106, 72], "kerker": [286, 298, 104, 74], "krypta": [138, 372, 124, 72]},
+  ort: {"L0": [129, 94], "R0": [272, 94], "L1": [129, 126], "R1": [272, 126], "L2": [129, 158], "R2": [272, 158], "L3": [129, 190], "R3": [272, 190], "L4": [129, 221], "R4": [272, 221], "L5": [129, 252], "R5": [272, 252], "L6": [129, 283], "R6": [272, 283], "L7": [129, 314], "R7": [272, 314], "L8": [129, 345], "R8": [272, 345], "L9": [129, 376], "R9": [272, 376], "L10": [129, 408], "R10": [272, 408], "B0": [157, 94], "B1": [186, 94], "B2": [215, 94], "B3": [244, 94], "M0": [157, 221], "M1": [186, 221], "M2": [215, 221], "M3": [244, 221], "K0": [157, 345], "K1": [186, 345], "K2": [215, 345], "K3": [244, 345]},
+  tuer: {"stern": ["L0"], "glocke": ["R0"], "thron": ["L2", "R2"], "archiv": ["L4"], "kraut": ["R3"], "kueche": ["L6", "R6"], "wache": ["L7"], "kerker": ["R8"], "krypta": ["L10", "R10"]},
+  start: { morwen: 'M0', eisenfels: 'M3', nachtweih: 'K0', grimm: 'K3', zora: 'B1', wolfram: 'B2' },
+  falltuer: { stern: 'kerker', kerker: 'stern', glocke: 'wache', wache: 'glocke' }
 };
+const WEG = (() => { const g = {}, zu = (a, b) => { (g[a] = g[a] || []).push(b); (g[b] = g[b] || []).push(a); }; for (let i = 0; i < 10; i++) for (const s of 'LR') zu(s + i, s + (i + 1)); for (const [n, i] of [['B', 0], ['M', 4], ['K', 8]]) { zu('L' + i, n + 0); for (let k = 0; k < 3; k++) zu(n + k, n + (k + 1)); zu(n + 3, 'R' + i); } for (const r in BURG.tuer) for (const t of BURG.tuer[r]) zu('R:' + r, t); return g; })();

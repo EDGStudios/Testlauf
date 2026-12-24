@@ -1031,246 +1031,182 @@ Mach das Licht im Raum einmal aus und wieder an.`.split('\n');
 
 /* Mordnacht: jeder Fall bekommt eine kleine Geschichte */
 const FALL = {
-  wer: ['Graf Rabenhorst', 'Fürstin Dunkelfels', 'Der alte Schlossherr', 'Kommerzienrat Wolfsgrund', 'Tante Eulalia von Nebelstein', 'Ritter Kunibert der Letzte', 'Der Hofastronom'],
+  wer: ['Graf Rabenhorst', 'Fürstin Dunkelfels', 'Der alte Schlossherr', 'Kommerzienrat Wolfsgrund', 'Tante Eulalia von Nebelstein', 'Ritter Kunibert der Letzte', 'Der Hofastronom', 'Die Hüterin der Schatzkammer'],
   wann: ['um Mitternacht', 'kurz nach dem Festmahl', 'beim letzten Glockenschlag', 'im Morgengrauen', 'mitten im Gewitter', 'während des Maskenballs'],
-  fund: ['Die Kerze brannte noch.', 'Niemand will etwas gehört haben.', 'Das Fenster stand weit offen.', 'Der Hund hat nicht gebellt.', 'Ein Weinglas war noch halb voll.', 'Alle Uhren standen still.'],
-  motiv: {
-    morwen: ['Gräfin Morwen wollte das Familiensilber nicht länger teilen.', 'Das Opfer hatte Gräfin Morwens Alter laut ausgesprochen.', 'Gräfin Morwen stand seit drei Testamenten auf Platz zwei.'],
-    eisenfels: ['Baron Eisenfels hatte beim Kartenspiel das ganze Schloss verloren.', 'Das Opfer kannte die wahren Schulden von Baron Eisenfels.', 'Baron Eisenfels wollte den Ehrenplatz am Kamin.'],
-    nachtweih: ['Doktor Nachtweih brauchte dringend einen Patienten, der nicht widerspricht.', 'Das Opfer wollte die Rechnung von Doktor Nachtweih nicht bezahlen.', 'Doktor Nachtweih hatte die Diagnose schon vorher aufgeschrieben.'],
-    grimm: ['Butler Grimm musste die Suppe zum dritten Mal aufwärmen.', 'Butler Grimm hatte seit zwölf Jahren keinen freien Tag.', 'Es war tatsächlich der Butler. Niemand wollte es glauben.'],
-    zora: ['Mönch Zoran hatte sein Schweigegelübde satt, das Opfer nicht.', 'Das Opfer wusste, was wirklich im Messwein war.', 'Mönch Zoran wollte endlich die große Glocke läuten.'],
-    wolfram: ['Das Opfer hatte bei der dritten Strophe von Barde Wolfram gegähnt.', 'Barde Wolfram brauchte Stoff für eine neue Ballade.', 'Das Opfer wollte Barde Wolfram durch einen Dudelsack ersetzen.']
+  schluss: {
+    erbe: ['{w} stand im Testament erst auf Platz zwei und wollte nicht länger warten.', '{w} hatte das Familiensilber schon vor dem Begräbnis gezählt.'],
+    rache: ['{w} hatte eine alte Rechnung offen, und zwar seit genau dreizehn Jahren.', 'Das Opfer hatte über {w} gelacht. Nur einmal, aber laut.'],
+    eifer: ['{w} hatte die Liebesbriefe gefunden. Alle zweiundvierzig.', '{w} konnte nicht ertragen, dass jemand anderes den ersten Tanz bekam.'],
+    druck: ['Das Opfer kannte das Geheimnis von {w} und wurde mit jedem Monat teurer.', '{w} wollte endlich keine Umschläge mehr unter der Zugbrücke verstecken.'],
+    macht: ['{w} hatte den Thron schon einmal heimlich ausprobiert. Er passte perfekt.', 'Zwischen {w} und der Krone stand am Ende nur noch eine einzige Person.'],
+    schuld: ['{w} hatte beim Kartenspiel zuletzt sogar die eigenen Stiefel verloren.', '{w} brauchte den Nachtstern dringend, um bis Vollmond zu bezahlen.']
   }
 };
 
 /* Letzte Runde: versteckte Stufe. Ablehnen kostet hier nie etwas. */
 const SCHARF = {
-  los: `{a}, zeig mit den Händen, wie groß dein Schwanz ist, oder der größte, den du je hattest. Die Runde darf nachfragen.
-{a}, zeig mit den Händen deine Wunschgröße. Zu ehrgeizig? Dann {i1}.
-{a}, Blowjob, Lecken oder Sex: Auf was könntest du nie verzichten, und warum?
+  los: `{a}, zeig mit den Händen, wie groß dein Schwanz ist, oder der größte, den du je hattest.
+{a}, wie tief kannst du deepthroaten? Zeig es an einer Flasche an, ohne sie in den Mund zu nehmen.
+{a}, Arsch oder Titten? Mit Begründung.
 {a}, was ist deine Lieblingsstellung, und was macht sie so gut?
-{a}, wann hast du es dir zuletzt selbst gemacht, und woran hast du gedacht?
-{a}, wie oft in der Woche machst du es dir selbst? Ehrlich oder {i2}.
-{a}, wo kommst du am liebsten hin, oder wo soll man bei dir kommen?
-{a}, schlucken, spucken oder gar nicht erst so weit? Deine Meinung, egal von welcher Seite.
-{a}, führ mit einer Flasche oder Banane vor, wie ein guter Blowjob anfängt. Die Runde vergibt Noten.
-{a}, erklär mit zwei Fingern in der Luft, wie man jemanden richtig fingert.
-{a}, was war der schlechteste Sex deines Lebens? Fang mit dem ersten Warnsignal an.
-{a}, rasiert, getrimmt oder Natur: Was magst du, und was trägst du gerade?
-{a}, welcher Porno-Suchbegriff beschreibt dich am besten?
-{a}, was ist das Versauteste, das du je im Bett gesagt hast? Bitte im Originalton.
-{a}, Analsex: schon gemacht, neugierig oder niemals?
+{a}, welche Stellung ist völlig überschätzt?
+{a}, schluckst du, spuckst du, oder lässt du schlucken?
+{a}, wo kommst du am liebsten hin, oder wo soll man bei dir hinkommen?
+{a}, hart und schnell oder langsam und tief?
+{a}, wann hast du es dir zuletzt selbst gemacht?
+{a}, wie oft pro Woche machst du es dir selbst? Ehrlich oder {i2}.
+{a}, linke Hand, rechte Hand oder Spielzeug?
+{a}, woran denkst du, wenn du es dir selbst machst? Bitte keine Namen aus der Runde.
 {a}, mit wie vielen Leuten hast du geschlafen? Zahl nennen oder {i3}.
-{a}, wie lange hältst du durch, wenn du dir richtig Mühe gibst?
-{a}, wie schnell warst du beim schnellsten Mal fertig?
-{a}, was muss jemand mit der Zunge können?
-{a}, wo willst du geleckt werden, wenn du es dir aussuchen darfst?
-{a}, stell mit einem Kissen deine Lieblingsstellung nach. Fünf Sekunden reichen.
-{a}, wurdest du schon mal beim Selbermachen erwischt? Wer stand in der Tür?
-{a}, hart, schnell, langsam oder tief? Bring die richtige Reihenfolge.
-{a}, welches Sexspielzeug besitzt du oder hättest du gern?
-{a}, was machst du, damit dein Gegenüber kommt? Die Runde macht sich Notizen.
-{a}, hast du dich schon mal beim Sex gefilmt? Und wo ist das Video jetzt?
-{a}, wen aus der Runde hältst du für am besten im Bett, und woran machst du das fest?
-{a}, was turnt dich an, obwohl es dir peinlich ist?
-{a}, beschreib deinen letzten Orgasmus wie eine Wettervorhersage.
-{a}, gib deinem besten Stück oder deiner Oberweite einen Namen. Er gilt bis zum Schluss.
+{a}, wann hattest du zuletzt Sex, und wie viele Punkte von zehn gibst du ihm?
+{a}, wie lange hältst du durch, wenn du dir Mühe gibst?
+{a}, was war deine schnellste Nummer? In Minuten oder Sekunden.
 {a}, was war dein bestes Mal, und was hat es so gut gemacht?
-{a}, beschreib deine geheimste Fantasie in genau fünf Wörtern.
-{a}, was macht dich sofort schwach? Sei konkret.
-{a}, welcher war der riskanteste Ort, an dem du Sex hattest?
-{a}, such dir jemanden aus, der Lust hat, und küss diese Person zehn Sekunden lang.
-{a}, flüstere jemandem deiner Wahl etwas ins Ohr, das nur ins Schlafzimmer gehört.
-{a}, zieh ein Kleidungsstück aus. Welches, entscheidest du.
-{a}, küss jemanden, der einverstanden ist, langsam auf den Hals.
-{a}, tanz dreißig Sekunden für eine Person deiner Wahl. Sie darf sitzen bleiben.
-{a}, was würdest du mit {b} machen, wenn morgen niemand mehr davon wüsste?
-{a}, wen aus der Runde hast du dir schon mal in einer heißen Situation vorgestellt?
-{a}, wie laut bist du wirklich? Skala von eins bis Nachbarn klingeln.
-{a}, was möchtest du im Bett unbedingt noch ausprobieren?
-{a}, was hat dir jemand mal ins Ohr geflüstert, das du nie vergessen hast?
-{a}, führst du lieber, oder lässt du dich führen? Und warum?
-{a}, massier einer Person, die möchte, eine Minute lang den Nacken.
-{a}, beschreib deinen perfekten Abend zu zweit. Fang da an, wo die Tür zugeht.
-{a}, was ist dein Trick, von dem alle bisher begeistert waren?
-{a}, wie lange war deine längste Nacht, und was ist passiert?
-{a}, lass dir von {b} die Augen verbinden und errate, wer dir die Hand streichelt.
-{a}, setz dich bis zu deinem nächsten Zug auf den Schoß einer Person, die das möchte.
-{a}, was ist das Heißeste, das dir je jemand geschrieben hat? Aus dem Kopf, ohne Namen.
-{a}, welche Rolle würdest du in einem Rollenspiel übernehmen? Gib eine Kostprobe.
-{a}, stöhn so überzeugend, wie du kannst. Die Runde vergibt Noten.
-{a}, was hast du im Nachttisch, das Gäste nicht finden sollen?
-{a}, zeichne jemandem deiner Wahl mit dem Finger ein Wort auf den Rücken. Errät es die Person, darf sie dir auch eins schreiben.
-{a}, hattest du schon mal etwas mit zwei Personen gleichzeitig? Und falls nein: Hättest du gern?
-{a}, was war dein peinlichster Moment kurz vor dem Höhepunkt?
-{a}, welches Kompliment über deinen Körper würdest du gern öfter hören? {b} darf anfangen.
-{a}, beiß jemandem, der Lust hat, ganz sanft ins Ohrläppchen.
-{a}, mit wem hier würdest du am ehesten eine Nacht im Hotel verbringen?
-{a}, was ist dein größter Abturner mitten im Geschehen?
-{a}, gib {b} drei Regeln für eine gemeinsame Nacht. Rein theoretisch.
-{a}, wann hattest du zuletzt richtig guten Sex? Datum reicht.
-{a}, beschreib {b} so, dass die ganze Runde plötzlich ein Date will.
-{a}, welche Stelle an deinem Körper sollte man kennen, aber kaum jemand kennt sie?`.split('\n'),
-  duell: `{a} und {b} führen an einer Flasche ihre beste Mundtechnik vor. Die Runde entscheidet.
-{a} und {b} täuschen gleichzeitig einen Orgasmus vor. Der überzeugendere gewinnt.
-{a} und {b} ziehen blind ein Kondom über eine Banane oder Flasche. Schneller gewinnt. Keins da? Dann nur pantomimisch.
+{a}, was war dein schlechtestes Mal? Fang mit dem ersten Warnsignal an.
+{a}, wie war dein erstes Mal in drei Wörtern?
+{a}, was ist der verrückteste Ort, an dem du Sex hattest?
+{a}, Analsex: schon gemacht, neugierig oder niemals?
+{a}, hattest du schon mal einen Dreier? Wenn nein: Willst du einen?
+{a}, rasiert, getrimmt oder Natur? Was trägst du gerade?
+{a}, welcher Suchbegriff beschreibt deinen Pornogeschmack?
+{a}, wie lang ist dein durchschnittlicher Porno, bevor du fertig bist?
+{a}, was ist das Versauteste, das du je im Bett gesagt hast? Im Originalton.
+{a}, was ist das Versauteste, das jemand zu dir gesagt hat?
+{a}, wie laut bist du beim Kommen? Skala von eins bis Nachbarn klingeln.
+{a}, mach das Geräusch, das du kurz vor dem Orgasmus machst, oder {i3}.
+{a}, hast du schon mal einen Orgasmus vorgetäuscht? Wie oft?
+{a}, wie viele Orgasmen hattest du höchstens an einem Tag?
+{a}, was muss jemand mit der Zunge können?
+{a}, wie magst du es, wenn jemand dir einen bläst oder dich leckt?
+{a}, wie lange dauert ein guter Blowjob?
+{a}, was machst du mit deiner Zunge, das sonst keiner macht? Nur erklären.
+{a}, wie viele Finger sind perfekt?
+{a}, dominant oder unterwürfig? Und wann wechselst du?
+{a}, Fesseln, Augenbinde oder Peitsche: Was davon hattest du schon im Einsatz?
+{a}, Hand an den Hals, Klaps auf den Arsch oder an den Haaren ziehen?
+{a}, welcher Fetisch reizt dich, und welcher geht gar nicht?
+{a}, welches Sexspielzeug besitzt du? Und welches steht auf der Liste?
+{a}, was ist dein peinlichstes Erlebnis beim Sex?
+{a}, wurdest du schon mal beim Sex oder beim Selbermachen erwischt? Von wem?
+{a}, hast du dich schon mal beim Sex gefilmt? Und gibt es das Video noch?
+{a}, hast du schon mal ein Nacktbild verschickt? Welcher Winkel ist deiner?
+{a}, Licht an oder aus, und warum?
+{a}, Musik beim Sex: ja oder nein? Welcher Titel ist tabu?
+{a}, was turnt dich an, obwohl es dir peinlich ist?
+{a}, was turnt dich mittendrin sofort ab?
+{a}, was ist deine empfindlichste Stelle?
+{a}, welche Fantasie hast du noch niemandem erzählt?
+{a}, welche Stellung musstest du schon mal wegen eines Krampfs abbrechen?
+{a}, was ist der schlimmste Satz, den man beim Sex sagen kann?
+{a}, was denkst du wirklich über Schwanzgröße: egal oder entscheidend?
+{a}, wie viele Zentimeter sind für dich perfekt?
+{a}, dick oder lang?
+{a}, große oder kleine Brüste?
+{a}, was schaust du dir bei jemandem zuerst an: Arsch, Brust, Schritt oder Gesicht?
+{a}, beschreib deinen letzten Orgasmus wie eine Wettervorhersage.
+{a}, stell deine Lieblingsstellung mit einem Kissen nach. Fünf Sekunden reichen.
+{a}, mach vor, wie du mit einem Stuhl tanzen würdest, wenn du dafür Geld bekämst.
+{a}, gib deinem besten Stück oder deiner Oberweite einen Namen. Er gilt bis zum Schluss.
+{a}, Kondom, Pille oder Beten? Wie war es beim letzten Mal?
+{a}, wie viele One-Night-Stands hattest du?
+{a}, was war dein kürzester Abstand zwischen zwei verschiedenen Leuten?
+{a}, hattest du schon mal Sex mit jemandem, dessen Namen du nicht wusstest?
+{a}, hattest du schon mal Sex im Auto? Was tat danach weh?
+{a}, Sex während der Periode: ja, nein oder Handtuch drunter?
+{a}, was machst du in der ersten Minute danach?
+{a}, Morgensex mit Mundgeruch: ja oder nein?
+{a}, wie oft pro Woche wäre perfekt?
+{a}, was würdest du für 10.000 Euro vor der Kamera machen, und was auf keinen Fall?`.split('\n'),
+  duell: `{a} und {b} täuschen nacheinander einen Orgasmus vor. Der überzeugendere gewinnt, die Runde entscheidet.
+{a} und {b} ziehen je ein Kondom über eine Banane oder Flasche. Schneller gewinnt. Keins da? Dann pantomimisch.
 {a} und {b} nennen abwechselnd Wörter für Schwanz. Wer hängt, verliert.
 {a} und {b} nennen abwechselnd Wörter für Muschi. Wer hängt, verliert.
-{a} und {b} stellen angezogen eine Stellung nach, wenn beide mögen. Die Runde rät, welche es ist.
+{a} und {b} nennen abwechselnd Wörter für Titten. Wer hängt, verliert.
+{a} und {b} nennen abwechselnd Stellungen, echt oder erfunden. Wer hängt, verliert.
 {a} und {b} machen je zehn Sekunden Dirty Talk mit einem Stuhl. Die Runde entscheidet.
 {a} und {b} nennen gleichzeitig die Zahl ihrer Bettgeschichten. Die höhere gewinnt.
-{a} und {b} schauen sich aus zehn Zentimetern Abstand in die Augen. Wer zuerst zurückweicht oder küsst, verliert.
-{a} und {b} liefern sich einen Lapdance-Wettbewerb mit einem Stuhl. Die Runde entscheidet.
-{a} und {b} flüstern sich abwechselnd etwas Verdorbenes ins Ohr. Wer lacht oder rot wird, verliert.
-{a} und {b} ziehen abwechselnd ein Teil aus. Wer zuerst aufhört, verliert. Aufhören ist jederzeit okay.
-{a} und {b} essen eine Salzstange von beiden Enden. Wer zuerst loslässt, verliert.
-{a} und {b} tragen je eine heiße Sprachnachricht vor, live und ohne Handy. Die Runde entscheidet.
-{a} und {b} führen je den besten Schlafzimmerblick vor. Die Runde entscheidet.
-{a} und {b} nennen abwechselnd Stellungen, echt oder erfunden. Wer hängt, verliert.
-{a} und {b} nennen abwechselnd Orte für ein Abenteuer. Wer hängt, verliert.
-{a} und {b} öffnen einen Knopf oder eine Schleife mit nur einer Hand. Schneller gewinnt.
-{a} und {b} machen je ein Geräusch aus der letzten heißen Nacht nach. Die Runde entscheidet.
-{a} und {b} beschreiben je in drei Sätzen, wie sie jemanden verführen. Die Runde entscheidet.
-{a} und {b} schätzen, wie viele Leute die andere Person geküsst hat. Wer näher dran ist, gewinnt.
-{a} und {b} tanzen eng, bis jemand zuerst Abstand nimmt. Diese Person verliert.
-{a} und {b} essen eine Frucht oder einen Snack so verführerisch wie möglich. Die Runde entscheidet.
-{a} und {b} verkaufen sich als perfekte Affäre. Die Runde entscheidet.`.split('\n'),
-  alle: `Alle, die heute schon Sex hatten oder es sich selbst gemacht haben, {V3}.
-Alle, die diese Woche einen Porno geschaut haben, {T1}.
+{a} und {b} lesen je eine Zutatenliste vor, als wäre es ein Porno. Die Runde entscheidet.
+{a} und {b} erfinden je einen Pornotitel über ihren Beruf. Der bessere gewinnt.`.split('\n'),
+  alle: `Alle, die diese Woche einen Porno geschaut haben, {T1}.
+Alle, die es sich heute schon selbst gemacht haben, {V3}.
+Alle, die diese Woche Sex hatten, {V2}.
+Alle, die länger als ein halbes Jahr keinen Sex hatten, {V3}. Ihr habt es euch verdient.
 Alle, die schon mal Analsex hatten, {T2}.
-Alle, die schon mal beim Blowjob oder Lecken lachen mussten, {T2}.
-Alle, die ihren Schwanz schon mal gemessen haben, {T2}. Und alle, die schon mal einen gemessen haben, auch.
-Alle, die gerade keine Unterwäsche tragen, {V3}.
-Alle, die schon mal ein Nacktbild an die falsche Person geschickt haben, {T3}.
-Alle, die schon mal Sex hatten, während nebenan jemand wach war, {T2}.
-Alle, die schon mal ohne Vorspiel losgelegt und es bereut haben, {T1}.
-Alle, die im Intimbereich gerade rasiert sind, {T1}.
-Alle, die schon mal einen Porno gedreht haben, und sei es nur fürs eigene Handy, {T3}.
-Alle, die beim Sex schon mal vom Bett gefallen sind, {T2}.
-Alle, die schon mal Sex im Freien hatten, {T2}.
+Alle, die schon mal einen Dreier hatten, {T3}.
 Alle, die schon mal einen Orgasmus vorgetäuscht haben, {T2}.
 Alle, die schon mal beim Sex erwischt wurden, {T2}.
-Alle, die schon mal ein heißes Bild verschickt haben, {T1}.
-Alle, die ein Spielzeug im Nachttisch haben, {V2}.
-Alle, die schon mal einen Dreier hatten oder wollten, {T2}. Welches von beidem, bleibt offen.
-Alle, die schon mal etwas mit dem Ex hatten, als es längst vorbei war, {T2}.
-Alle, die schon mal beim Akt den falschen Namen gesagt haben, {T3}.
+Alle, die schon mal Sex im Freien hatten, {T2}.
 Alle, die schon mal Sex im Auto hatten, {T1}.
-Alle, die schon mal jemanden gefesselt haben oder gefesselt wurden, {V2}.
-Alle, die schon mal mit jemandem im Bett waren, den die halbe Runde kennt, {T2}.
-Alle, die länger als ein halbes Jahr keinen Sex hatten, {V3}. Ihr habt es euch verdient.
-Alle, die schon mal mittendrin eingeschlafen sind, {T3}.
-Alle, die schon mal ein Rollenspiel probiert haben, {T1}.
-Alle, die schon mal am selben Tag zwei Leute geküsst haben, {T2}.
-Alle, die gerade an eine bestimmte Person denken, {T1}.
-Alle, die in diesem Spiel schon rot geworden sind, {T1}.
-Alle, die schon mal jemanden aus dieser Runde geküsst haben, {T2}.
-Alle, die schon mal jemanden aus dieser Runde küssen wollten, {T1}.
-Alle, die mit Licht an mögen, {T1}. Alle anderen auch, wegen der Heimlichtuerei.
+Alle, die schon mal beim Blasen oder Lecken lachen mussten, {T2}.
+Alle, die schon mal beim Deepthroaten würgen mussten, {T2}.
+Alle, die ihren Schwanz schon mal gemessen haben, {T2}. Wer aufgerundet hat, {t1} extra.
+Alle, die gerade keine Unterwäsche tragen, {V3}.
+Alle, die im Intimbereich gerade rasiert sind, {T1}.
+Alle, die ein Sexspielzeug besitzen, {V2}.
+Alle, die schon mal gefesselt haben oder gefesselt wurden, {V2}.
+Alle, die schon mal ein Nacktbild verschickt haben, {T1}.
+Alle, die schon mal ein Nacktbild an die falsche Person geschickt haben, {T3}.
+Alle, die sich schon mal beim Sex gefilmt haben, {T3}.
+Alle, die beim Sex schon mal den falschen Namen gesagt haben, {T3}.
+Alle, die beim Sex schon mal vom Bett gefallen sind, {T2}.
+Alle, die mittendrin schon mal eingeschlafen sind, {T3}.
+Alle, die mehr auf Arsch als auf Titten stehen, {T1}. Der Rest danach auch.
+Alle, die schon mal geschluckt haben, {T2}.
+Alle, die schon mal gekommen sind, bevor es richtig losging, {T2}.
 Alle, die schon mal am Arbeitsplatz etwas hatten, {T3}.
-Alle, die nach dem ersten Date schon mal zusammen aufgewacht sind, {T1}.
-Alle, die gerade unpassende Unterwäsche tragen, {T1}. Beweise sind freiwillig.
-Alle, die eine Liste führen, und sei es im Kopf, {T2}.`.split('\n'),
-  regel: `{a} sagt statt „Glas“ nur noch „Schwanz“. Sonst {pt1} {a}.
+Alle, die mehr als zehn Bettgeschichten haben, {T2}.
+Alle, die schon mal wegen Krach vom Nachbarn ermahnt wurden, {V3}.
+Alle, die schon mal Sex mit dem Ex hatten, als es längst vorbei war, {T2}.`.split('\n'),
+  regel: `{a} beendet jeden Satz mit „im Bett“. Sonst {pt1} {a}.
+{a} sagt statt „Glas“ nur noch „Schwanz“. Sonst {pt1} {a}.
 Wer trinkt, stöhnt danach. Wer es vergisst, {t1}.
-{a} kommentiert jede Karte mit „So mag ich das“. Sonst {pt1} {a}.
-Vor jedem Satz sagt {a} „Schatz“. Sonst {pt1} {a}.
-{a} und {b} dürfen nur noch flüstern, wenn sie miteinander sprechen. Sonst {B1}.
 Das Wort „Sex“ ist verboten. Wer es sagt, {t1}. Findet andere Wörter.
-{a} beendet jeden Satz mit „im Bett“. Sonst {pt1} {a}.
-Wer rot wird, {t1}. Die Runde entscheidet.
-{a} muss jede Frage mit einer zweideutigen Antwort kontern. Sonst {pt1} {a}.
-Wer ein Kompliment bekommt, muss ein heißeres zurückgeben. Sonst {t1}.
-{a} und {b} halten Körperkontakt, egal wie klein. Sonst {B1}. Aufhören ist jederzeit okay.
-Wer wegschaut, wenn jemand Blickkontakt hält, {t1}.
-{a} spricht mit Schlafzimmerstimme. Sonst {pt1} {a}.`.split('\n'),
-  wahl: `Wer hat den Größten? Reine Vermutung.
-Wer gibt den besten Blowjob?
-Wer leckt am besten?
-Wer kommt am schnellsten?
-Wer macht es sich am häufigsten selbst?
-Wer hat die längste Liste?
-Wer steht auf richtig hart?
-Wer schaut die seltsamsten Pornos?
-Wer würde sich beim Sex filmen lassen?
-Wer hatte die meisten One-Night-Stands?
-Wer ist im Bett am lautesten?
-Wer hat die schmutzigste Fantasie?
-Wer tut unschuldig und ist es überhaupt nicht?
-Wer würde sofort bei einem Dreier mitmachen?
-Wer hat das spannendste Spielzeug zu Hause?
-Wer führt im Bett Regie?
-Wer hatte in diesem Jahr am meisten Spaß?
-Wer schickt die heißesten Nachrichten?
-Wer hatte schon Sex an einem Ort mit Hausverbot?
-Wer küsst am besten? Wer es herausfinden will, fragt höflich.
-Wer steht heimlich auf Fesseln?
-Wer wäre die beste Affäre?
-Wer wäre die gefährlichste Affäre?
-Wer würde für Geld strippen?
-Wer würde sogar ohne Geld strippen?
-Wer hat die beste Ausdauer?
-Wer redet mittendrin noch über die Arbeit?
-Wer hat hier schon mal an jemanden aus der Runde gedacht?
-Wer geht heute nicht allein nach Hause?`.split('\n'),
-  reihum: `Wörter für Selbstbefriedigung
-Sachen, die man beim Sex stöhnen kann
+{a} kommentiert jede Karte mit „So mag ich das“. Sonst {pt1} {a}.
+{a} spricht mit Pornostimme. Sonst {pt1} {a}.`.split('\n'),
+  reihum: `Wörter für Sex, ohne das Wort zu benutzen
+Wörter für Selbstbefriedigung
+Wörter für Titten
 Dinge, die ungefähr so groß sind wie ein Schwanz
+Dinge, die man beim Blowjob nicht sagen sollte
+Sachen, die man beim Sex stöhnen kann
 Porno-Titel, frei erfunden
 Sexspielzeuge
-Dinge, die man beim Blowjob nicht sagen sollte
-Orte für ein spontanes Abenteuer
-Wörter für Sex, ohne das Wort zu benutzen
-Dinge, die sexy klingen, es aber nicht sind
-Stellungen, die es geben sollte
-Dinge, die man ins Schlafzimmer mitnehmen kann
-Sätze, die sofort alles ruinieren
-Sätze, die sofort funktionieren
-Körperstellen, die unterschätzt werden
-Rollen für ein Rollenspiel
-Geräusche der Nachbarn und ihre harmlose Erklärung
-Lieder für die perfekte Schlafzimmer-Playlist, nur der Titel
-Gründe, morgens noch liegen zu bleiben
-Titel für einen Erotikfilm in eurer Stadt
-Ausreden, wenn plötzlich jemand reinkommt`.split('\n'),
-  oder: `Schlucken|Spucken
+Stellungen, echt oder erfunden
+Orte für einen Quickie
+Dinge, die man nicht als Gleitmittel nehmen sollte
+Sätze, die beim Sex sofort alles ruinieren
+Ausreden, wenn plötzlich jemand reinkommt
+Fetische, echt oder erfunden`.split('\n'),
+  oder: `Arsch|Titten
+Schlucken|Spucken
 Groß und ahnungslos|Klein und genial
-Blowjob|Lecken
+Dick|Lang
+Blasen und Lecken geben|Blasen und Lecken bekommen
 Von hinten|Von vorn
-Nur noch Oralsex|Nie wieder Oralsex
-Zu früh kommen|Gar nicht kommen
+Oben|Unten
+Hart|Zärtlich
+Dominant|Unterwürfig
 Rasiert|Natur
-Dreier mit zwei Männern|Dreier mit zwei Frauen
+Licht an|Licht aus
+Dirty Talk|Absolute Stille
 Quickie auf dem Klo|Drei Stunden im Bett
 Porno schauen|Porno drehen
-Oben|Unten
-Langsam|Wild
-Führen|Geführt werden
-Augen verbinden|Hände festhalten
-Dusche|Küche
-Morgens|Mitten in der Nacht
-Nie wieder küssen|Nie wieder Vorspiel
-Leise sein müssen|Laut sein dürfen
-Zuschauen|Angeschaut werden
-Heiße Nachrichten|Heißer Anruf
-Erwischt werden|Jemanden erwischen
-Im Zelt|Im Auto
-Eine unvergessliche Nacht|Ein Jahr guter Durchschnitt
-Dessous|Gar nichts
-Kratzer auf dem Rücken|Knutschfleck am Hals
-Dein Ex liest deine Fantasien|Deine Mutter liest deine Chats
-Massage|Striptease`.split('\n'),
+Nur noch Oralsex|Nie wieder Oralsex
+Nie wieder Sex|Nie wieder Masturbieren
+Zu früh kommen|Gar nicht kommen
+Dreier mit zwei Männern|Dreier mit zwei Frauen
+Fesseln|Gefesselt werden
+Dessous|Komplett nackt
+Morgens|Nachts
+Dusche|Küchentisch
+Sex mit Socken|Sex mit laufendem Fernseher
+Eltern erwischen dich|Du erwischst deine Eltern
+Deepthroat|Handjob
+Auf die Titten|Auf den Arsch`.split('\n'),
   fluch: `Handmaß: Alle zeigen auf drei mit den Händen ihre Lieblingsgröße. Wer am weitesten vom Rest weg ist, {t2}.
-Chor der Lust: Alle stöhnen gleichzeitig, von leise bis laut. {a} dirigiert und bestimmt, wer {n2} bekommt.
-Beichtzettel: Alle nennen reihum ihre Zahl an Bettgeschichten. Wer schweigt, {t1}, und niemand fragt nach.
-Die Kerze flackert: {a} sucht sich jemanden, der Lust hat. Beide verschwinden zwei Minuten vor die Tür. Was passiert, bleibt dort.
-Schankraum-Tausch: Alle setzen sich neben die Person, die sie am attraktivsten finden. Kein Kommentar erlaubt.
-Der Wirt dimmt das Licht. Bis zur nächsten Karte sprechen alle nur im Flüsterton.
-Der Rabe hat etwas gehört: {a} erzählt ein heißes Gerücht über sich selbst. Die Runde rät, ob es stimmt.
-Flaschendrehen: {a} dreht. Wollen beide, wird geküsst. Will eine Person nicht, gibt es ein High Five.
-Beichtstunde: Alle halten sich die Augen zu. Wer schon mal so richtig an jemanden aus der Runde gedacht hat, hebt die Hand. {a} schaut als Einzige oder Einziger und schweigt.
+Chor der Lust: Alle stöhnen gleichzeitig, von leise bis laut. Wer lacht, {t2}.
+Zahlenbeichte: Alle nennen reihum ihre Zahl an Bettgeschichten. Wer schweigt, {t1}, und niemand fragt nach.
 Abkühlung: Alle trinken ein Glas Wasser. Ihr habt es nötig.
-Kleidertausch: {a} und {b} tauschen ein Kleidungsstück, wenn beide mögen.`.split('\n')
+Arsch oder Titten: Alle rufen auf drei ihre Wahl. Die Minderheit {t2}.`.split('\n')
 };
 for (const k in SCHARF) RUNDE[k].push(...SCHARF[k].map(x => '4|' + x));

@@ -1,6 +1,10 @@
 # Bühne frei
 
-Fünf Partyspiele für ein iPhone: **Imposter**, **Letzte Runde** (Trinkspiel, auch ohne Alkohol), **Tabu-Mix**, **Geheime Missionen** und **Mordnacht** (Krimi auf dem Spielbrett).
+Sechs Partyspiele fürs iPhone: **Werwolf** (eigener Bereich im Ordner `werwolf`), **Imposter**, **Letzte Runde** (Trinkspiel, auch ohne Alkohol), **Tabu-Mix**, **Geheime Missionen** und **Mordnacht** (Krimi im Schloss, auch mit mehreren Handys).
+
+## Mehrere Handys
+
+Die Mordnacht verbindet die Handys direkt miteinander (WebRTC über den kostenlosen PeerJS-Dienst). Klappt das im Netz nicht, laufen die Nachrichten verschlüsselt über einen öffentlichen MQTT-Vermittler. Ein eigener Server ist nicht nötig.
 
 ## Online stellen
 
@@ -28,6 +32,7 @@ Schriften: Cinzel (SIL Open Font License).
 | `data.js` | Begriffe, Fragen, Karten, Missionen (hier könnt ihr eigene ergänzen) |
 | `icons.js` | Symbole, Karten und Spielbrett der Mordnacht |
 | `scene.js` | Titelbild |
+| `v/` | Fremdcode: PeerJS und qrcode-generator (beide MIT) |
 | `sw.js` | Offline-Speicher |
 
 Lokal testen: `python3 -m http.server` im Ordner starten und `http://localhost:8000` öffnen.
