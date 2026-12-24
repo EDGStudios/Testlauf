@@ -551,155 +551,120 @@ Wie viele Sekunden brauchte Usain Bolt beim 100-Meter-Weltrekord?|9,58 Sekunden`
 
 /* Geheime Missionen: "Punkte|Text"  – {p} wird durch einen Mitspieler ersetzt */
 const MISSIONS = {
-  locker: `1|Bring {p} dazu, dir das eigene Handy in die Hand zu geben.
-1|Stoß dreimal am Abend auf etwas völlig Unwichtiges an.
-1|Bring {p} dazu, dir etwas zu trinken zu holen.
-1|Lass {p} dreimal hintereinander „Ja“ sagen.
-1|Sag in einem Gespräch das Wort „Quietscheente“, ohne dass jemand nachfragt.
-1|Bring {p} zum Gähnen.
-1|Bring jemanden dazu, dir ein Foto vom eigenen Haustier oder Essen zu zeigen.
-1|Mach mit {p} ein High Five, das {p} beginnt.
-1|Lass dir von {p} einen Film oder eine Serie empfehlen und notiere sie sichtbar.
-1|Bring zwei Leute dazu, über das Wetter zu reden.
-1|Sprich {p} zehn Minuten lang mit einem neuen Spitznamen an.
-1|Bring {p} dazu, sich am Kopf zu kratzen, indem du es selbst dauernd machst.
-1|Lobe dreimal etwas völlig Belangloses in der Wohnung.
-1|Bring {p} dazu, ein Lied zu summen oder mitzusingen.
-1|Tausche unauffällig mit jemandem den Sitzplatz.
-1|Beende drei Sätze mit „… sagt zumindest mein Steuerberater“.
-1|Bring {p} dazu, dir einen Witz zu erzählen.
-1|Lass {p} raten, wie spät es ist, ohne aufs Handy zu schauen.
-1|Verschränke immer gleichzeitig mit {p} die Arme, insgesamt dreimal.
-1|Bring jemanden dazu, eine Sprachnachricht vorzuspielen.
-2|Bring drei Leute dazu, gleichzeitig aufzustehen.
-2|Bring {p} dazu, etwas auszuziehen, zum Beispiel Schuhe, Jacke oder Mütze.
-2|Trage mindestens zehn Minuten lang etwas, das {p} gehört.
-2|Starte ein Gruppenfoto, ohne es selbst vorzuschlagen.
-2|Erzähl eine erfundene Geschichte so, dass {p} sie glaubt.
-2|Bring {p} dazu, „Das ist ja verrückt“ zu sagen.
-2|Bring eine ganze Runde dazu, gemeinsam zu klatschen.
-1|Bring {p} dazu, dir recht zu geben, obwohl du offensichtlich Quatsch erzählst.
-1|Lass {p} raten, welches Sternzeichen du hast.
-1|Leg heimlich etwas in die Nähe von {p}, das dort nicht hingehört. Es muss 15 Minuten liegen bleiben.
-1|Bring zwei Leute dazu, dasselbe Getränk zu nehmen wie du.
-1|Bedanke dich dreimal überschwänglich für etwas Winziges.
-1|Bring {p} dazu, aus dem Fenster zu schauen.
-1|Bring das Wort „grundsätzlich“ in drei Sätzen unter.
-1|Bring {p} dazu, dir einen Snack zu reichen.
+  locker: `1|Bring {p} dazu, dir recht zu geben, obwohl du deine Meinung gerade erst erfunden hast.
 1|Lass dir von {p} etwas erklären, das du längst weißt.
-1|Bring jemanden dazu, sein Horoskop vorzulesen.
-1|Zeig {p} etwas an der Decke, das gar nicht da ist.
+1|Bring {p} dazu, etwas für dich zu holen, ohne direkt darum zu bitten.
+1|Setz dich im Lauf des Abends auf einen Platz, auf dem vorher {p} saß.
+1|Nimm dieselbe Körperhaltung ein wie {p}, dreimal an diesem Abend.
+1|Bring {p} zum Gähnen, indem du selbst gähnst.
+1|Bring das Wort „grundsätzlich“ in drei verschiedenen Gesprächen unter.
+1|Bring das Wort „Leuchtturm“ in einem ganz normalen Satz unter.
+1|Bring das Wort „Gartenzaun“ unter, ohne dass jemand nachfragt.
+1|Bring das Wort „Schaltjahr“ ins Gespräch, als wäre es nichts.
+1|Sag dreimal am Abend „Das sagt meine Nachbarin auch immer“.
+1|Erwähne zweimal beiläufig einen Cousin namens Detlef, den es nicht gibt.
+1|Trink dreimal genau dann einen Schluck, wenn {p} trinkt.
+1|Bring {p} dazu, auf die Uhr oder das Handy zu schauen, ohne nach der Uhrzeit zu fragen.
+1|Bring {p} dazu, aus dem Fenster zu schauen.
+1|Bring {p} dazu, sich umzudrehen, ohne den Namen zu sagen.
+1|Bring {p} dazu, von der Grundschule zu erzählen, ohne direkt danach zu fragen.
+1|Bring {p} dazu, von einem Urlaub zu erzählen, ohne das Wort „Urlaub“ zu sagen.
+1|Finde heraus, was {p} heute gefrühstückt hat, ohne direkt danach zu fragen.
+1|Finde heraus, wann {p} heute aufgestanden ist, ohne direkt danach zu fragen.
+1|Finde heraus, welche Serie {p} zuletzt gesehen hat, ohne direkt danach zu fragen.
+1|Finde den zweiten Vornamen von jemandem heraus oder ob es keinen gibt, ohne direkt zu fragen.
+1|Finde heraus, welches Haustier {p} gern hätte, ohne direkt danach zu fragen.
+1|Lenk ein Gespräch aufs Wetter, ohne es selbst zuerst zu erwähnen.
+1|Lenk ein Gespräch auf Möbel.
+1|Lenk ein Gespräch auf Vögel und halte es eine Minute am Laufen.
+1|Bring jemanden dazu, dir ungefragt ein Foto auf dem Handy zu zeigen.
+1|Bring {p} dazu, dir eine Serie, einen Film oder ein Lied zu empfehlen.
+1|Verrücke einen Gegenstand auf dem Tisch dreimal ein kleines Stück, ohne dass es jemand anspricht.
+1|Leg etwas Kleines neben {p}, das dort nicht hingehört. Es muss 15 Minuten liegen bleiben.
+1|Tausche unauffällig den Platz von zwei Gläsern, die niemand benutzt.
+1|Lass {p} zehn Minuten lang immer zuerst ausreden.
 1|Stell {p} fünf Fragen hintereinander, ohne selbst etwas zu erzählen.
-1|Lass {p} einen Satz von dir wiederholen, weil du angeblich nicht gehört hast, was du gesagt hast.
-1|Bring jemanden dazu, sich die Hände zu waschen.
-1|Mach zu drei Leuten ein ehrliches Kompliment über ihre Schuhe.
-1|Bring {p} dazu, die Beine zu überkreuzen, indem du es vormachst.
-1|Bring jemanden dazu, dir seine Lieblingsnudelsorte zu verraten.
-1|Lass {p} drei Mal etwas für dich aufheben oder halten.
-1|Erwähne dreimal am Abend einen erfundenen Cousin namens Detlef.
-1|Bring {p} dazu, ein Lied in die Warteschlange zu packen, das du wolltest.
-2|Bring drei Leute dazu, nacheinander zu niesen oder so zu tun.
-2|Bring {p} dazu, dir etwas auf die Hand zu malen oder zu schreiben.
-2|Bring die Runde dazu, über Dinosaurier zu reden. Mindestens zwei Minuten.
-2|Bring {p} dazu, freiwillig etwas aufzuräumen.
-2|Bring jemanden dazu, ein Tiergeräusch nachzumachen.
-2|Trag fünf Minuten lang etwas Seltsames auf dem Kopf, ohne es zu erklären.
-2|Lass {p} deine Schuhgröße schätzen und tu dann beleidigt.
-2|Bring {p} dazu, eine Wette mit dir einzugehen, und verliere sie absichtlich.
-2|Bring zwei Leute dazu, gleichzeitig dasselbe Wort zu sagen.
-2|Organisiere ein Schere-Stein-Papier-Turnier mit mindestens vier Leuten.
-2|Überzeuge {p}, dass du ein Instrument spielst, das du nicht spielst.
-2|Bring jemanden dazu, dir ein Rezept zu diktieren.
-2|Bring {p} dazu, ein Gedicht oder einen Reim aufzusagen.
-2|Lass dich von {p} fotografieren und reklamiere das Bild mindestens zweimal.
-2|Bring eine Person dazu, auf einem Bein zu stehen.
-2|Bring die Runde dazu, einen gemeinsamen Teamnamen zu beschließen.
-2|Bring {p} dazu, dir etwas beizubringen, das du heute noch vorführst.`,
-  frech: `2|Überzeuge {p}, dass ihr euch schon als Kinder einmal begegnet seid.
-2|Bring {p} dazu, eine Tanzbewegung vorzumachen.
-2|Bring {p} dazu, dir das letzte Foto in der Galerie zu zeigen.
-2|Sprich fünf Minuten lang mit leichtem Akzent. Wer es anspricht, erwischt dich.
-2|Bring {p} dazu, einen Promi nachzumachen.
-2|Verstecke einen Gegenstand von {p} und hilf beim Suchen.
-2|Zettle eine Diskussion darüber an, ob Ananas auf Pizza gehört. Sie muss drei Minuten halten.
-2|Bring {p} dazu, eine peinliche Geschichte aus der Schulzeit zu erzählen.
-2|Sag zu {p} dreimal „Du weißt genau, was du getan hast“ und lös es nicht auf.
-2|Bring jemanden dazu, etwas zu googeln, das du dir gerade ausgedacht hast.
-2|Halte mit {p} zehn Sekunden Blickkontakt, ohne zu lachen.
-2|Bring {p} dazu, einen Toast auf dich auszusprechen.
-2|Bring drei verschiedene Leute dazu, dich zu umarmen.
-2|Lass {p} beim Armdrücken gewinnen und fordere sofort eine Revanche.
-2|Überrede zwei Leute zu einem Wettbewerb, den es nicht gibt, zum Beispiel Langsamtrinken.
-2|Bring {p} dazu, ein Lied anzumachen, das alle peinlich finden.
-3|Starte eine Polonaise mit mindestens drei Leuten.
-3|Bring {p} dazu, jemanden anzurufen, der nicht hier ist.
-3|Bring die ganze Runde dazu, zehn Sekunden still zu sein.
-3|Bring {p} dazu, einen Karaoke-Refrain laut zu singen.
-3|Halte eine kurze Rede und bekomme echten Applaus.
-3|Überzeuge die Runde von einem erfundenen Feiertag, auf den alle anstoßen.
-3|Bring {p} dazu, dir etwas zu versprechen, vor Zeugen.
-3|Tausche mit {p} ein Kleidungsstück.
-2|Rede drei Minuten lang wie eine Nachrichtensprecherin oder ein Nachrichtensprecher.
-2|Bring {p} dazu, die eigene Lache nachzumachen.
-2|Bring {p} dazu, sich bei dir für etwas zu entschuldigen, das nie passiert ist.
-2|Sag fünf Minuten lang zu allem, was {p} sagt, „interessant, sehr interessant“.
-2|Bring {p} dazu, die ersten drei Emojis der eigenen Tastatur vorzulesen.
-2|Überzeuge zwei Leute, dass es morgen schneit, regnet oder brütend heiß wird.
-2|Bring {p} dazu, einen Werbespruch laut aufzusagen.
-2|Flüstere {p} etwas völlig Belangloses zu und tu so, als wäre es ein Riesengeheimnis.
-2|Bring jemanden dazu, seinen Lebenslauf in drei Sätzen zu erzählen.
-2|Behaupte, du hättest ein Déjà-vu, und zieh es fünf Minuten durch.
-2|Bring {p} dazu, einen Zungenbrecher zu versuchen.
-2|Bring {p} dazu, über die eigene Frisur aus der Schulzeit zu sprechen.
-2|Bring jemanden dazu, sein Akkuproblem ausführlich zu erklären.
-2|Bring {p} dazu, einen Handstand, eine Rolle oder einen Spagat zu versuchen oder ernsthaft abzulehnen.
-2|Kommentiere zwei Minuten lang alles, was {p} tut, wie bei einem Fußballspiel.
-2|Bring {p} dazu, dir die älteste Nachricht mit einer Person aus dieser Runde zu zeigen.
-2|Lass {p} deine Stimme oder deine Art zu reden nachmachen.
-2|Sorge dafür, dass {p} mindestens zweimal „Hä?“ sagt.
-3|Bring drei Leute dazu, denselben Tanzschritt gleichzeitig zu machen.
-3|Bring die Runde dazu, für {p} ein Ständchen zu singen.
-3|Überzeuge {p}, dir die Schuhe zuzubinden.
-3|Bring {p} dazu, einen Moderationstext für diesen Abend zu improvisieren.
-3|Bring alle dazu, ihre Handys fünf Minuten auf einen Haufen zu legen.
-3|Lass zwei Leute gegeneinander eine Laudatio auf dich halten.
-3|Bring {p} dazu, eine Sprachnachricht mit Gesang zu verschicken.
-3|Erfinde eine Begrüßung mit {p} und bring zwei weitere Leute dazu, sie zu benutzen.
-3|Bring {p} dazu, etwas völlig Alltägliches wie im Teleshopping zu verkaufen.
-3|Führe mit {p} ein Gespräch von einer Minute, das nur aus Fragen besteht.
-3|Bring die ganze Runde dazu, an einem Getränk oder Snack zu riechen und zu urteilen.`,
-  ab18: `2|Bring {p} dazu, vom schlimmsten Date zu erzählen.
-2|Bring {p} dazu, das eigene Dating-Profil zu zeigen oder zu beschreiben.
-2|Mach {p} drei Komplimente, die jedes Mal etwas flirtiger werden.
-2|Bring {p} dazu, vom ersten Kuss zu erzählen.
-2|Bring die Runde dazu, über den peinlichsten Morgen danach zu reden.
-2|Bring jemanden dazu, den eigenen Beziehungsstatus ungefragt zu erklären.
-2|Bring {p} dazu, den schlechtesten Anmachspruch aller Zeiten vorzutragen.
-2|Lass {p} raten, welche Farbe deine Unterwäsche hat.
-3|Bring {p} dazu, den eigenen Promi-Crush mit Begründung zu gestehen.
-3|Starte eine Runde „Ich hab noch nie“, ohne den Namen des Spiels zu sagen.
-3|Bring zwei Leute dazu, einen kitschigen Heiratsantrag nachzuspielen.
-3|Bring {p} dazu, die eigene größte Red Flag zuzugeben.
-3|Bring {p} dazu, dir eine Flirtnachricht laut vorzulesen, neu oder uralt.
-3|Verteile Punkte für den besten Hüftschwung und finde mindestens drei Teilnehmer.
-2|Bring {p} dazu, das eigene Beuteschema in drei Wörtern zu beschreiben.
-2|Bring {p} dazu, von der schlimmsten Abfuhr zu erzählen.
-2|Bring jemanden dazu, die seltsamste Nachricht aus einer Dating-App nachzuerzählen.
-2|Bring {p} dazu, jemandem aus einer Serie den Titel „heiß“ zu geben.
-2|Lass {p} deinen Flirtfaktor von eins bis zehn bewerten.
-2|Bring {p} dazu, zu verraten, wie lange die längste Durststrecke war.
-2|Bring die Runde dazu, über Kosenamen zu lästern.
-2|Bring {p} dazu, ein Kompliment über dein Aussehen zu machen, ohne danach zu fragen.
-2|Bring {p} dazu, den ungewöhnlichsten Ort für einen Kuss zu nennen.
-2|Bring {p} dazu, zuzugeben, wessen Profil zuletzt gestalkt wurde.
-2|Bring jemanden dazu, eine Trennungsgeschichte mit Happy End zu erzählen.
-3|Bring {p} dazu, einen Schlafzimmerblick vorzuführen.
-3|Bring zwei Leute dazu, einen Flirt in einer Bar nachzuspielen.
-3|Bring {p} dazu, die perfekte Anmache für dich zu erfinden.
-3|Bring die Runde dazu, über die drei wichtigsten Regeln beim Fremdflirten abzustimmen.
-3|Bring {p} dazu, eine Sache von der eigenen Wunschliste zu verraten.
-3|Bring {p} dazu, einen Liebesbrief an den Kühlschrank zu improvisieren.
-3|Bring jemanden dazu, eine Weinflasche erotisch zu beschreiben.`
+1|Wiederhole im Gespräch dreimal das letzte Wort von {p}, als würdest du nachdenken.
+1|Nicke {p} im Lauf des Abends fünfmal zu, ohne etwas zu sagen.
+1|Mach {p} ein ehrliches Kompliment, das nichts mit dem Aussehen zu tun hat.
+1|Lob einen ganz gewöhnlichen Gegenstand im Raum, bis dir jemand zustimmt.
+1|Bring {p} dazu, einen Snack zu nehmen, ohne ihn anzubieten.
+1|Bring {p} dazu, sich am Kopf oder im Gesicht zu kratzen, indem du es selbst tust.
+1|Steh auf, kurz nachdem {p} aufgestanden ist, zweimal an diesem Abend.
+2|Bring {p} dazu, einen Satz zu wiederholen, obwohl du ihn genau verstanden hast. Dreimal am Abend.
+2|Sorg dafür, dass {p} dreimal „Genau“ sagt.
+2|Sorg dafür, dass {p} das Wort „eigentlich“ sagt, während ihr zu zweit redet.
+2|Bring {p} dazu, eine Farbe zu nennen, ohne nach einer Farbe zu fragen.
+2|Bring {p} dazu, eine Zahl über hundert zu sagen, ohne nach einer Zahl zu fragen.
+2|Bring {p} dazu, den Namen einer Stadt im Ausland zu sagen.
+2|Bring {p} dazu, ein Tier zu erwähnen, ohne selbst eins zu nennen.
+2|Bring zwei Leute dazu, über dasselbe Gericht zu reden.
+2|Bring zwei Leute dazu, miteinander zu reden, und zieh dich unauffällig aus dem Gespräch zurück.
+2|Bring jemanden dazu, das Licht, die Musik oder ein Fenster zu verändern, ohne darum zu bitten.
+2|Bring {p} dazu, ein Lied mitzusummen, das du nebenbei gesummt hast.
+2|Bring {p} dazu, dir den eigenen Stift, das Feuerzeug oder etwas Ähnliches zu leihen, und gib es erst eine halbe Stunde später zurück.
+2|Bring ein Gerücht über dich selbst in Umlauf, das harmlos und frei erfunden ist. Jemand anderes muss es weitererzählen.
+2|Erzähl {p} eine erfundene Kleinigkeit aus deiner Woche, ohne dass Zweifel aufkommen.
+2|Bring jemanden dazu, dir einen Rat zu geben, den du gar nicht brauchst.
+2|Lenk das Gespräch auf Dinosaurier, ohne das Wort selbst zuerst zu sagen.
+2|Bring {p} dazu, eine Kindheitserinnerung zu erzählen, indem du zuerst eine eigene erzählst.
+2|Bring drei Leute dazu, nacheinander auf ihr Handy zu schauen.
+2|Steh irgendwann genau zwischen {p} und einer anderen Person, während die beiden reden, und lass es natürlich wirken.
+2|Bring {p} dazu, einen Gegenstand für dich zu halten, und nimm ihn mindestens eine Minute nicht zurück.
+2|Bring {p} dazu, dir von einem Nachbarn oder einer Nachbarin zu erzählen.
+2|Bring {p} dazu, jemandem im Raum etwas auszurichten, das du genauso gut selbst sagen könntest.
+2|Bring {p} dazu, etwas im Internet nachzuschlagen, um eine Frage von dir zu klären.
+2|Bring {p} dazu, das Wort „früher“ zu sagen.`,
+  frech: `2|Behaupte ganz nebenbei etwas falsches Unwichtiges, bis {p} dich verbessert.
+2|Bring {p} dazu, eine Meinung zu verteidigen, der du vorher selbst widersprochen hast, obwohl du ihr zustimmst.
+2|Gib einen Satz, den {p} heute gesagt hat, später als deinen eigenen aus, ohne dass es auffällt.
+2|Übernimm eine typische Geste von {p}, bis sie dir fünfmal gelungen ist.
+2|Übernimm ein Lieblingswort von {p} und benutz es viermal.
+2|Nenn {p} zweimal beim falschen Namen und verbessere dich sofort, als wäre nichts.
+2|Erzähl dieselbe kurze Geschichte zwei Leuten mit unterschiedlichem Ende.
+2|Tu so, als hättest du {p} schon einmal von etwas erzählt, das du gerade zum ersten Mal erwähnst.
+2|Sprich einen Satz an, den {p} angeblich letzte Woche gesagt hat, und bekomm ein „Kann sein“ oder etwas Ähnliches.
+2|Bring {p} dazu, sich an etwas zu erinnern, das so nie passiert ist. Löst es am Ende des Abends auf.
+2|Bring {p} dazu, dir ungefragt noch einmal etwas zu erklären, das du absichtlich leicht falsch verstanden hast.
+2|Wechsle dreimal das Thema, sobald {p} eine Frage stellt, ohne dass es auffällt.
+2|Lass im Gespräch mit {p} zweimal eine lange Pause, bis {p} von selbst weiterredet.
+2|Lächle {p} jedes Mal an, wenn ein bestimmtes Wort fällt. Such dir das Wort jetzt aus.
+2|Sag „Du weißt ja, wie das ist“ zu {p} und bekomm ein Ja, ohne zu erklären, was du meinst.
+2|Versteck einen kleinen Gegenstand von {p} an einem leicht auffindbaren Ort und hilf beim Suchen.
+2|Dreh drei Dinge im Raum um, zum Beispiel ein Buch, eine Tasse oder ein Bild. Niemand darf dich sehen.
+2|Bring {p} dazu, leiser zu sprechen, indem du selbst immer leiser wirst.
+2|Bring {p} dazu, schneller zu sprechen, indem du selbst immer schneller wirst.
+2|Bring {p} dazu, einen Schritt zurückzugehen oder sich zurückzulehnen, ohne {p} zu berühren.
+2|Bring {p} dazu, dir auf die Schuhe zu schauen, ohne sie zu erwähnen.
+2|Bring {p} dazu, sich nach oben umzusehen, indem du selbst immer wieder an die Decke schaust.
+2|Bring {p} dazu, über dieselbe Sache zweimal zu lachen.
+2|Bring {p} dazu, ein Geheimnis anzukündigen oder „Aber sag es nicht weiter“ zu sagen.
+2|Finde heraus, vor welchem Tier {p} sich ekelt, ohne direkt danach zu fragen.
+2|Finde heraus, was {p} zuletzt online bestellt hat, ohne direkt danach zu fragen.
+2|Finde eine Sache heraus, die {p} an dieser Wohnung ändern würde, ohne direkt danach zu fragen.
+2|Finde heraus, wen aus der Runde {p} am längsten kennt, ohne direkt danach zu fragen.
+2|Bring {p} dazu, freiwillig etwas wegzuräumen, ohne darum zu bitten.
+2|Bring {p} dazu, dich vor jemand anderem zu loben, ohne danach zu fragen.
+3|Bring zwei Leute dazu, über eine völlig unwichtige Frage zu streiten, und halt dich selbst heraus.
+3|Bring {p} dazu, einen Vorschlag zu machen, den eigentlich du im Kopf hattest.
+3|Bring die Runde dazu, die Plätze zu wechseln, ohne es selbst vorzuschlagen.
+3|Sorg dafür, dass ein Gruppenfoto entsteht, ohne es selbst vorzuschlagen.
+3|Sorg dafür, dass alle anstoßen, ohne es selbst vorzuschlagen.
+3|Sorg dafür, dass die Musik gewechselt wird, ohne es selbst vorzuschlagen.
+3|Sorg dafür, dass drei Leute gleichzeitig aufstehen, ohne sie aufzufordern.
+3|Sorg dafür, dass die ganze Runde kurz still ist, ohne darum zu bitten.
+3|Führ ein erfundenes Wort ein, bis jemand anderes es von selbst benutzt.
+3|Gib einer Sache im Raum einen Spitznamen, bis jemand anderes ihn übernimmt.
+3|Bring {p} dazu, das Wort „Verschwörung“ zu sagen, ohne es selbst zu benutzen.
+3|Bring {p} dazu, die Worte „Das glaube ich dir nicht“ zu sagen, während du die Wahrheit sagst.
+3|Überzeug {p} von einer erfundenen, harmlosen Tatsache. Löst sie am Ende des Abends auf.
+3|Lass zwei Leute unabhängig voneinander dieselbe erfundene Kleinigkeit über dich glauben.
+3|Bring {p} dazu, eine Frage zu beantworten, die du jemand anderem gestellt hast. Zweimal.
+3|Führ mit {p} ein Gespräch von einer Minute, in dem du nur Fragen stellst.
+3|Bring {p} dazu, dir eine Entscheidung abzunehmen, die du längst getroffen hast.
+3|Finde heraus, wer hier gerade auch einen Auftrag erfüllt, und bring die Person unauffällig aus dem Konzept.
+3|Lenk den Verdacht auf {p}, bis jemand sagt, dass {p} gerade einen Auftrag erfüllt.
+3|Tu so auffällig unauffällig, dass jemand dich zu Unrecht beschuldigt.`
 };
 
 /* Letzte Runde: Art -> "Stufe|Text" (1 locker, 2 wild, 3 ab 18)
@@ -1210,3 +1175,162 @@ Abkühlung: Alle trinken ein Glas Wasser. Ihr habt es nötig.
 Arsch oder Titten: Alle rufen auf drei ihre Wahl. Die Minderheit {t2}.`.split('\n')
 };
 for (const k in SCHARF) RUNDE[k].push(...SCHARF[k].map(x => '4|' + x));
+
+/* Gedankenleser: Gegensätze, links|rechts */
+const SKALEN = {
+  locker: `Kalt|Heiß
+Leise|Laut
+Alltäglich|Magisch
+Weich|Hart
+Langsam|Schnell
+Billig|Teuer
+Leicht|Schwer
+Klein|Riesig
+Alt|Modern
+Hässlich|Wunderschön
+Langweilig|Spannend
+Ungesund|Gesund
+Mild|Höllisch scharf
+Süß|Herzhaft
+Snack|Ganze Mahlzeit
+Schmeckt kalt|Schmeckt warm
+Frühstück|Mitternachtssnack
+Leicht zu kochen|Schwer zu kochen
+Trocken|Nass
+Rund|Eckig
+Harmlos|Gefährlich
+Traurig|Lustig
+Kindisch|Erwachsen
+Unwichtig|Überlebenswichtig
+Selten|Überall
+Kurz|Ewig lang
+Morgens|Nachts
+Winter|Sommer
+Stadt|Land
+Drinnen|Draußen
+Einfach zu lernen|Schwer zu lernen
+Einfach auszusprechen|Schwer auszusprechen
+Einfach zu tragen|Schwer zu tragen
+Passt in die Hosentasche|Passt in keine Garage
+Stinkt|Duftet
+Unbequem|Gemütlich
+Zerbrechlich|Unzerstörbar
+Glatt|Flauschig
+Unterschätzt|Überbewertet
+Unbekannt|Weltberühmt
+Schlechtes Geschenk|Perfektes Geschenk
+Schlechtes Haustier|Bestes Haustier
+Süßes Tier|Gruseliges Tier
+Schwaches Tier|Starkes Tier
+Dummes Tier|Schlaues Tier
+Schlechter Film|Meisterwerk
+Kinderfilm|Horrorfilm
+Popcornkino|Kunstfilm
+Einschlafmusik|Partymusik
+Peinliche Musik|Zeitlose Musik
+Schlechtes Hobby|Bestes Hobby
+Glück|Können
+Entspannend|Stressig
+Unnötige Erfindung|Geniale Erfindung
+Hält eine Minute|Hält ein Leben lang
+Natürlich|Künstlich
+Altmodisch|Im Trend
+Schurke|Held
+Fantasie|Wirklichkeit
+Nutzlos im Notfall|Rettet dir das Leben
+Würde ich leihen|Muss ich besitzen
+Nur mit Freunden|Am besten allein
+Lieber selber machen|Lieber machen lassen
+Verzichtbar|Unverzichtbar
+Schlechte Superkraft|Beste Superkraft
+Entspannter Job|Harter Job
+Schlecht bezahlter Job|Gut bezahlter Job
+Langweiliges Schulfach|Bestes Schulfach
+Brettspiel|Extremsport
+Kein Sport|Richtiger Sport
+Urlaub am Pool|Abenteuerurlaub
+Unromantisch|Romantisch
+Vorspeise|Nachtisch
+Fingerfood|Nur mit Besteck
+Passt nicht auf Pizza|Gehört auf Pizza
+Kein Sandwich|Eindeutig ein Sandwich
+Keine Suppe|Eindeutig eine Suppe
+Wasserscheu|Wasserratte
+Macht wach|Macht müde
+Macht leise Geräusche|Macht Lärm
+Merkt sich jeder|Vergisst jeder
+Schwer zu finden|Findet man sofort
+Gut für Kinder|Nur für Erwachsene
+Sauber|Schmutzig
+Ruhiger Ort|Lauter Ort
+Kurze Wartezeit|Endlose Wartezeit
+Früher besser|Heute besser
+Kein Problem|Riesenproblem
+Ordentlich|Chaotisch
+Geheim|Weiß doch jeder
+Schlechter Rat|Weiser Rat
+Schlechter Name für einen Hund|Bester Name für einen Hund
+Will niemand sammeln|Muss man sammeln
+Reicht einmal im Leben|Jeden Tag
+Klingt lecker|Klingt eklig`.split('\n'),
+  frech: `Red Flag|Green Flag
+Ungeil|Geil
+Peinlich|Legendär
+Schlechtes erstes Date|Perfektes erstes Date
+Schlechter Anmachspruch|Funktioniert immer
+Abturner|Anturner
+Trennungsgrund|Heiratsgrund
+Unsexy Beruf|Sexy Beruf
+Unsexy Hobby|Sexy Hobby
+Unsexy Kleidung|Sexy Kleidung
+Unsexy Akzent|Sexy Akzent
+Freundschaft|Mehr als Freundschaft
+Verzeihlich|Unverzeihlich
+Kleine Notlüge|Riesenlüge
+Schlechte Ausrede|Perfekte Ausrede
+Harmloser Abend|Drei Tage Kater
+Schlechtes Partygetränk|Bestes Partygetränk
+Trinkt man langsam|Trinkt man auf ex
+Schmeckt nüchtern|Schmeckt nur betrunken
+Erzähle ich Mama|Erzähle ich niemandem
+Sagt man nüchtern|Sagt man nur betrunken
+Okay im Büro|Fristlose Kündigung
+Okay auf einer Hochzeit|Skandal auf einer Hochzeit
+Okay in der Öffentlichkeit|Nur zu Hause
+Macht jeder|Gibt niemand zu
+Normal|Komplett verrückt
+Spießig|Wild
+Geizig|Großzügig
+Billig, sieht teuer aus|Teuer, sieht billig aus
+Nerviges Geräusch|Schönes Geräusch
+Nervige Angewohnheit|Liebenswerte Angewohnheit
+Schlechtes Tattoo|Geniales Tattoo
+Schlechter Partygast|Bester Partygast
+Schlechter Mitbewohner|Bester Mitbewohner
+Partykiller|Partyretter
+Schlechter Promi-Crush|Offensichtlicher Promi-Crush
+Schlechtes Profilbild|Perfektes Profilbild
+Nachricht nach zwei Minuten|Nachricht nach zwei Wochen
+Langweiliger Kink|Wilder Kink
+Schlechter Ort für einen Kuss|Bester Ort für einen Kuss
+Schlechter Kosename|Süßer Kosename
+Mieser Trennungsort|Stilvoller Trennungsort
+Kavaliersdelikt|Schweres Verbrechen
+Gutes Vorbild|Schlechtes Vorbild
+Schlechtes Alibi|Perfektes Alibi
+Moralisch richtig|Moralisch falsch
+Guter Mensch|Schlechter Mensch
+Unnötiger Luxus|Verdienter Luxus
+Verschwendetes Geld|Jeden Cent wert
+Schwaches Schimpfwort|Hartes Schimpfwort
+Jugendsünde|Bis heute stolz darauf
+Kleiner Fauxpas|Auswandern nötig
+Niemals im Leben|Sofort
+Würde ich nie googeln|Habe ich heute gegoogelt
+Schlechter letzter Satz|Epischer letzter Satz
+Overdressed|Underdressed
+Besser zu zweit|Besser allein
+Zu früh für Beziehung|Zeit zum Zusammenziehen
+Bringt Unglück|Bringt Glück
+Unnötiges Drama|Berechtigtes Drama`.split('\n')
+};
