@@ -7,6 +7,6 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promi
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   const text = r.mode === 'navigate' || /\.(js|css|html)$/.test(new URL(r.url).pathname), cache = () => caches.match(r, { ignoreSearch: true }).then(x => x || (r.mode === 'navigate' && !/werwolf/.test(r.url) ? caches.match('index.html') : undefined));
-  if (text) e.respondWith(fetch(r).catch(() => cache().then(x => x || Response.error())));
+  if (text) e.respondWith(fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).catch(() => cache().then(x => x || Response.error())));
   else e.respondWith(cache().then(x => x || fetch(r)));
 });
