@@ -118,10 +118,12 @@ function confetti(n = 130, cols = ['#e2a85a', '#b3202c', '#f2dcd2', '#7a0f1d', '
 /* ---------- Navigation ---------- */
 const nav = $('#nav'), over = $('#over'), stack = []; let busy = false;
 function on(el, map) { el.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || !el.contains(b) || busy || hapBusy) return; const f = map[b.dataset.a]; if (f) { if (!b.dataset.q) { sfx('tap'); hap(); } f(b, b.dataset.v); } }); }
+/* Nebel, Glut und Sternschnuppen hinter jeder Seite; versetzt, damit nichts springt */
+const AMB = `<div class="amb" aria-hidden="true"><i class="nb1"></i><i class="nb2"></i><i class="ssn"></i>${Array.from({ length: 11 }, (_, i) => `<b style="left:${4 + i * 8.7}%;--d:${7 + i * 3 % 6}s;--v:-${(i * 2.7 % 11).toFixed(1)}s;--x:${(i % 3 - 1) * 30}px;--g:${2 + i % 3}px"></b>`).join('')}</div>`;
 const scr = {}; /* Name -> {cls, back, music, make(el, p)} */
 function build(name, p = {}) {
   const d = scr[name], el = document.createElement('section'); el.className = 'scr ' + d.cls; el.id = d.id || '';
-  const o = { name, p, el, d }; o.off = d.make(el, p, o) || null; return o;
+  const o = { name, p, el, d }; o.off = d.make(el, p, o) || null; if (name !== 'menu') el.insertAdjacentHTML('beforeend', AMB); return o;
 }
 const enter = o => { if (o.d.music) music(o.d.music); const s = $('.scroll', o.el), b = $('.bar', o.el); if (s && b) s.onscroll = () => b.classList.toggle('on', s.scrollTop > 150); o.d.shown && o.d.shown(o.el, o.p); };
 const kill = o => { o.off && o.off(); o.el.remove(); };
@@ -256,7 +258,8 @@ function podium(rows) { /* Gleichstand steht gleich hoch */ const m = rows.lengt
 const podAnim = el => { const d = $$('.pod>div', el); [2, 0, 1].forEach((k, i) => { if (!d[k] || !d[k].children.length) return; anim($('i', d[k]), [{ transform: 'scaleY(0)' }, { transform: 'none' }], SP.soft, 250 + i * 380); anim($('.av', d[k]), [{ transform: 'scale(0)' }, { transform: 'none' }], SP.pop, 420 + i * 380); }); };
 
 /* ---------- Hauptmenü ---------- */
-const SPIEL = (v, em, t, u) => `<button class="game" data-a="play" data-v="${v}">${EM(em)}<span><b>${t}</b><small>${u}</small></span>${ICO.next}</button>`;
+const BILD = { wer: 'wolf', imp: 'imp', run: 'run', tab: 'tab', mis: 'mis', kri: 'kri' };
+const SPIEL = (v, em, t, u) => `<button class="game g-${BILD[v.slice(0, 3)]}" data-a="play" data-v="${v}" style="--bi:url(i/m_${BILD[v.slice(0, 3)]}.webp)"><i class="gb"></i>${EM(em)}<span><b>${t}</b><small>${u}</small></span>${ICO.next}</button>`;
 /* Werwolf ist ein eigener Bereich mit eigener Seite */
 const werwolf = async () => { if (!FREI) return ask('Nur über eure Webseite', 'Werwolf läuft in dieser Sammlung auf edgstudios.github.io/Testlauf.', [['Alles klar', null, 1]]); try { if (!localStorage.getItem('ww-names') && S.players.length > 5 && S.players.length < 11) { localStorage.setItem('ww-names', JSON.stringify(S.players.map(p => p.name))); localStorage.setItem('ww-n', S.players.length); } } catch (e) {} busy = true; if (reduced) return location.href = 'werwolf/'; const c = $('#curtain'), [l, q] = $$('img', c); c.style.visibility = 'visible'; sfx('curtain'); const z = { duration: 520, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' }; q.animate([{ transform: 'translateX(101%) scaleX(-1)' }, { transform: 'translateX(0) scaleX(-1)' }], z); await l.animate([{ transform: 'translateX(-101%)' }, { transform: 'translateX(0)' }], z).finished; location.href = 'werwolf/'; };
 /* Zurück aus dem Seitenspeicher: Vorhang wieder auf */
@@ -409,7 +412,7 @@ scr.tabRev = { cls: 'tab', music: 'tabu', make(el, { g, k, t, log }) {
 
 /* ---------- Siegerehrung ---------- */
 scr.win = { cls: '', make(el, p) {
-  el.classList.add(p.cls); el.innerHTML = `<div class="scroll" style="padding-top:calc(var(--st) + 18px)"><div class="hero"><img src="i/${p.bild || 'trophy'}.svg" alt="" style="height:min(30vh,250px)"></div><h1 class="big" style="overflow-wrap:anywhere">${esc(p.title)}</h1><p class="lead">${esc(p.sub)}</p>${p.rows ? podium(p.rows) : ''}<div style="height:18px"></div>${p.extra || ''}</div><div class="foot"><button class="btn" data-a="${p.lobby ? 'lobby' : 'home'}">${p.lobby ? 'Zurück in die Lobby' : 'Zum Hauptmenü'}</button></div>`;
+  el.classList.add(p.cls); el.innerHTML = `<div class="scroll" style="padding-top:calc(var(--st) + 18px)"><div class="hero sieg"><i class="strahl"></i><img src="i/${p.bild || 'trophy'}.svg" alt="" style="height:min(30vh,250px)"></div><h1 class="big" style="overflow-wrap:anywhere">${esc(p.title)}</h1><p class="lead">${esc(p.sub)}</p>${p.rows ? podium(p.rows) : ''}<div style="height:18px"></div>${p.extra || ''}</div><div class="foot"><button class="btn" data-a="${p.lobby ? 'lobby' : 'home'}">${p.lobby ? 'Zurück in die Lobby' : 'Zum Hauptmenü'}</button></div>`;
   on(el, { home, lobby: () => { if (!NET.on) return home(); if (NET.host) { S.kri.run = null; save(); NET.send({ t: 'lobby' }); } go('kriLobby', {}, 'fade'); } });
 }, shown(el) { sfx('win'); duck(2.6); hap(40); confetti(160); setTimeout(() => el.isConnected && confetti(120), 900); anim($('.hero img', el), [{ transform: 'translateY(30%)', opacity: 0 }, { transform: 'none', opacity: 1 }], spring(.7, .85)); podAnim(el); } };
 
@@ -745,10 +748,11 @@ function wuerfeln(cv, W, H, d, lebt) {
 }
 
 /* ---------- Das Schloss ---------- */
+const LEBEN = `<i class="mhof"></i>${[[118, 140], [283, 140], [118, 266], [283, 268], [200, 234], [118, 386], [283, 388], [200, 358], [171, 81], [229, 81]].map(([x, y], i) => `<i class="fack" style="--x:${x};--y:${y};--v:-${(i * .37).toFixed(2)}s"></i>`).join('')}${[[0, 17], [9, 26], [16, 21]].map(([v, d], i) => `<i class="fmaus" style="--v:-${v}s;--d:${d}s;top:${3 + i * 4}%;--s:${1 - i * .22}"><svg viewBox="0 -10 42 18"><path d="M0 0C6 -9 14 -9 18 -1L21 -3L24 -1C28 -9 36 -9 42 0C35 -4 29 -2 25 3L21 6L17 3C13 -2 7 -4 0 0Z"/></svg></i>`).join('')}<i class="bnb"></i>`;
 scr.kriBoard = { cls: 'kri', back: 1, music: 'krimi', make(el) {
   const r = kr(); let k = .9, ziel = null, dead = false, gast = NET.on && !r.order.includes(NET.me); const TOK = {}, net = NET.on, me = NET.me; if (net) awake(true);
   el.innerHTML = `${bar('', `<span class="kbr">${net ? `<span class="nst kl2 ${NET.da ? 'ok' : ''}"><i></i>${NET.code}</span>` : ''}<button class="ic" data-a="menu" aria-label="Mehr">${I('<path d="M5 12h.01M12 12h.01M19 12h.01"/>')}</button></span>`, 'Menü')}<div class="kps">${r.order.map(q => `<button data-a="note" data-v="${q}" data-p="${q}" class="${r.who[q].out ? 'aus' : ''}" style="--a:${K(kch(q))[2]}" aria-label="${esc(P(q).name)}">${figur(kch(q))}<span>${ICHN(q) ? 'Du' : esc(P(q).name)}</span><i></i></button>`).join('')}</div>
-    <div class="kst"><div class="bb"><img class="bbg" src="i/burg.webp" alt="Schloss im Querschnitt mit neun Räumen"><div class="fens"></div><div class="lg"></div>${KRI.room.map(q => { const [x, y, w, h] = BURG.rooms[q[0]]; return `<div class="rz" data-r="${q[0]}" style="--x:${x};--y:${y};--w:${w};--h:${h}"><b>${q[1]}</b></div>`; }).join('')}</div><div class="ov"></div></div><div class="kpan ${net ? 'mitd' : ''}"></div>${net && !gast ? `<div class="dock"><button class="dh" data-a="hand" aria-label="Deine Karten">${r.who[me].hand.map((c, i, a) => `<span style="--i:${i - (a.length - 1) / 2}">${kcard(c)}</span>`).join('')}</button><button class="dn" data-a="buch">${EM('book')}Notizbuch</button></div>` : ''}`;
+    <div class="kst"><div class="bb"><img class="bbg" src="i/burg.webp" alt="Schloss im Querschnitt mit neun Räumen">${LEBEN}<div class="lg"></div>${KRI.room.map(q => { const [x, y, w, h] = BURG.rooms[q[0]]; return `<div class="rz" data-r="${q[0]}" style="--x:${x};--y:${y};--w:${w};--h:${h}"><b>${q[1]}</b></div>`; }).join('')}</div><div class="ov"></div></div><div class="kpan ${net ? 'mitd' : ''}"></div>${net && !gast ? `<div class="dock"><button class="dh" data-a="hand" aria-label="Deine Karten">${r.who[me].hand.map((c, i, a) => `<span style="--i:${i - (a.length - 1) / 2}">${kcard(c)}</span>`).join('')}</button><button class="dn" data-a="buch">${EM('book')}Notizbuch</button></div>` : ''}`;
   const bb = $('.bb', el), st = $('.kst', el), pan = $('.kpan', el), ov = $('.ov', el), lg = $('.lg', el);
   KRI.who.forEach(q => { const d = document.createElement('div'); d.className = 'tk tf'; d.innerHTML = figur(q[0]); bb.append(d); TOK[q[0]] = d; if (!r.order.some(x => kch(x) === q[0])) d.classList.add('npc'); });
   const ort = id => { const p = r.pos[id], l = KRI.who.map(q => q[0]).filter(a => r.pos[a] === p), i = l.indexOf(id), n = l.length; if (!p.startsWith('R:')) { const [x, y] = BURG.ort[p]; return [x + (n > 1 ? (i - (n - 1) / 2) * 11 : 0), y + 3]; } const [x, y, w, h] = BURG.rooms[p.slice(2)], W = Math.min(23, (w - 22) / n); return [x + w / 2 + (i - (n - 1) / 2) * W, y + h - 5 - (i % 2) * 3]; };
@@ -833,5 +837,5 @@ stack.push(build('menu')); nav.append(top().el); enter(top()); netzWieder();
 document.addEventListener('gesturestart', e => e.preventDefault());
 /* übrige Bilder und Musik in Ruhe vorladen */
 addEventListener('load', () => setTimeout(() => ['menu', ...FX.map(n => 's_' + n)].forEach(n => hol(n).catch(() => {})), 300));
-addEventListener('load', () => setTimeout(() => ['wald', ...KRI.who.flatMap(k => ['f_' + k[0], 'w_' + k[0]]), ...KRI.room.map(k => 'r_' + k[0]), 'cover', 'bg_imp', 'bg_tab', 'bg_mis', 'bg_kri', 'bg_run', 'l0', 'l1', 's0', 's1', 'q0', 'q1', 'a0', 'a1', 'k0', 'trophy'].forEach(n => { new Image().src = `i/${n}.svg`; }) || (new Image().src = 'i/burg.webp'), 600));
+addEventListener('load', () => setTimeout(() => ['wald', ...KRI.who.flatMap(k => ['f_' + k[0], 'w_' + k[0]]), ...KRI.room.map(k => 'r_' + k[0]), 'cover', 'bg_imp', 'bg_tab', 'bg_mis', 'bg_kri', 'bg_run', 'rahmen', 'muster', 'l0', 'l1', 's0', 's1', 'q0', 'q1', 'a0', 'a1', 'k0', 'trophy'].forEach(n => { new Image().src = `i/${n}.svg`; }) || (new Image().src = 'i/burg.webp'), 600));
 }
