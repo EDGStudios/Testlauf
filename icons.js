@@ -1,0 +1,57 @@
+/* Zeichen im Stil alter Kupferstiche, 64 x 64, nur Linien */
+const R8 = (cx, cy, a, b, n = 16) => Array.from({ length: n }, (_, i) => { const t = 2 * Math.PI * i / n, q = i % 2 ? b : (a + b) / 2; return `M${(cx + a * Math.cos(t)).toFixed(1)} ${(cy + a * Math.sin(t)).toFixed(1)}L${(cx + q * Math.cos(t)).toFixed(1)} ${(cy + q * Math.sin(t)).toFixed(1)}`; }).join('');
+const thin = d => `<path d="${d}" stroke-width=".8"/>`, fil = d => `<path d="${d}" fill="currentColor" stroke="none"/>`, P_ = d => `<path d="${d}"/>`;
+const EMB = {
+  /* Spiele */
+  mask: P_('M8 26Q19 19 32 26Q45 19 56 26Q58 38 49 42Q39 43 32 35Q25 43 15 42Q6 38 8 26Z') + P_('M14 32Q20 27 27 33Q20 38 14 32ZM50 32Q44 27 37 33Q44 38 50 32Z') + fil('M32 20l2.500 4-2.500 4-2.500-4z') + thin('M11 28Q19 23 29 27M53 28Q45 23 35 27M8 28Q2 34 4 46M56 28Q62 34 60 46' + R8(32, 32, 26, 31, 32).split('M').slice(18, 32).map(x => 'M' + x).join('')),
+  book: P_('M15 10H46Q50 10 50 14V54H18Q14 54 14 50V12Q14 10 15 10ZM14 50Q14 46 18 46H50') + P_('M32 19a9 9 0 1 1 0 18a9 9 0 0 1 0-18Z') + fil('M32 23l1.600 3.400 3.600.5-2.600 2.600.6 3.700-3.200-1.800-3.200 1.800.6-3.700-2.600-2.600 3.600-.5z') + thin('M18 13V43M18 49H50M18 51.500H50M46 13l-5 0 5 5zM46 43l-5 0 5-5zM22 13l5 0-5 5zM22 43l5 0-5-5z') + P_('M50 25h4v6h-4'),
+  letter: P_('M8 18H56V48H8Z') + P_('M8 18L32 36L56 18') + thin('M8 48L25 31M56 48L39 31') + `<circle cx="32" cy="36" r="6.500" fill="var(--sl,#8e1220)"/>` + fil('M32 33.500l.8 1.400 2.600-1.200-.6 3-1.500-.2L32 39l-1.300-2.500-1.500.2-.6-3 2.600 1.200z') + thin('M20 12L23 15M32 9V13.500M44 12L41 15'),
+  dagger: P_('M29 26L32 58L35 26Z') + thin('M32 27V54') + P_('M19 22Q32 27 45 22Q46 19 42 19Q32 22 22 19Q18 19 19 22Z') + P_('M30 19V8H34V19') + thin('M30 11H34M30 13.500H34M30 16H34') + `<circle cx="32" cy="5.500" r="2.600"/>` + P_('M8 44Q18 36 28 42M36 42Q46 48 56 38') + thin('M14 40q-3-5 0-8q4 4 0 8M20 38q3-5 7-3q-1 5-7 3M44 44q5 3 8-1q-4-4-8 1M50 42q0 5 4 7'),
+  krug: P_('M14 22H42V54Q42 58 38 58H18Q14 58 14 54Z') + P_('M42 28Q56 26 56 38Q56 50 42 48M42 33Q50 32 50 38Q50 44 42 43') + P_('M12 22Q8 14 16 13Q18 5 26 8Q32 3 38 9Q47 9 44 18Q46 22 42 22Q40 27 36 23Q32 29 27 23Q22 28 19 22Z') + thin('M21 30V52M28 30V52M35 30V52M14 34H42M14 48H42'),
+  flamme: P_('M32 5Q35 18 45 27Q54 36 50 46Q46 59 32 59Q18 59 14 46Q11 35 20 27Q21 34 26 35Q22 18 32 5Z') + P_('M32 34Q40 42 39 48Q37 54 32 54Q27 54 25 48Q25 42 32 34Z') + thin('M18 44Q18 38 20 35M46 44Q46 39 43 35'),
+  /* Disziplinen */
+  mime: P_('M22 56V44Q16 38 13 30Q12 27 14.500 26.500Q17 26 18.500 29L22 35V15Q22 12 24.500 12Q27 12 27 15V28V10Q27 7 29.700 7Q32.400 7 32.400 10V28V12Q32.400 9 35 9Q37.600 9 37.600 12V30V17Q37.600 14.500 40 14.500Q42.400 14.500 42.400 17V38Q42 46 38 49V56Z') + P_('M20 56H40V61H20Z') + thin('M24.500 40Q31 36 38 41M22 52H38') + fil('M50 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM8 12l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z'),
+  quill: P_('M52 6Q30 10 24 30Q22 38 22 42Q34 40 42 30Q50 20 52 6Z') + P_('M52 6Q36 22 18 50') + thin('M30 21l1 7M35 16l1 8M41 12l1 8M27 34l8 1M32 28l9 0') + P_('M10 46H26L28 58H8Z') + thin('M12 42H24V46H12ZM9 52H27') + P_('M32 58Q38 53 43 57T55 55'),
+  one: P_('M27 14H37M27 50H37M29.500 14V50M34.500 14V50') + P_('M12 26Q8 40 20 54M52 26Q56 40 44 54') + thin('M12 26q-5 1-6 6q5 1 6-3M11 34q-5 1-5 6q5 0 6-4M13 42q-4 3-2 7q4-2 4-6M52 26q5 1 6 6q-5 1-6-3M53 34q5 1 5 6q-5 0-6-4M51 42q4 3 2 7q-4-2-4-6M20 54Q32 60 44 54') + fil('M32 4l1.200 3.200 3.200 1.200-3.200 1.200L32 12.800l-1.200-3.200-3.200-1.200 3.200-1.200z'),
+  glass: P_('M16 6H48V11H16ZM16 53H48V58H16Z') + P_('M21 11V17Q21 25 30 32Q21 39 21 47V53M43 11V17Q43 25 34 32Q43 39 43 47V53') + fil('M25 20H39Q37 25 32 30Q27 25 25 20ZM23 52Q24 44 32 43Q40 44 41 52Z') + thin('M32 30V43M18 11V53M46 11V53'),
+  /* Verdächtige, dargestellt durch ihren Gegenstand */
+  fan: P_('M32 52L6 28Q18 10 32 10Q46 10 58 28Z') + P_('M32 52L12 22M32 52L21 14.500M32 52V10M32 52L43 14.500M32 52L52 22') + thin('M14 34Q32 16 50 34M20 40Q32 28 44 40') + `<circle cx="32" cy="53" r="2.500"/>` + P_('M32 55.500V61') + thin('M30 61h4'),
+  ring: `<circle cx="32" cy="42" r="17"/><circle cx="32" cy="42" r="12.500"/>` + P_('M20 12L26 5H38L44 12L39 25H25Z') + thin('M20 12H44M26 5L29 12L32 25L35 12L38 5') + thin('M12 12l-4-2M13 6l-3-4M52 12l4-2M51 6l3-4'),
+  potion: P_('M26 6H38V10H36V22Q50 30 50 44Q50 58 32 58Q14 58 14 44Q14 30 28 22V10H26Z') + P_('M16 40Q24 36 32 40T48 40') + fil('M24 47a2 2 0 1 1 .1 0zM36 50a2.600 2.600 0 1 1 .1 0zM31 34a1.400 1.400 0 1 1 .1 0z') + thin('M22 30Q18 34 17.500 38M28 14H36'),
+  bell: P_('M14 46Q20 42 20 30Q20 16 32 16Q44 16 44 30Q44 42 50 46Z') + P_('M10 46H54V51H10Z') + `<circle cx="32" cy="12" r="4"/>` + P_('M28 51Q32 58 36 51') + thin('M25 26Q25 21 29 20M6 24Q3 30 6 36M58 24Q61 30 58 36M20 40H44'),
+  orb: `<circle cx="32" cy="27" r="19"/>` + P_('M20 44L15 56H49L44 44') + P_('M12 56H52V60H12Z') + thin('M20 20Q23 13 30 12M22 34Q28 28 34 32T45 28M25 39Q32 34 40 37') + fil('M36 17l1.300 3.500 3.500 1.300-3.500 1.300L36 26.600l-1.300-3.500-3.500-1.300 3.500-1.300z') + thin('M18 50H46'),
+  horn: P_('M6 18Q10 50 40 50Q54 50 58 38L50 30Q48 38 40 38Q22 38 18 14Q12 11 6 18Z') + P_('M58 38Q61 32 56 28Q51 27 50 30') + thin('M9 28L20 22M15 38L25 30M25 46L32 36') + thin('M20 18Q38 4 54 27'),
+  /* Tatwaffen */
+  chalice: P_('M16 8H48Q48 30 32 32Q16 30 16 8Z') + P_('M32 32V48M22 56Q24 48 32 48Q40 48 42 56Z') + P_('M20 56H44') + thin('M17 14Q24 17 32 14T47 14') + `<circle cx="32" cy="39" r="3"/>` + fil('M50 34q4 6 0 8q-4-2 0-8zM56 24q3 4.500 0 6q-3-1.500 0-6z'),
+  candle: P_('M27 24H37V40H27Z') + P_('M32 20Q27 15 32 5Q37 15 32 20Z') + thin('M32 20V24M29 24q0 5 1.500 5t1.500-3') + P_('M20 40H44L41 45H23Z') + P_('M30 45V54H34V45M18 58Q20 54 32 54Q44 54 46 58Z') + thin('M20 14l-4-2M44 14l4-2M19 21l-4 1M45 21l4 1'),
+  crossbow: P_('M32 4V60') + P_('M6 24Q18 10 32 12Q46 10 58 24') + thin('M6 24L32 36L58 24') + P_('M28 34H36V46H28Z') + P_('M28 60H36') + fil('M32 1l3 7h-6z') + thin('M30 40H34M9 22l-2 5M55 22l2 5'),
+  poker: P_('M32 4a4 4 0 1 1-.1 0ZM30 12H34V18H30ZM30.500 18V52L32 60L33.500 52V18') + P_('M33.500 46Q44 46 44 37Q44 33 40 33') + thin('M30 15H34M31 24H33M31 28H33M31 32H33') + fil('M14 60q-6-8 0-15q0 5 4 7q0-7 5-10q-1 8 3 12q0 5-4 6zM50 60q6-7 1-13q-1 4-4 6q0-4-3-6q-3 7 0 13z'),
+  stake: P_('M27 6H37L39 40L32 60L25 40Z') + thin('M30 10L29 44M34 10L35.500 42M32 20V34') + P_('M8 20H20V34H8ZM20 25H25') + thin('M11 20V34M17 20V34') + fil('M46 40q5 7 0 10q-5-3 0-10zM53 30q3.500 5 0 7q-3.500-2 0-7z'),
+  /* Räume */
+  tower: P_('M22 58V28H42V58') + P_('M19 28V21H24V24H29.500V21H34.500V24H40V21H45V28Z') + P_('M22 20L32 3L42 20') + P_('M29 58V49Q29 45 32 44Q35 45 35 49V58') + thin('M32 32q-2.500 1-2.500 4v3h5v-3q0-3-2.500-4M24 40h3M37 36h3M24 52h2M38 47h3') + P_('M16 58H48'),
+  library: P_('M8 8H56V58H8ZM8 24H56M8 41H56') + P_('M13 24V12H18V24M18 24V10H22V24M25 24L29 11L33 12L30 24M38 24V13H43V24M43 24V11H47V24M12 41V29H16V41M16 41V27H21V41M27 41V30H31V41M35 41L38 28L42 29L40 41M46 41V28H51V41') + thin('M13 58V46H18V58M22 58V45H26V58M30 52a4 4 0 1 1 8 0v6h-8zM44 58V46H50V58'),
+  chapel: P_('M14 58V32Q15 14 32 5Q49 14 50 32V58Z') + P_('M20 54V33Q21 20 32 13Q43 20 44 33V54Z') + thin('M32 13V54M20 36H44M20 45H44') + `<circle cx="32" cy="27" r="5.500"/>` + thin('M32 21.500V32.500M26.500 27H37.500') + P_('M10 58H54'),
+  dining: P_('M4 38H60M8 38V58M56 38V58') + P_('M32 34V38M24 20V28Q24 34 32 34Q40 34 40 28V20M32 34V14') + thin('M22 20h4M30 14h4M38 20h4') + fil('M24 11q2.500 4 0 6q-2.500-2 0-6zM32 5q2.500 4 0 6q-2.500-2 0-6zM40 11q2.500 4 0 6q-2.500-2 0-6z') + P_('M10 38Q10 30 15 30Q20 30 20 38M46 28H54Q54 34 50 34Q46 34 46 28ZM50 34V38') + thin('M4 42H60'),
+  hall: P_('M6 58V10M14 58V10M50 58V10M58 58V10M4 58H16M48 58H60M4 10H16M48 10H60') + P_('M14 24Q16 10 32 6Q48 10 50 24') + thin('M9 10V58M55 10V58') + P_('M22 58L29 36H35L42 58') + P_('M27 36V26Q28 20 32 18Q36 20 37 26V36') + thin('M32 18V36M27 28H37M24 52H40M26 45H38'),
+  music: P_('M10 14Q10 10 14 10H34Q46 12 48 26Q49 34 56 34V42H10Z') + P_('M10 34H56') + thin('M15 34V42M20 34V42M25 34V42M30 34V42M35 34V42M40 34V42M45 34V42M50 34V42') + P_('M14 42V58M52 42V58M32 42V52M28 56Q32 52 36 56') + thin('M15 14H33Q43 16 44 28') + fil('M19 28a3 2.400 0 1 1 2-3V17l7-2v3l-5 1.500V26a3 2.400 0 0 1-4 2z'),
+  cellar: `<circle cx="20" cy="42" r="14"/><circle cx="20" cy="42" r="10"/>` + thin('M20 28V56M10.500 35.500H29.500M10.500 48.500H29.500') + P_('M18 50H22V54') + P_('M44 58V34Q44 30 47 27V12H53V27Q56 30 56 34V58Z') + thin('M44 40H56V51H44ZM47 16H53') + P_('M4 60H60') + P_('M4 26Q8 8 32 6'),
+  yard: P_('M6 58V26H12V20H18V26H24V34H40V26H46V20H52V26H58V58Z') + P_('M22 58V46Q24 38 32 36Q40 38 42 46V58') + thin('M27 40V58M32 36V58M37 40V58M22 47H42M22 53H42') + `<path d="M36 8a8 8 0 1 0 6 13a7 7 0 1 1-6-13Z"/>` + thin('M10 34h3M50 36h4M10 46h4M49 50h4'),
+  crypt: P_('M22 6H42L52 20L44 58H20L12 20Z') + P_('M25 11H39L46 21L40 53H24L18 21Z') + P_('M32 17V42M25 25H39') + thin('M30 47H34') + fil('M50 4q2 2 5 0q-1 4-3 4t-2-4zM60 10q1.500 1.500 3.500 0q-.7 3-2 3t-1.500-3z') + P_('M8 60H56')
+};
+const EM = (n, c = '') => `<svg class="em ${c}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EMB[n]}</svg>`;
+
+/* Mordnacht: Verdächtige (Kennung, Name, Farbe), Tatwaffen, Räume */
+const KRI = {
+  who: [['morwen', 'Gräfin Morwen', '#d43a4c'], ['eisenfels', 'Baron Eisenfels', '#8f5be0'], ['nachtweih', 'Doktor Nachtweih', '#3f8ae0'], ['grimm', 'Butler Grimm', '#e9dcc4'], ['zora', 'Mönch Zoran', '#eba02e'], ['wolfram', 'Barde Wolfram', '#35a873']],
+  arm: [['dolch', 'Dolch', 'dagger', 'dem Dolch'], ['kelch', 'Giftkelch', 'chalice', 'dem Giftkelch'], ['leuchter', 'Kerzenleuchter', 'candle', 'dem Kerzenleuchter'], ['armbrust', 'Armbrust', 'crossbow', 'der Armbrust'], ['haken', 'Schürhaken', 'poker', 'dem Schürhaken'], ['pflock', 'Holzpflock', 'stake', 'dem Holzpflock']],
+  room: [['turm', 'Turmzimmer', 'tower', 'im Turmzimmer'], ['kapelle', 'Kapelle', 'chapel', 'in der Kapelle'], ['biblio', 'Bibliothek', 'library', 'in der Bibliothek'], ['speise', 'Speisesaal', 'dining', 'im Speisesaal'], ['musik', 'Musikzimmer', 'music', 'im Musikzimmer'], ['keller', 'Weinkeller', 'cellar', 'im Weinkeller'], ['gruft', 'Gruft', 'crypt', 'in der Gruft'], ['halle', 'Große Halle', 'hall', 'in der Großen Halle'], ['hof', 'Schlosshof', 'yard', 'im Schlosshof']]
+};
+/* Spielbrett: 19 x 23 Felder. Raum = [Spalte, Zeile, Breite, Höhe], Tür = [Raum, Türfeld im Raum, Feld davor] */
+const BRETT = {
+  c: 19, r: 23,
+  rooms: { turm: [0, 0, 5, 6], kapelle: [7, 0, 5, 6], biblio: [14, 0, 5, 6], speise: [0, 8, 6, 7], musik: [13, 8, 6, 3], keller: [13, 12, 6, 3], gruft: [0, 17, 5, 6], halle: [7, 17, 5, 6], hof: [14, 17, 5, 6] },
+  mitte: [8, 9, 3, 5],
+  doors: [['turm', 3, 5, 3, 6], ['kapelle', 7, 4, 6, 4], ['kapelle', 11, 4, 12, 4], ['kapelle', 9, 5, 9, 6], ['biblio', 15, 5, 15, 6], ['speise', 5, 9, 6, 9], ['speise', 3, 14, 3, 15], ['musik', 13, 9, 12, 9], ['musik', 16, 10, 16, 11], ['keller', 13, 13, 12, 13], ['gruft', 3, 17, 3, 16], ['halle', 8, 17, 8, 16], ['halle', 10, 17, 10, 16], ['halle', 7, 20, 6, 20], ['halle', 11, 20, 12, 20], ['hof', 15, 17, 15, 16]],
+  start: { morwen: '5,0', eisenfels: '13,0', nachtweih: '18,7', grimm: '12,22', zora: '6,22', wolfram: '0,7' },
+  geheim: { turm: 'hof', hof: 'turm', biblio: 'gruft', gruft: 'biblio' }
+};

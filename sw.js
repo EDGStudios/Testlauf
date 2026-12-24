@@ -1,0 +1,11 @@
+/* Hält alle Dateien auf dem Gerät, damit die App auch ohne Internet läuft */
+const V = 'buehne-frei-b829d30a';
+const ALLE = ["./", "a/imposter.mp3", "a/krimi.mp3", "a/menu.mp3", "a/mission.mp3", "a/runde.mp3", "a/s_bad.mp3", "a/s_beep.mp3", "a/s_curtain.mp3", "a/s_deal.mp3", "a/s_dice.mp3", "a/s_door.mp3", "a/s_go.mp3", "a/s_gong.mp3", "a/s_ok.mp3", "a/s_paper.mp3", "a/s_pop.mp3", "a/s_reveal.mp3", "a/s_roll.mp3", "a/s_skip.mp3", "a/s_step.mp3", "a/s_step2.mp3", "a/s_swoosh.mp3", "a/s_tap.mp3", "a/s_thunder.mp3", "a/s_tick.mp3", "a/s_tock.mp3", "a/s_win.mp3", "a/tabu.mp3", "app.js", "data.js", "f/cinzel.woff2", "i/a0.svg", "i/a1.svg", "i/bg_imp.svg", "i/bg_kri.svg", "i/bg_mis.svg", "i/bg_run.svg", "i/bg_tab.svg", "i/brett.webp", "i/cover.svg", "i/f_eisenfels.svg", "i/f_grimm.svg", "i/f_morwen.svg", "i/f_nachtweih.svg", "i/f_wolfram.svg", "i/f_zora.svg", "i/icon-192.png", "i/icon-512.png", "i/icon.png", "i/k0.svg", "i/l0.svg", "i/l1.svg", "i/q0.svg", "i/q1.svg", "i/r_biblio.svg", "i/r_gruft.svg", "i/r_halle.svg", "i/r_hof.svg", "i/r_kapelle.svg", "i/r_keller.svg", "i/r_musik.svg", "i/r_speise.svg", "i/r_turm.svg", "i/s0.svg", "i/s1.svg", "i/trophy.svg", "i/w_eisenfels.svg", "i/w_grimm.svg", "i/w_morwen.svg", "i/w_nachtweih.svg", "i/w_wolfram.svg", "i/w_zora.svg", "i/wald.svg", "icons.js", "index.html", "manifest.webmanifest", "scene.js", "style.css"];
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => Promise.all(ALLE.map(f => c.add(new Request(f, { cache: 'reload' }))))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('buehne-frei-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  const text = r.mode === 'navigate' || /\.(js|css|html)$/.test(new URL(r.url).pathname), cache = () => caches.match(r, { ignoreSearch: true }).then(x => x || (r.mode === 'navigate' ? caches.match('index.html') : undefined));
+  if (text) e.respondWith(fetch(r).catch(() => cache().then(x => x || Response.error())));
+  else e.respondWith(cache().then(x => x || fetch(r)));
+});
