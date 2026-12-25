@@ -433,7 +433,7 @@ function hasSave(){try{return !!localStorage.getItem('ww-save');}catch(e){return
 const MPKEEP=['code','hostSlot','slots','lastN','q','ballot','adj','specQ','sp'];
 /* Das iPhone wirft Seiten im Hintergrund manchmal raus: Leiter-Handy macht danach an derselben Stelle weiter */
 function saveMp(){try{if(!MP.host)return;if(['lobby','deal','night','deaths','hunter','day','vote','end','peek'].indexOf(S.screen)<0)return;const m={ack:[...MP.ack]};MPKEEP.forEach(k=>{m[k]=MP[k];});localStorage.setItem('ww-mp',JSON.stringify({at:Date.now(),n:N,m,S}));}catch(e){}}
-function loadMp(){try{const o=JSON.parse(localStorage.getItem('ww-mp'));if(!o||Date.now()-o.at>3*3600e3||/[?&]c=/.test(location.search)){localStorage.removeItem('ww-mp');return false;}N=o.n;const c=S.cfg;S=o.S;AKEYS.forEach(k=>{S.cfg[k]=c[k];});if(S.night&&S.night.pause)S.night.pause=false;MPKEEP.forEach(k=>{MP[k]=o.m[k];});MP.ack=new Set(o.m.ack);MP.q=(MP.q||0)+1;MP.host=true;MP.cl=false;MP.conn={};MP.ackp={};MP.lastJs='';MP.neu=1;mpOpen();return true;}catch(e){return false;}}
+function loadMp(){try{const o=JSON.parse(localStorage.getItem('ww-mp'));if(!o||Date.now()-o.at>3*3600e3||/[?&][ch]=/.test(location.search)){localStorage.removeItem('ww-mp');return false;}N=o.n;const c=S.cfg;S=o.S;AKEYS.forEach(k=>{S.cfg[k]=c[k];});if(S.night&&S.night.pause)S.night.pause=false;MPKEEP.forEach(k=>{MP[k]=o.m[k];});MP.ack=new Set(o.m.ack);MP.q=(MP.q||0)+1;MP.host=true;MP.cl=false;MP.conn={};MP.ackp={};MP.lastJs='';MP.neu=1;mpOpen();return true;}catch(e){return false;}}
 function saveGame(){try{saveMp();if(MP.host||MP.cl)return;if(['deal','night','deaths','hunter','day','vote','peek'].indexOf(S.screen)>=0){S.rev=(S.rev||0)+1;localStorage.setItem('ww-save',JSON.stringify(S));}else if(S.screen==='end')localStorage.removeItem('ww-save');}catch(e){}}
 let WL=null;
 function keepAwake(){try{if(navigator.wakeLock&&!WL)navigator.wakeLock.request('screen').then(l=>{WL=l;l.addEventListener('release',()=>{WL=null;});}).catch(()=>{});}catch(e){}}
@@ -1255,7 +1255,7 @@ const A={
   for(const x of nm){if(!x){S.err='Bitte alle '+N+' Namen ausfüllen.';return;}if(seen[x.toLowerCase()]){S.err='Jeder Name darf nur einmal vorkommen.';return;}seen[x.toLowerCase()]=1;}
   if(total()>N||wolfCards()<1)return;
   S.err='';
-  if(MP.host){Object.keys(MP.slots).forEach(k=>{if(Number(k)>=N)delete MP.slots[k];});if(MP.hostSlot>=N){MP.hostSlot=-1;}S.screen='lobby';mpOpen();return;}
+  if(MP.host){Object.keys(MP.slots).forEach(k=>{if(Number(k)>=N)delete MP.slots[k];});if(MP.hostSlot>=N){MP.hostSlot=-1;}if(MP.hostSlot<0&&MP.ichName){const i=S.names.indexOf(MP.ichName);if(i>=0&&MP.slots[i]==null){MP.slots[i]='HOST';MP.hostSlot=i;}MP.ichName='';}S.screen='lobby';mpOpen();return;}
   deal();
  },
  show(){S.show=true;S.dDone=false;S.sel=[];},
@@ -1590,6 +1590,7 @@ function crender(){
   const mine=Object.keys(pl.tk).find(k=>pl.tk[k]===c.pid);
   if(mine!=null)c.slot=Number(mine);
   if(mine==null&&c.want!=null&&pl.tk[c.want]!=null){c.taken=pl.names[c.want];c.want=null;clearInterval(c.ct);}
+  if(mine==null&&c.want==null&&c.auto){const i=pl.names.findIndex((x,j)=>x===c.auto&&pl.tk[j]==null);c.auto='';if(i>=0){c.want=i;mpcSendClaim();clearInterval(c.ct);c.ct=setInterval(()=>{if(!MP.c||MP.c!==c||c.slot!=null){clearInterval(c.ct);return;}mpcSendClaim();},1500);}}
   let h='<div class="big">👥</div><h2>'+(c.slot!=null?'Du bist '+esc(pl.names[c.slot]):'Wer bist du?')+'</h2>';
   if(c.slot!=null)h+='<p class="say">Warte, bis der Gastgeber das Spiel startet.</p>';
   else h+=(c.taken&&c.want==null?'<p class="err">„'+esc(c.taken)+'“ ist schon vergeben. Wähle einen anderen Namen.</p>':'')+(c.want!=null?'<p class="say">Gewählt: <b>'+esc(pl.names[c.want]||'')+'</b> … verbinde mit dem Gastgeber</p>':'<p class="mut">Tippe auf deinen Namen.</p>')+'<div class="grid">'+pl.names.map((n,i)=>'<button class="pick'+(c.want===i?' sel':'')+'" data-a="mpcClaim" data-s="'+i+'"'+(pl.tk[i]!=null&&pl.tk[i]!==c.pid?' disabled':'')+'>'+esc(n)+'</button>').join('')+'</div>';
@@ -1738,8 +1739,10 @@ window.__ww={mpcConnect,MP,mpcMsg,crender,allUnits,allLines,sentences,get CL(){r
 })();
 </script>
 <script>
-(()=>{const c=new URLSearchParams(location.search).get('c');if(!/^\d{6}$/.test(c||''))return;
-const w=window.__ww;w.A.mpJoin();w.render();w.mpcConnect(c);})();
+(()=>{const u=new URLSearchParams(location.search),c=u.get('c'),h=u.get('h'),n=(u.get('n')||'').slice(0,20),w=window.__ww;
+/* aus dem gemeinsamen Raum: Gastgeber öffnet mit festem Code, die anderen treten unter ihrem Namen bei */
+if(/^\d{6}$/.test(h||'')){try{history.replaceState(null,'',location.pathname);}catch(e){}w.A.mpHost();w.MP.code=h;w.MP.ichName=n;w.render();return;}
+if(!/^\d{6}$/.test(c||''))return;w.A.mpJoin();w.MP.c.auto=n;w.render();w.mpcConnect(c);})();
 </script>
 <style>.zsp{position:fixed;z-index:60;left:calc(env(safe-area-inset-left) + 14px);top:calc(env(safe-area-inset-top) + 10px);display:none;align-items:center;gap:5px;height:44px;padding:0 14px 0 9px;border-radius:12px;background:rgba(26,30,68,.62);border:1px solid rgba(160,170,255,.2);color:#ece9ff;font-weight:600;font-size:16px;text-decoration:none}body.home .zsp{display:flex}.zsp:active{transform:scale(.96)}</style><a class="zsp" href="../" aria-label="Zu allen Spielen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Spiele</a>
 </body>

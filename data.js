@@ -850,17 +850,7 @@ const RUNDE = {
 2|{a}, mach zehn Kniebeugen, während alle mitzählen, und {vi3}. Oder {i2}.
 2|{a}, was würdest du an {b} sofort ändern? Zu diplomatisch? Dann {i2}.
 2|{a}, welche Person hier würdest du als Letzte einstellen? Antworten oder {i3}.
-2|{a}, führ deinen besten Partymove vor. Macht ihn jemand nach, {vi3}.
-3|{a}, beschreib dein letztes Date in drei Wörtern oder {i2}.
-3|{a}, was war dein peinlichster Moment im Schlafzimmer? Erzählen oder {i3}.
-3|{a}, nenn deinen Promi-Crush. Findet ihn die Mehrheit fragwürdig, {i2}.
-3|{a}, wann hast du zuletzt jemanden geküsst? Länger als einen Monat her? Dann {vi2}.
-3|{a}, trag deinen besten Anmachspruch bei {b} vor. Lacht {b}, {i2}.
-3|{a}, was ist bei dir ein sofortiger Abturner? Trifft es auf jemanden hier zu, {pt2} diese Person.
-3|{a}, was steht ungefragt auf deiner Wunschliste? Antworten oder {i3}.
-3|{a}, wie viele Ex-Partner würdest du auf deine Party einladen? So oft {i1}, höchstens 3.
-3|{a}, bewerte deinen ersten Kuss von eins bis zehn. Unter fünf? Dann {vi2}.
-3|{a}, hast du schon mal ein Profil bis ganz nach unten gescrollt und aus Versehen geliked? Wenn ja, {i2}.`.split('\n'),
+2|{a}, führ deinen besten Partymove vor. Macht ihn jemand nach, {vi3}.`.split('\n'),
   duell: `1|Schere, Stein, Papier: {a} gegen {b}. Zwei Siege entscheiden.
 1|Starrduell: {a} und {b} schauen sich in die Augen. Wer zuerst blinzelt oder lacht, verliert.
 1|{a} und {b} nennen abwechselnd Biermarken. Wer hängt, verliert.
@@ -890,11 +880,6 @@ const RUNDE = {
 2|{a} und {b} halten sich gegenseitig den kleinen Finger und sagen, was sie aneinander nervt. Wer lacht, verliert.
 2|{a} und {b} machen die beste Pose für ein Albumcover. Die Runde entscheidet.
 2|{a} und {b} zeigen das älteste Foto in ihrer Galerie. Das ältere gewinnt.
-3|{a} und {b} flirten eine Minute lang. Wer zuerst lacht, verliert.
-3|{a} und {b} tragen je den schlechtesten Anmachspruch vor. Der schlechtere gewinnt.
-3|{a} und {b} sagen abwechselnd Kosenamen. Wer hängt, verliert.
-3|{a} und {b} lesen eine Zutatenliste so verführerisch wie möglich vor. Die Runde entscheidet.
-3|{a} und {b} schätzen, wie viele Dates die andere Person dieses Jahr hatte. Wer näher dran ist, gewinnt.
 1|{a} und {b} sagen abwechselnd die Monate rückwärts. Der erste Fehler verliert.
 1|{a} und {b} zeichnen mit geschlossenen Augen ein Haus. Die Runde wählt das schönere.
 1|{a} und {b} halten die Luft an. Wer zuerst atmet, verliert. Hört auf, sobald es unangenehm wird.
@@ -946,17 +931,7 @@ const RUNDE = {
 2|Alle, die ihr Konto gerade lieber nicht anschauen, {T1}.
 2|Alle, die schon mal betrunken online bestellt haben, {T2}.
 2|Alle, die schon mal eine Nachricht an die falsche Person geschickt haben, {T2}.
-2|Alle, die schon mal ein Tattoo wollten und es zum Glück gelassen haben, {T1}.
-3|Alle, die Single sind, {V2}.
-3|Alle, die vergeben sind, {T1}.
-3|Alle, die schon mal einen Walk of Shame hatten, {T2}.
-3|Alle, die schon mal nackt baden waren, {T2}.
-3|Alle, die gerade eine Dating-App auf dem Handy haben, {T2}.
-3|Alle, die schon mal jemanden aus dieser Runde attraktiv fanden, {T1}.
-3|Alle, die schon mal einen Knutschfleck verstecken mussten, {T2}.
-3|Alle, die schon mal was mit einer Person von der Arbeit hatten, {T3}.
-3|Alle, die schon mal beim Date eine Ausrede erfunden haben, um zu gehen, {T2}.
-3|Alle, die schon mal erwischt wurden, {T2}. Wobei, bleibt euer Geheimnis.`.split('\n'),
+2|Alle, die schon mal ein Tattoo wollten und es zum Glück gelassen haben, {T1}.`.split('\n'),
   regel: `1|{a} ist König oder Königin der Daumen. Legt {a} den Daumen auf den Tisch, müssen alle nachziehen. Wer Letzter ist, {t1}.
 1|Vornamen sind verboten. Wer einen sagt, {t1}.
 1|Getrunken wird nur mit der schwachen Hand. Wer es vergisst, {t1}.
@@ -979,10 +954,7 @@ const RUNDE = {
 2|Lachen ist verboten. Wer Zähne zeigt, {t1}.
 2|{a} darf nur noch flüstern. Sonst {pt1} {a}.
 2|{a} muss jede Aussage von {b} ausdrücklich loben. Sonst {pt1} {a}.
-2|Wer aufs Klo geht, bringt für alle ein Kompliment mit. Sonst {t2}.
-3|{a} muss {b} mit Kosenamen ansprechen. Jeder darf nur einmal vorkommen, sonst {pt1} {a}.
-3|Nach jedem Satz sagt {a} „wenn du verstehst, was ich meine“. Sonst {pt1} {a}.
-3|{a} und {b} sind frisch verliebt und benehmen sich auch so. Fallen sie aus der Rolle, {B1}.`.split('\n'),
+2|Wer aufs Klo geht, bringt für alle ein Kompliment mit. Sonst {t2}.`.split('\n'),
   wahl: `1|Wer würde als Erstes bei einer Quizshow rausfliegen?
 1|Wer hat das größte Herz?
 1|Wer würde einen Horrorfilm nicht überleben?
@@ -1015,16 +987,7 @@ const RUNDE = {
 2|Wer wäre der schlimmste Chef?
 2|Wer hat den fragwürdigsten Musikgeschmack?
 2|Wer bestellt nichts und isst dann bei allen mit?
-2|Wer würde im Streit die Zugangsdaten zum Streaming ändern?
-3|Wer flirtet, ohne es zu merken?
-3|Wer hatte das schlimmste Date?
-3|Wer hat die meisten Herzen gebrochen?
-3|Wer kann am besten küssen? Reine Vermutung.
-3|Wer würde sich beim ersten Date verlieben?
-3|Wer hat die wildeste Vergangenheit?
-3|Wer würde nach zwei Wochen zusammenziehen?
-3|Wer schreibt dem Ex noch heute Abend?
-3|Wer hat das fragwürdigste Beuteschema?`.split('\n'),
+2|Wer würde im Streit die Zugangsdaten zum Streaming ändern?`.split('\n'),
   reihum: `1|Cocktails
 1|Dinge im Badezimmer
 1|Pizzabeläge
@@ -1060,13 +1023,7 @@ const RUNDE = {
 2|Sachen, die man betrunken für eine gute Idee hält
 2|Peinliche Orte zum Einschlafen
 2|Dinge, die man im Fahrstuhl nicht tut
-2|Red Flags in einer WG-Anzeige
-3|Red Flags beim ersten Date
-3|Kosenamen
-3|Orte für ein gutes erstes Date
-3|Gründe für einen Korb
-3|Dinge, die man nicht im Bett sagen sollte
-3|Schlechte Anmachsprüche`.split('\n'),
+2|Red Flags in einer WG-Anzeige`.split('\n'),
   oder: `1|Berge|Meer
 1|Pizza|Döner
 1|Früh aufstehen|Lang wach bleiben
@@ -1096,13 +1053,7 @@ const RUNDE = {
 2|Mit dem Chef in den Urlaub|Mit dem Ex in den Urlaub
 2|Nie wieder feiern|Nie wieder verreisen
 2|Wissen, wann du stirbst|Wissen, wie du stirbst
-2|Peinliches Tattoo im Gesicht|Peinlicher Name für immer
-3|Humor|Aussehen
-3|Erstes Date im Restaurant|Erstes Date in der Bar
-3|Licht an|Licht aus
-3|Der Ex zieht nebenan ein|Der Ex arbeitet im selben Büro
-3|Küssen beim ersten Date|Lieber warten
-3|Fernbeziehung|Sofort zusammenziehen`.split('\n'),
+2|Peinliches Tattoo im Gesicht|Peinlicher Name für immer`.split('\n'),
   fluch: `1|Der Wirt gibt eine Runde aus. Alle {T1}.
 1|Der Schattenwirt hat {a} vergessen. {a} darf {n3} verteilen.
 1|Kerzenwechsel: Alle rücken einen Platz nach links. Wer sitzen bleibt, {t2}.

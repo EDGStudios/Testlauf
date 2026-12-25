@@ -1,10 +1,10 @@
 # Bühne frei
 
-Acht Partyspiele fürs iPhone: **Werwolf** (eigener Bereich im Ordner `werwolf`), **Imposter**, **Letzte Runde** (Trinkspiel, auch ohne Alkohol), **Tabu-Mix**, **Geheime Missionen**, **Gedankenleser**, **Lügenbaron** und **Mordnacht** (Krimi im Schloss, auch mit mehreren Handys).
+Acht Partyspiele fürs iPhone: **Werwolf** (eigener Bereich im Ordner `werwolf`), **Imposter**, **Letzte Runde** (Trinkspiel, auch ohne Alkohol), **Tabu-Mix**, **Geheime Missionen**, **Gedankenleser**, **Lügenbaron** und **Mordnacht** (Krimi im Schloss).
 
 ## Mehrere Handys
 
-Die Mordnacht verbindet die Handys direkt miteinander (WebRTC über den kostenlosen PeerJS-Dienst). Klappt das im Netz nicht, laufen die Nachrichten verschlüsselt über einen öffentlichen MQTT-Vermittler. Ein eigener Server ist nicht nötig.
+Im Hauptmenü „Handys verbinden“ antippen, einmal per QR-Code beitreten, dann laufen Werwolf, Tabu-Mix, Gedankenleser, Lügenbaron und Mordnacht mit derselben Gruppe. Die Handys sind direkt miteinander verbunden (WebRTC über den kostenlosen PeerJS-Dienst). Klappt das im Netz nicht, laufen die Nachrichten verschlüsselt über einen öffentlichen MQTT-Vermittler. Ein eigener Server ist nicht nötig.
 
 ## Online stellen
 
