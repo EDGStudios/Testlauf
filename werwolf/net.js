@@ -86,8 +86,14 @@ async function join(name){
   [...others].forEach(([id,p])=>{if(now-p.seen>GONE)drop(id);});
  },BEAT);
  /* iPhone friert Seiten im Hintergrund ein: beim Zurückkommen niemanden sofort rauswerfen */
- const wake=()=>{if(document.hidden||left)return;const now=Date.now();others.forEach(p=>{p.seen=now;});beat(true);};
- document.addEventListener('visibilitychange',wake);
+ let ab=0,letzt=Date.now();
+ const zurueck=weg=>{if(left)return;const now=Date.now();others.forEach(p=>{p.seen=now;});beat(true);
+  /* nach einer Pause ist die Leitung oft tot, ohne dass der Browser es meldet: sofort neu verbinden */
+  if(weg>4000)clients.forEach(c=>{try{if(c.connected&&c.stream)c.stream.destroy();c.reconnect();}catch(e){}});};
+ const wake=()=>{if(document.hidden){ab=ab||Date.now();return;}const w=Math.max(ab?Date.now()-ab:0,Date.now()-letzt-1500);ab=0;letzt=Date.now();zurueck(w);};
+ const netz=()=>zurueck(9999);
+ const uhr=setInterval(()=>{const j=Date.now();if(j-letzt>6000&&!document.hidden)wake();letzt=j;},1000);
+ document.addEventListener('visibilitychange',wake);window.addEventListener('online',netz);
 
  return {
   name,
@@ -106,7 +112,7 @@ async function join(name){
   async leave(){
    if(left)return;
    await send({t:'bye'});left=true;
-   clearInterval(timer);document.removeEventListener('visibilitychange',wake);
+   clearInterval(timer);clearInterval(uhr);window.removeEventListener('online',netz);document.removeEventListener('visibilitychange',wake);
    setTimeout(()=>clients.forEach(c=>c.end(true)),200);
   }
  };

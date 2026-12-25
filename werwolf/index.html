@@ -430,7 +430,11 @@ const AKEYS=['cspeak','clips','speech','music','sfx','voice','rate','pitch','mvo
 function loadAudioCfg(){try{const o=JSON.parse(localStorage.getItem('ww-audio2')||'{}'),r={};AKEYS.forEach(k=>{if(o[k]!==undefined)r[k]=o[k];});return r;}catch(e){return {};}}
 function persistAudio(){try{const o={};AKEYS.forEach(k=>{o[k]=S.cfg[k];});localStorage.setItem('ww-audio2',JSON.stringify(o));}catch(e){}}
 function hasSave(){try{return !!localStorage.getItem('ww-save');}catch(e){return false;}}
-function saveGame(){try{if(MP.host||MP.cl)return;if(['deal','night','deaths','hunter','day','vote','peek'].indexOf(S.screen)>=0){S.rev=(S.rev||0)+1;localStorage.setItem('ww-save',JSON.stringify(S));}else if(S.screen==='end')localStorage.removeItem('ww-save');}catch(e){}}
+const MPKEEP=['code','hostSlot','slots','lastN','q','ballot','adj','specQ','sp'];
+/* Das iPhone wirft Seiten im Hintergrund manchmal raus: Leiter-Handy macht danach an derselben Stelle weiter */
+function saveMp(){try{if(!MP.host)return;if(['lobby','deal','night','deaths','hunter','day','vote','end','peek'].indexOf(S.screen)<0)return;const m={ack:[...MP.ack]};MPKEEP.forEach(k=>{m[k]=MP[k];});localStorage.setItem('ww-mp',JSON.stringify({at:Date.now(),n:N,m,S}));}catch(e){}}
+function loadMp(){try{const o=JSON.parse(localStorage.getItem('ww-mp'));if(!o||Date.now()-o.at>3*3600e3||/[?&]c=/.test(location.search)){localStorage.removeItem('ww-mp');return false;}N=o.n;const c=S.cfg;S=o.S;AKEYS.forEach(k=>{S.cfg[k]=c[k];});if(S.night&&S.night.pause)S.night.pause=false;MPKEEP.forEach(k=>{MP[k]=o.m[k];});MP.ack=new Set(o.m.ack);MP.q=(MP.q||0)+1;MP.host=true;MP.cl=false;MP.conn={};MP.ackp={};MP.lastJs='';MP.neu=1;mpOpen();return true;}catch(e){return false;}}
+function saveGame(){try{saveMp();if(MP.host||MP.cl)return;if(['deal','night','deaths','hunter','day','vote','peek'].indexOf(S.screen)>=0){S.rev=(S.rev||0)+1;localStorage.setItem('ww-save',JSON.stringify(S));}else if(S.screen==='end')localStorage.removeItem('ww-save');}catch(e){}}
 let WL=null;
 function keepAwake(){try{if(navigator.wakeLock&&!WL)navigator.wakeLock.request('screen').then(l=>{WL=l;l.addEventListener('release',()=>{WL=null;});}).catch(()=>{});}catch(e){}}
 function fresh(){
@@ -1509,9 +1513,10 @@ async function mpOpen(){
   const room=await r.join('ww'+MP.code);
   MP.room=room;MP.unPeers=room.onPeers(mpOnPeers);try{MP.unCl=room.on('cl',m=>{const d=m&&m.data;if(!d||typeof d.pid!=='string'||!d.pid||m.sameTab)return;MP.conn[d.pid]=1;if(d.sl!=null)mpClaim(d.pid,d.sl);if(Array.isArray(d.c))d.c.forEach(x=>mpClick(d.pid,x));if(S.screen==='lobby')render();});}catch(e){}MP.timer=setInterval(mpTick,2500);
   render();
- }catch(e){MP.host=false;MP.room=null;S.err='Keine Verbindung zum Vermittlungsserver. Prüfe das Internet und versuche es noch einmal.';S.screen='setup';render();}
+ }catch(e){if(MP.neu){MP.room=null;setTimeout(()=>{if(MP.host)mpOpen();},2500);return;}MP.host=false;MP.room=null;S.err='Keine Verbindung zum Vermittlungsserver. Prüfe das Internet und versuche es noch einmal.';S.screen='setup';render();}
 }
 function mpClose(){
+ MP.neu=0;try{localStorage.removeItem('ww-mp');}catch(e){}
  try{if(MP.unPeers)MP.unPeers();if(MP.unCl)MP.unCl();clearInterval(MP.timer);clearTimeout(MP.advT);if(MP.room)MP.room.leave();}catch(e){}
  MP.room=null;MP.host=false;MP.slots={};MP.conn={};MP.hostSlot=-1;MP.lastJs='';MP.cur=null;
 }
@@ -1636,6 +1641,7 @@ async function mpcConnect(code){
   const r=await window.claude.use('room');if(!r)throw new Error('room');
   const room=await r.join('ww'+code);
   c.room=room;c.code=code;
+  try{history.replaceState(null,'','?c='+code);}catch(e){} /* nach einem Neuladen gleich wieder dabei */
   room.on('g',mpcMsg);
   room.on('sp',m=>{const d=m&&m.data;if(!d||typeof d.t!=='string'||m.sameTab)return;const cc=MP.c;if(!cc||!S.cfg.cspeak||!S.cfg.speech)return;if(cc.lastSp===d.n)return;cc.lastSp=d.n;if(typeof d.ts==='number'){const o=Date.now()-d.ts;if(typeof cc.offB!=='number'||o<cc.offB)cc.offB=o;}const w=(typeof d.at==='number'&&typeof cc.offB==='number')?Math.max(0,Math.min(1500,d.at+cc.offB-Date.now())):0;if(w>0)setTimeout(()=>sayNow(d.t),w);else sayNow(d.t);});
   room.presence({pid:c.pid,ak:-1});
@@ -1722,6 +1728,7 @@ function boot(data){
   if(S.night&&S.night.pause)S.night.pause=false;
  }
  try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>S);}catch(e){}
+ if(!data)loadMp();
  render();
 }
 const hot=window.claude&&window.claude.hot;

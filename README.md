@@ -1,6 +1,6 @@
 # Bühne frei
 
-Sieben Partyspiele fürs iPhone: **Werwolf** (eigener Bereich im Ordner `werwolf`), **Imposter**, **Letzte Runde** (Trinkspiel, auch ohne Alkohol), **Tabu-Mix**, **Geheime Missionen**, **Gedankenleser** und **Mordnacht** (Krimi im Schloss, auch mit mehreren Handys).
+Acht Partyspiele fürs iPhone: **Werwolf** (eigener Bereich im Ordner `werwolf`), **Imposter**, **Letzte Runde** (Trinkspiel, auch ohne Alkohol), **Tabu-Mix**, **Geheime Missionen**, **Gedankenleser**, **Lügenbaron** und **Mordnacht** (Krimi im Schloss, auch mit mehreren Handys).
 
 ## Mehrere Handys
 

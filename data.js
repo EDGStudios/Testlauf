@@ -1544,3 +1544,88 @@ Sofort ablehnen|Sofort zusagen
 Billiger Trick|Echtes Charisma
 Schlechter Grund, die Party zu verlassen|Guter Grund, die Party zu verlassen`.split('\n')
 };
+
+/* Lügenbaron: Frage|Antwort oder Frage|Zahl|Einheit */
+const LUEGE = `Wie hoch ist das höchste Gebäude der Welt?|828|Meter
+Wie viele Stufen hat der Eiffelturm bis zur Spitze?|1665|Stufen
+Wie viele Zimmer hat der Buckingham Palace?|775|Zimmer
+Wie viele Inseln gehören zu Schweden?|267570|Inseln
+Wie viele Fenster hat das Empire State Building?|6514|Fenster
+Welche höchste Herzfrequenz wurde bei einem Kolibri gemessen?|1260|Schläge pro Minute
+Wie viele Tage dauerte laut Hersteller die längste Partie Monopoly?|70|Tage
+Wie lang ist die Chinesische Mauer laut offizieller Messung?|21196|Kilometer
+Wie viele Minuten dauerte der kürzeste Krieg der Geschichte ungefähr?|38|Minuten
+Wie viele Knochen hat ein Hai?|0|Knochen
+Wie viele Jahre dauerte der Hundertjährige Krieg?|116|Jahre
+Wie viele Jahre vergingen vom Baubeginn bis zur Fertigstellung des Kölner Doms?|632|Jahre
+Wie tief ist der tiefste See der Welt?|1642|Meter
+Wie hoch ist der höchste Wasserfall der Welt?|979|Meter
+Wie hoch ist der höchste bekannte Baum der Welt ungefähr?|116|Meter
+Wie alt wurde der älteste Mensch der Geschichte?|122|Jahre
+Wie groß war der größte Mensch der Geschichte?|272|Zentimeter
+Wie viele Oscars gewann der Film „Titanic“?|11|Oscars
+Wie viele Zeitzonen hat Frankreich mit allen Überseegebieten?|12|Zeitzonen
+Wie viele Sprachen werden in Papua-Neuguinea ungefähr gesprochen?|840|Sprachen
+Wie viele Menschen haben bisher den Mond betreten?|12|Menschen
+Wie viele Minuten braucht die Raumstation ISS ungefähr für eine Runde um die Erde?|90|Minuten
+Wie lang ist der längste Eisenbahntunnel der Welt?|57|Kilometer
+Wie viele Tage braucht die Venus für eine Drehung um sich selbst?|243|Tage
+Aus wie vielen Teilen besteht die große „Titanic“ von LEGO?|9090|Teilen
+In welchem Jahr wurde die erste SMS verschickt?|1992|Jahr
+In welchem Jahr durften Frauen in der Schweiz zum ersten Mal landesweit wählen?|1971|Jahr
+In welchem Jahr wurde Nintendo gegründet?|1889|Jahr
+In welchem Jahr eröffnete das erste McDonald’s in Deutschland?|1971|Jahr
+In welchem Jahr fand das erste Oktoberfest statt?|1810|Jahr
+In welchem Jahr wurde in Frankreich zuletzt ein Mensch mit der Guillotine hingerichtet?|1977|Jahr
+In welchem Jahr ging das erste YouTube-Video online?|2005|Jahr
+In welchem Jahr wurde Haribo gegründet?|1920|Jahr
+Welche Hautfarbe haben Eisbären unter dem Fell?|Schwarz
+Was ist das Nationaltier von Schottland?|Das Einhorn
+Welche Form hat der Kot von Wombats?|Würfel
+Womit wuschen die alten Römer ihre Wäsche?|Mit Urin
+Als was wurde Ketchup in den 1830er-Jahren in den USA verkauft?|Als Medizin
+Welches Tier wurde in Norwegen zum Ritter geschlagen?|Ein Pinguin
+Wer war fast zwanzig Jahre lang Ehrenbürgermeister von Talkeetna in Alaska?|Ein Kater
+Welche Frucht ist in vielen Hotels und Bahnen Südostasiens verboten?|Die Durian
+Was darf man in Singapur seit 1992 nicht mehr einfach verkaufen?|Kaugummi
+Womit radierte man vor der Erfindung des Radiergummis?|Mit Brot
+Welche Farbe hat das Blut eines Oktopus?|Blau
+Welche Farbe hat die „Black Box“ im Flugzeug?|Orange
+Welches Gemüse war früher meistens lila?|Die Karotte
+Nach wem ist Bluetooth benannt?|Nach einem Wikingerkönig
+Womit handelte Samsung am Anfang?|Mit getrocknetem Fisch
+Was baute Lamborghini vor den Sportwagen?|Traktoren
+Was stellte Nokia ganz am Anfang her?|Papier
+Was stellte Nintendo ganz am Anfang her?|Spielkarten
+Welches Produkt wurde als Erstes mit Strichcode an einer Supermarktkasse gescannt?|Kaugummi
+Welche Tiere halten beim Schlafen manchmal Pfötchen?|Seeotter
+Womit schmecken Schmetterlinge?|Mit den Füßen
+Welches Tier hat Fingerabdrücke, die unseren zum Verwechseln ähnlich sehen?|Der Koala
+Welches Haustier darf man in der Schweiz nicht allein halten?|Das Meerschweinchen
+Welches Land hat mehr Pyramiden als Ägypten?|Der Sudan
+Welches Land hat als einziges keine viereckige Flagge?|Nepal
+Welcher Sport war bis 1920 olympisch?|Tauziehen
+Gegen welche Tiere schickte Australien 1932 Soldaten los und verlor?|Gegen Emus
+Wofür gab es bis 1948 bei Olympia ebenfalls Medaillen?|Für Kunst
+Was stahlen Diebe in Kanada 2011 und 2012 tonnenweise aus einem Lager?|Ahornsirup
+Was fiel 1876 in Kentucky angeblich vom Himmel?|Fleisch
+Was überflutete 1919 einen Teil von Boston?|Melasse
+Was überflutete 1814 einen Teil von London?|Bier
+Was taten Hunderte Menschen 1518 in Straßburg tagelang ohne Pause?|Tanzen
+Womit füllten Pestärzte den Schnabel ihrer Maske?|Mit Kräutern
+Womit waren Golfbälle früher gefüllt?|Mit Federn
+Was heißt „Karaoke“ wörtlich?|Leeres Orchester
+Was heißt „Tiramisu“ wörtlich?|Zieh mich hoch
+Was heißt „Spaghetti“ wörtlich?|Kleine Schnüre
+Nach wem ist der Teddybär benannt?|Nach einem US-Präsidenten
+Was spielte Alan Shepard 1971 auf dem Mond?|Golf
+Was schmuggelte ein Astronaut 1965 heimlich ins All?|Ein Sandwich
+Welches Tier flog 1783 mit einer Ente und einem Hahn im Heißluftballon?|Ein Schaf
+Welche Tiere werden zum Aufspüren von Landminen eingesetzt?|Ratten
+Welches Tier überlebt tagelang ohne Kopf?|Die Kakerlake
+Wie hieß Google ganz am Anfang?|BackRub
+Womit wollte der Erfinder Alexander Graham Bell Anrufe begrüßen lassen?|Ahoi
+Aus wessen Kot wird der teure Kaffee Kopi Luwak gewonnen?|Aus dem der Schleichkatze
+Auf welchem Planeten geht die Sonne im Westen auf?|Auf der Venus
+Wie hieß New York früher?|Neu-Amsterdam
+Wie nennt man eine Gruppe Flamingos auf Englisch?|Flamboyance`.split('\n');
