@@ -1,4 +1,4 @@
-/* Bühne frei: Scherenschnitt vor dem Mond, gleicher Stil wie das Werwolf-Spiel; jedes Spiel hat sein eigenes Mondlicht. */
+/* Umbra: Scherenschnitt vor dem Mond, gleicher Stil wie das Werwolf-Spiel; jedes Spiel hat sein eigenes Mondlicht. */
 @font-face{font-family:Cinzel;font-weight:800;src:url(f/cinzel.woff2) format('woff2');font-display:block}
 :root{color-scheme:dark;--disp:Cinzel,Georgia,serif;--txt:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--cream:#ffe9d6;--ink:#1b1233;--gold:#e8b84f;--red:#b3202c}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -46,14 +46,14 @@ svg.g{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke
 #menu{--bg:#07030a;--fg:#fff1e4}
 #set{position:absolute;inset:0;overflow:clip}#set svg{position:absolute;left:0;top:0;width:100%;display:block}
 .hs{animation:htw 4s ease-in-out infinite}@keyframes htw{50%{opacity:.2}}
-.hh{transform-origin:206px 352px;animation:hpulse 6s ease-in-out infinite}@keyframes hpulse{50%{transform:scale(1.09);opacity:.75}}
+.hh{transform-origin:204px 302px;animation:hpulse 6s ease-in-out infinite}@keyframes hpulse{50%{transform:scale(1.09);opacity:.75}}
 .hc{animation:hcl 46s ease-in-out infinite alternate}@keyframes hcl{to{transform:translateX(70px)}}
 .hf1{animation:hfg 19s ease-in-out infinite alternate}.hf2{animation:hfg 25s ease-in-out infinite alternate-reverse}@keyframes hfg{from{transform:translateX(-60px)}to{transform:translateX(70px)}}
 .he{animation:hem 8s linear infinite;opacity:0}@keyframes hem{0%{opacity:0;transform:translate(0,0)}15%{opacity:.95}100%{opacity:0;transform:translate(26px,-230px)}}
 .hr{animation:hfly 24s linear infinite}@keyframes hfly{from{transform:translateX(-60px)}to{transform:translateX(460px)}}
 .hw{transform-box:fill-box;transform-origin:center;animation:hflap .55s ease-in-out infinite alternate}@keyframes hflap{to{transform:scaleY(.35)}}
 .hl{animation:hfl 3s steps(6) infinite}@keyframes hfl{50%{opacity:.55}}
-#shade{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:3;pointer-events:none;background:linear-gradient(rgba(7,3,10,0),rgba(7,3,10,.75) 45%,#07030a)}
+#shade{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:3;pointer-events:none;background:linear-gradient(rgba(7,3,10,0),rgba(7,3,10,.75) 45%,#07030a)}
 #logo{position:absolute;left:0;right:0;z-index:4;text-align:center}
 #logo h1{font-size:min(11.700vw,56px);line-height:1.08;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;background:linear-gradient(100deg,#fff1e4 20%,#e8b84f 45%,#fff6cf 50%,#e8b84f 55%,#fff1e4 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.8));animation:shimmer 6s ease-in-out infinite}@keyframes shimmer{0%,35%{background-position:120% 0}75%,100%{background-position:-40% 0}}
 #logo p{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px;font:800 13px/1.4 var(--disp);letter-spacing:.24em;text-transform:uppercase;color:#ffd9b0;text-shadow:0 2px 8px #000}#logo p::before,#logo p::after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,#ffb070)}#logo p::after{transform:scaleX(-1)}
@@ -278,7 +278,7 @@ textarea{width:100%;border:0;border-radius:18px;padding:14px 16px;background:rgb
 /* Hauptmenü: jedes Spiel mit eigenem Bild */
 #games{left:14px;right:14px;gap:10px}
 #games .game{position:relative;overflow:hidden;isolation:isolate;align-items:flex-end;min-height:clamp(74px,11.200vh,104px);padding:10px 12px 10px;border-radius:20px;background:#0c0612;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 24px rgba(0,0,0,.55)}
-#games .gb{position:absolute;inset:0;z-index:-1;background:var(--bi) 100% 50%/cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}#games .game:active .gb{transform:scale(1.12)}
+#games .gb{position:absolute;inset:0;z-index:0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}#games .game:active .gb{transform:scale(1.12)}
 #games .game::after{content:"";position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 0 0 1.500px rgba(255,206,140,.55),inset 0 1px 0 1.500px rgba(255,240,210,.35),inset 0 -26px 30px -18px rgba(0,0,0,.6);pointer-events:none}
 #games .game .em{display:none}#games .game b{font-size:clamp(15px,4.500vw,18.500px);text-shadow:0 1px 2px #000,0 2px 10px rgba(0,0,0,.9)}#games .game small{font-size:13px;color:#ffe3cc;text-shadow:0 1px 3px #000,0 0 8px #000}#games .game span{max-width:74%}
 @media(max-height:700px){#games{gap:7px}#games .game{min-height:62px;padding:7px 11px 8px}}
@@ -454,6 +454,15 @@ textarea{width:100%;border:0;border-radius:18px;padding:14px 16px;background:rgb
 .steht .ring{opacity:.45}.steht::after{content:"Pause";position:absolute;inset:0;display:grid;place-items:center;font:800 44px var(--disp);color:var(--gold);background:rgba(10,4,8,.55);z-index:4}
 .tbl{position:absolute;left:50%;top:44%;transform:translate(-50%,0);z-index:8;display:flex;align-items:center;gap:10px;max-width:86%;padding:13px 22px;border-radius:26px;color:#fff;background:#7a6238;box-shadow:0 12px 34px rgba(0,0,0,.5);pointer-events:none}.tbl b{font:800 21px/1.15 var(--disp);overflow-wrap:anywhere}.tbl svg{width:25px;height:25px;flex:none;stroke-width:3.400}.tbl.ok{background:#2a8a5c}.tbl.bad{background:#a5222b}
 @media(max-height:700px){.tr .reel{zoom:.6}.tr .pass{margin:6px 0 10px!important}.tr .pass h1{font-size:28px}.tr #kn{min-height:70px!important;margin-top:8px!important}.tr .cap{margin:6px 0}}
+/* ---------- Hauptmenü: drei Spalten, damit die Finsternis Platz hat ---------- */
+.kr1,.kr2{transform-origin:204px 302px;animation:krd 140s linear infinite}.kr2{animation:krd 95s linear infinite reverse}@keyframes krd{to{transform:rotate(360deg)}}.dia{transform-origin:265px 241px;animation:dia 5s ease-in-out infinite}@keyframes dia{50%{transform:scale(1.22) rotate(8deg);opacity:.8}}
+#games{grid-template-columns:repeat(3,1fr);left:12px;right:12px;gap:8px}
+#games .game{min-height:0;height:clamp(66px,10vh,88px);padding:6px 8px 7px;border-radius:17px}#games .game::after{border-radius:17px}#games .game span{max-width:100%}#games .gb img{position:absolute;right:0;top:-6%;height:128%;width:auto;min-width:100%;object-fit:cover;object-position:100% 0;display:block}#games .game>span{position:relative;z-index:1}#games .game::after{z-index:2}#games .game b{font-size:clamp(11.200px,3.420vw,14.500px);line-height:1.08;letter-spacing:0}#games .game small{font-size:11.500px;line-height:1.15;display:block;margin-top:2px}
+#games .rpill{grid-column:auto;flex-direction:column;gap:3px;min-height:0;height:clamp(66px,10vh,88px);padding:5px 6px;border-radius:17px;text-align:center}#games .rpill>.em{width:30px;height:30px}#games .rpill b{font-size:clamp(11.200px,3.420vw,14.500px);line-height:1.1;letter-spacing:0}#games .rpill.an{justify-content:center;padding:5px 6px}#games .rpill small{display:flex;align-items:center;gap:5px;font:700 12px var(--txt);color:#ffe3cc}#games .rpill i{margin:0;width:8px;height:8px}
+@media(max-height:700px){#games{gap:6px}#games .game,#games .rpill{height:60px}#games .rpill>.em{width:23px;height:23px}#games .rpill .stack{zoom:.8}}
+#games .gb::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,3,12,0) 38%,rgba(8,3,12,.72))}#games .rpill{background:linear-gradient(170deg,rgba(255,214,130,.34),rgba(120,60,20,.3)),#1a0c14;box-shadow:inset 0 0 0 1.500px rgba(255,214,140,.85),0 10px 24px rgba(0,0,0,.5)}#games .rpill .stack .av:nth-child(n+2){margin-left:-9px}
+#games .game small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#games .rpill .stack .em{width:66%;height:66%}
+@media(max-width:350px){#games .game small{font-size:10.500px}#games .game small .live{width:6px;height:6px;margin-right:3px}.plp{white-space:nowrap;font-size:14px;padding-right:12px}}
 /* ---------- Bewegung ---------- */
 .fnk,.wll{position:fixed;z-index:90;pointer-events:none}.fnk i{position:absolute;width:7px;height:7px;margin:-3.500px;border-radius:50%;background:radial-gradient(#fffbe0,#ffc65a 55%,rgba(255,140,40,0));box-shadow:0 0 9px #ffb648}.wll{width:560px;height:560px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,226,150,.9),inset 0 0 70px rgba(255,200,100,.5)}
 .game .gb{transition:transform .5s cubic-bezier(.2,1.3,.4,1)}.game:active .gb{transform:scale(1.13)}
