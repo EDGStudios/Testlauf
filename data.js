@@ -811,7 +811,7 @@ const MISSIONS = {
 3|Tu so auffällig unauffällig, dass jemand dich zu Unrecht beschuldigt.`
 };
 
-/* Letzte Runde: Art -> "Stufe|Text" (1 locker, 2 wild, 3 ab 18)
+/* Pikala: Art -> "Stufe|Text" (1 locker, 2 wild, 3 ab 18)
    {a} {b} Mitspieler, {i2} trink 2, {t2} trinkt 2, {T2} trinken 2, {vi2} verteil 2, {v2} verteilt 2, {V2} verteilen 2, {pt2} bekommt 2, {n2} 2 Schlucke */
 const RUNDE = {
   los: `1|{a}, nenn in fünf Sekunden drei Dinge, die in jede Handtasche gehören. Klappt es nicht, {i2}.
@@ -1125,7 +1125,7 @@ Bring etwas Durchsichtiges.
 Nenn fünf Tiere mit demselben Anfangsbuchstaben.
 Finde etwas, das leichter ist als ein Blatt Papier.`.split('\n');
 
-/* Mordnacht: jeder Fall bekommt eine kleine Geschichte */
+/* Clueda: jeder Fall bekommt eine kleine Geschichte */
 const FALL = {
   wer: ['Graf Rabenhorst', 'Fürstin Dunkelfels', 'Der alte Schlossherr', 'Kommerzienrat Wolfsgrund', 'Tante Eulalia von Nebelstein', 'Ritter Kunibert der Letzte', 'Der Hofastronom', 'Die Hüterin der Schatzkammer'],
   wann: ['um Mitternacht', 'kurz nach dem Festmahl', 'beim letzten Glockenschlag', 'im Morgengrauen', 'mitten im Gewitter', 'während des Maskenballs'],
@@ -1139,7 +1139,7 @@ const FALL = {
   }
 };
 
-/* Letzte Runde: versteckte Stufe. Ablehnen kostet hier nie etwas. */
+/* Pikala: versteckte Stufe. Ablehnen kostet hier nie etwas. */
 const SCHARF = {
   los: `{a}, zeig mit den Händen, wie groß dein Schwanz ist, oder der größte, den du je hattest.
 {a}, wie tief kannst du deepthroaten? Zeig es an einer Flasche an, ohne sie in den Mund zu nehmen.

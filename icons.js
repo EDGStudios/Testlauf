@@ -44,7 +44,7 @@ const EMB = {
 };
 const EM = (n, c = '') => `<svg class="em ${c}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EMB[n]}</svg>`;
 
-/* Mordnacht: Verdächtige (Kennung, Name, Farbe), Motive, Räume des Schlosses */
+/* Clueda: Verdächtige (Kennung, Name, Farbe), Motive, Räume des Schlosses */
 const KRI = {
   who: [['morwen', 'Gräfin Morwen', '#d43a4c'], ['eisenfels', 'Baron Eisenfels', '#8f5be0'], ['nachtweih', 'Doktor Nachtweih', '#3f8ae0'], ['grimm', 'Kämmerer Grimm', '#e9dcc4'], ['zora', 'Mönch Zoran', '#eba02e'], ['wolfram', 'Barde Wolfram', '#35a873']],
   arm: [['erbe', 'Erbschaft', 'ring', 'wegen der Erbschaft'], ['rache', 'Rache', 'dagger', 'aus Rache'], ['eifer', 'Eifersucht', 'mask', 'aus Eifersucht'], ['druck', 'Erpressung', 'letter', 'wegen einer Erpressung'], ['macht', 'Machthunger', 'krone', 'aus Machthunger'], ['schuld', 'Spielschulden', 'muenzen', 'wegen Spielschulden']],

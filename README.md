@@ -1,10 +1,10 @@
 # Umbra
 
-Acht Partyspiele fürs iPhone: **Werwolf** (eigener Bereich im Ordner `werwolf`), **Imposter**, **Letzte Runde** (Trinkspiel, auch ohne Alkohol), **Tabu-Mix**, **Geheime Missionen**, **Gedankenleser**, **Lügenbaron** und **Mordnacht** (Krimi im Schloss).
+Acht Partyspiele fürs iPhone: **Werwolf** (eigener Bereich im Ordner `werwolf`), **Imposter**, **Pikala** (Trinkspiel, auch ohne Alkohol), **Tabu-Mix**, **Geheime Missionen**, **Gedankenleser**, **Lügenbaron** und **Clueda** (Krimi im Schloss).
 
 ## Mehrere Handys
 
-Im Hauptmenü „Handys verbinden“ antippen, einmal per QR-Code beitreten, dann laufen Werwolf, Tabu-Mix, Gedankenleser, Lügenbaron und Mordnacht mit derselben Gruppe. Die Handys sind direkt miteinander verbunden (WebRTC über den kostenlosen PeerJS-Dienst). Klappt das im Netz nicht, laufen die Nachrichten verschlüsselt über einen öffentlichen MQTT-Vermittler. Ein eigener Server ist nicht nötig.
+Im Hauptmenü „Handys verbinden“ antippen, einmal per QR-Code beitreten, dann laufen Werwolf, Tabu-Mix, Gedankenleser, Lügenbaron und Clueda mit derselben Gruppe. Die Handys sind direkt miteinander verbunden (WebRTC über den kostenlosen PeerJS-Dienst). Klappt das im Netz nicht, laufen die Nachrichten verschlüsselt über einen öffentlichen MQTT-Vermittler. Ein eigener Server ist nicht nötig.
 
 ## Online stellen
 
@@ -30,7 +30,7 @@ Schriften: Cinzel (SIL Open Font License).
 |---|---|
 | `app.js` | Spiele, Übergänge, Ton |
 | `data.js` | Begriffe, Fragen, Karten, Missionen (hier könnt ihr eigene ergänzen) |
-| `icons.js` | Symbole, Karten und Spielbrett der Mordnacht |
+| `icons.js` | Symbole, Karten und Spielbrett von Clueda |
 | `scene.js` | Titelbild |
 | `v/` | Fremdcode: PeerJS und qrcode-generator (beide MIT) |
 | `sw.js` | Offline-Speicher |
