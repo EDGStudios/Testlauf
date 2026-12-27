@@ -693,124 +693,6 @@ Wie viele Sekunden hat ein Tag?|86.400
 Wie hoch ist der Kölner Dom, in Metern?|Rund 157 Meter
 Wie weit steht der Elfmeterpunkt vom Tor entfernt, in Metern?|Elf Meter`.split('\n');
 
-/* Geheime Missionen: "Punkte|Text"  – {p} wird durch einen Mitspieler ersetzt */
-const MISSIONS = {
-  locker: `1|Bring {p} dazu, dir recht zu geben, obwohl du deine Meinung gerade erst erfunden hast.
-1|Lass dir von {p} etwas erklären, das du längst weißt.
-1|Bring {p} dazu, etwas für dich zu holen, ohne direkt darum zu bitten.
-1|Setz dich im Lauf des Abends auf einen Platz, auf dem vorher {p} saß.
-1|Nimm dieselbe Körperhaltung ein wie {p}, dreimal an diesem Abend.
-1|Bring {p} zum Gähnen, indem du selbst gähnst.
-1|Bring das Wort „grundsätzlich“ in drei verschiedenen Gesprächen unter.
-1|Bring das Wort „Leuchtturm“ in einem ganz normalen Satz unter.
-1|Bring das Wort „Gartenzaun“ unter, ohne dass jemand nachfragt.
-1|Bring das Wort „Schaltjahr“ ins Gespräch, als wäre es nichts.
-1|Sag dreimal am Abend „Das sagt meine Nachbarin auch immer“.
-1|Erwähne zweimal beiläufig einen Cousin namens Detlef, den es nicht gibt.
-1|Trink dreimal genau dann einen Schluck, wenn {p} trinkt.
-1|Bring {p} dazu, auf die Uhr oder das Handy zu schauen, ohne nach der Uhrzeit zu fragen.
-1|Bring {p} dazu, aus dem Fenster zu schauen.
-1|Bring {p} dazu, sich umzudrehen, ohne den Namen zu sagen.
-1|Bring {p} dazu, von der Grundschule zu erzählen, ohne direkt danach zu fragen.
-1|Bring {p} dazu, von einem Urlaub zu erzählen, ohne das Wort „Urlaub“ zu sagen.
-1|Finde heraus, was {p} heute gefrühstückt hat, ohne direkt danach zu fragen.
-1|Finde heraus, wann {p} heute aufgestanden ist, ohne direkt danach zu fragen.
-1|Finde heraus, welche Serie {p} zuletzt gesehen hat, ohne direkt danach zu fragen.
-1|Finde den zweiten Vornamen von jemandem heraus oder ob es keinen gibt, ohne direkt zu fragen.
-1|Finde heraus, welches Haustier {p} gern hätte, ohne direkt danach zu fragen.
-1|Lenk ein Gespräch aufs Wetter, ohne es selbst zuerst zu erwähnen.
-1|Lenk ein Gespräch auf Möbel.
-1|Lenk ein Gespräch auf Vögel und halte es eine Minute am Laufen.
-1|Bring jemanden dazu, dir ungefragt ein Foto auf dem Handy zu zeigen.
-1|Bring {p} dazu, dir eine Serie, einen Film oder ein Lied zu empfehlen.
-1|Verrücke einen Gegenstand auf dem Tisch dreimal ein kleines Stück, ohne dass es jemand anspricht.
-1|Leg etwas Kleines neben {p}, das dort nicht hingehört. Es muss 15 Minuten liegen bleiben.
-1|Tausche unauffällig den Platz von zwei Gläsern, die niemand benutzt.
-1|Lass {p} zehn Minuten lang immer zuerst ausreden.
-1|Stell {p} fünf Fragen hintereinander, ohne selbst etwas zu erzählen.
-1|Wiederhole im Gespräch dreimal das letzte Wort von {p}, als würdest du nachdenken.
-1|Nicke {p} im Lauf des Abends fünfmal zu, ohne etwas zu sagen.
-1|Mach {p} ein ehrliches Kompliment, das nichts mit dem Aussehen zu tun hat.
-1|Lob einen ganz gewöhnlichen Gegenstand im Raum, bis dir jemand zustimmt.
-1|Bring {p} dazu, einen Snack zu nehmen, ohne ihn anzubieten.
-1|Bring {p} dazu, sich am Kopf oder im Gesicht zu kratzen, indem du es selbst tust.
-1|Steh auf, kurz nachdem {p} aufgestanden ist, zweimal an diesem Abend.
-2|Bring {p} dazu, einen Satz zu wiederholen, obwohl du ihn genau verstanden hast. Dreimal am Abend.
-2|Sorg dafür, dass {p} dreimal „Genau“ sagt.
-2|Sorg dafür, dass {p} das Wort „eigentlich“ sagt, während ihr zu zweit redet.
-2|Bring {p} dazu, eine Farbe zu nennen, ohne nach einer Farbe zu fragen.
-2|Bring {p} dazu, eine Zahl über hundert zu sagen, ohne nach einer Zahl zu fragen.
-2|Bring {p} dazu, den Namen einer Stadt im Ausland zu sagen.
-2|Bring {p} dazu, ein Tier zu erwähnen, ohne selbst eins zu nennen.
-2|Bring zwei Leute dazu, über dasselbe Gericht zu reden.
-2|Bring zwei Leute dazu, miteinander zu reden, und zieh dich unauffällig aus dem Gespräch zurück.
-2|Bring jemanden dazu, das Licht, die Musik oder ein Fenster zu verändern, ohne darum zu bitten.
-2|Bring {p} dazu, ein Lied mitzusummen, das du nebenbei gesummt hast.
-2|Bring {p} dazu, dir den eigenen Stift, das Feuerzeug oder etwas Ähnliches zu leihen, und gib es erst eine halbe Stunde später zurück.
-2|Bring ein Gerücht über dich selbst in Umlauf, das harmlos und frei erfunden ist. Jemand anderes muss es weitererzählen.
-2|Erzähl {p} eine erfundene Kleinigkeit aus deiner Woche, ohne dass Zweifel aufkommen.
-2|Bring jemanden dazu, dir einen Rat zu geben, den du gar nicht brauchst.
-2|Lenk das Gespräch auf Dinosaurier, ohne das Wort selbst zuerst zu sagen.
-2|Bring {p} dazu, eine Kindheitserinnerung zu erzählen, indem du zuerst eine eigene erzählst.
-2|Bring drei Leute dazu, nacheinander auf ihr Handy zu schauen.
-2|Steh irgendwann genau zwischen {p} und einer anderen Person, während die beiden reden, und lass es natürlich wirken.
-2|Bring {p} dazu, einen Gegenstand für dich zu halten, und nimm ihn mindestens eine Minute nicht zurück.
-2|Bring {p} dazu, dir von einem Nachbarn oder einer Nachbarin zu erzählen.
-2|Bring {p} dazu, jemandem im Raum etwas auszurichten, das du genauso gut selbst sagen könntest.
-2|Bring {p} dazu, etwas im Internet nachzuschlagen, um eine Frage von dir zu klären.
-2|Bring {p} dazu, das Wort „früher“ zu sagen.`,
-  frech: `2|Behaupte ganz nebenbei etwas falsches Unwichtiges, bis {p} dich verbessert.
-2|Bring {p} dazu, eine Meinung zu verteidigen, der du vorher selbst widersprochen hast, obwohl du ihr zustimmst.
-2|Gib einen Satz, den {p} heute gesagt hat, später als deinen eigenen aus, ohne dass es auffällt.
-2|Übernimm eine typische Geste von {p}, bis sie dir fünfmal gelungen ist.
-2|Übernimm ein Lieblingswort von {p} und benutz es viermal.
-2|Nenn {p} zweimal beim falschen Namen und verbessere dich sofort, als wäre nichts.
-2|Erzähl dieselbe kurze Geschichte zwei Leuten mit unterschiedlichem Ende.
-2|Tu so, als hättest du {p} schon einmal von etwas erzählt, das du gerade zum ersten Mal erwähnst.
-2|Sprich einen Satz an, den {p} angeblich letzte Woche gesagt hat, und bekomm ein „Kann sein“ oder etwas Ähnliches.
-2|Bring {p} dazu, sich an etwas zu erinnern, das so nie passiert ist. Löst es am Ende des Abends auf.
-2|Bring {p} dazu, dir ungefragt noch einmal etwas zu erklären, das du absichtlich leicht falsch verstanden hast.
-2|Wechsle dreimal das Thema, sobald {p} eine Frage stellt, ohne dass es auffällt.
-2|Lass im Gespräch mit {p} zweimal eine lange Pause, bis {p} von selbst weiterredet.
-2|Lächle {p} jedes Mal an, wenn ein bestimmtes Wort fällt. Such dir das Wort jetzt aus.
-2|Sag „Du weißt ja, wie das ist“ zu {p} und bekomm ein Ja, ohne zu erklären, was du meinst.
-2|Versteck einen kleinen Gegenstand von {p} an einem leicht auffindbaren Ort und hilf beim Suchen.
-2|Dreh drei Dinge im Raum um, zum Beispiel ein Buch, eine Tasse oder ein Bild. Niemand darf dich sehen.
-2|Bring {p} dazu, leiser zu sprechen, indem du selbst immer leiser wirst.
-2|Bring {p} dazu, schneller zu sprechen, indem du selbst immer schneller wirst.
-2|Bring {p} dazu, einen Schritt zurückzugehen oder sich zurückzulehnen, ohne {p} zu berühren.
-2|Bring {p} dazu, dir auf die Schuhe zu schauen, ohne sie zu erwähnen.
-2|Bring {p} dazu, sich nach oben umzusehen, indem du selbst immer wieder an die Decke schaust.
-2|Bring {p} dazu, über dieselbe Sache zweimal zu lachen.
-2|Bring {p} dazu, ein Geheimnis anzukündigen oder „Aber sag es nicht weiter“ zu sagen.
-2|Finde heraus, vor welchem Tier {p} sich ekelt, ohne direkt danach zu fragen.
-2|Finde heraus, was {p} zuletzt online bestellt hat, ohne direkt danach zu fragen.
-2|Finde eine Sache heraus, die {p} an dieser Wohnung ändern würde, ohne direkt danach zu fragen.
-2|Finde heraus, wen aus der Runde {p} am längsten kennt, ohne direkt danach zu fragen.
-2|Bring {p} dazu, freiwillig etwas wegzuräumen, ohne darum zu bitten.
-2|Bring {p} dazu, dich vor jemand anderem zu loben, ohne danach zu fragen.
-3|Bring zwei Leute dazu, über eine völlig unwichtige Frage zu streiten, und halt dich selbst heraus.
-3|Bring {p} dazu, einen Vorschlag zu machen, den eigentlich du im Kopf hattest.
-3|Bring die Runde dazu, die Plätze zu wechseln, ohne es selbst vorzuschlagen.
-3|Sorg dafür, dass ein Gruppenfoto entsteht, ohne es selbst vorzuschlagen.
-3|Sorg dafür, dass alle anstoßen, ohne es selbst vorzuschlagen.
-3|Sorg dafür, dass die Musik gewechselt wird, ohne es selbst vorzuschlagen.
-3|Sorg dafür, dass drei Leute gleichzeitig aufstehen, ohne sie aufzufordern.
-3|Sorg dafür, dass die ganze Runde kurz still ist, ohne darum zu bitten.
-3|Führ ein erfundenes Wort ein, bis jemand anderes es von selbst benutzt.
-3|Gib einer Sache im Raum einen Spitznamen, bis jemand anderes ihn übernimmt.
-3|Bring {p} dazu, das Wort „Verschwörung“ zu sagen, ohne es selbst zu benutzen.
-3|Bring {p} dazu, die Worte „Das glaube ich dir nicht“ zu sagen, während du die Wahrheit sagst.
-3|Überzeug {p} von einer erfundenen, harmlosen Tatsache. Löst sie am Ende des Abends auf.
-3|Lass zwei Leute unabhängig voneinander dieselbe erfundene Kleinigkeit über dich glauben.
-3|Bring {p} dazu, eine Frage zu beantworten, die du jemand anderem gestellt hast. Zweimal.
-3|Führ mit {p} ein Gespräch von einer Minute, in dem du nur Fragen stellst.
-3|Bring {p} dazu, dir eine Entscheidung abzunehmen, die du längst getroffen hast.
-3|Finde heraus, wer hier gerade auch einen Auftrag erfüllt, und bring die Person unauffällig aus dem Konzept.
-3|Lenk den Verdacht auf {p}, bis jemand sagt, dass {p} gerade einen Auftrag erfüllt.
-3|Tu so auffällig unauffällig, dass jemand dich zu Unrecht beschuldigt.`
-};
-
 /* Pikala: Art -> "Stufe|Text" (1 locker, 2 wild, 3 ab 18)
    {a} {b} Mitspieler, {i2} trink 2, {t2} trinkt 2, {T2} trinken 2, {vi2} verteil 2, {v2} verteilt 2, {V2} verteilen 2, {pt2} bekommt 2, {n2} 2 Schlucke */
 const RUNDE = {
@@ -1077,53 +959,6 @@ const RUNDE = {
 2|Doppelter Boden: Die nächste Strafe zählt doppelt, egal wen sie trifft.
 2|Blutmond: Alle, die heute etwas Rotes tragen, {T1}. Trägt niemand Rot, passiert nichts.`.split('\n')
 };
-
-/* Blitzaufträge: für alle gleichzeitig */
-const BLITZ = `Bring etwas Blaues in die Mitte.
-Berühre drei Dinge aus Holz.
-Zieh einen Schuh aus und stell ihn auf den Tisch.
-Hol ein Glas Wasser und trink es aus.
-Finde etwas mit dem Buchstaben Q darauf.
-Mach ein Foto mit zwei anderen Personen.
-Schreib „Ich habe gewonnen“ auf Papier.
-Bring einen Gegenstand, der älter ist als du.
-Falte einen Papierflieger, der zwei Meter weit fliegt.
-Zeig einen Kassenbon vor.
-Finde jemanden mit derselben Schuhgröße.
-Mach zehn Hampelmänner.
-Bring den kleinsten Gegenstand, den du findest.
-Stell einen Timer auf genau 42 Sekunden und zeig ihn.
-Bau einen Turm aus fünf verschiedenen Dingen.
-Bring etwas, das gut riecht.
-Finde etwas Rundes, das kein Ball ist.
-Sag die Handynummer einer Person hier auswendig auf.
-Bring drei Dinge derselben Farbe.
-Finde ein Buch und lies den letzten Satz auf Seite 20 vor.
-Zieh ein Kleidungsstück falsch herum an.
-Finde eine Münze aus einem anderen Land als Deutschland.
-Bring jemanden zum Lachen, ohne ihn zu berühren.
-Nenn laut alle Mitspieler in alphabetischer Reihenfolge.
-Mach das Licht im Raum einmal aus und wieder an.
-Bring etwas mit einem Reißverschluss, den du gerade nicht trägst.
-Finde einen Gegenstand mit einer Sieben darauf.
-Zeig das älteste Foto auf deinem Handy.
-Bilde mit zwei anderen einen Kreis und dreht euch einmal.
-Zeichne in zehn Sekunden ein Schwein und zeig es allen.
-Finde etwas, das genau so lang ist wie dein Unterarm.
-Bring ein Geschirrtuch oder eine Serviette gefaltet zur Mitte.
-Sag das Alphabet rückwärts von H bis A auf.
-Bring zwei Dinge, die sich reimen.
-Finde etwas Weiches, das kein Kissen ist.
-Berühre jede Wand im Raum.
-Buchstabiere deinen Vornamen rückwärts.
-Balanciere fünf Sekunden lang etwas auf dem Kopf.
-Bring etwas, das hier eigentlich niemand braucht.
-Finde jemanden, der im selben Monat Geburtstag hat, oder frag alle durch.
-Tausche mit jemandem den Platz.
-Zeig drei verschiedene Schlüssel.
-Bring etwas Durchsichtiges.
-Nenn fünf Tiere mit demselben Anfangsbuchstaben.
-Finde etwas, das leichter ist als ein Blatt Papier.`.split('\n');
 
 /* Clueda: jeder Fall bekommt eine kleine Geschichte */
 const FALL = {
@@ -1580,3 +1415,105 @@ Aus wessen Kot wird der teure Kaffee Kopi Luwak gewonnen?|Aus dem der Schleichka
 Auf welchem Planeten geht die Sonne im Westen auf?|Auf der Venus
 Wie hieß New York früher?|Neu-Amsterdam
 Wie nennt man eine Gruppe Flamingos auf Englisch?|Flamboyance`.split('\n');
+
+/* Garlic Phone: Ideen für den ersten Satz */
+const GARIDEE = `Ein Pinguin im Fitnessstudio
+Oma auf dem Technofestival
+Ein Hai beim Zahnarzt
+Der Papst fährt Achterbahn
+Ein Döner auf der Flucht
+Zwei Schnecken beim Wettrennen
+Ein Vampir im Solarium
+Giraffe im Kleinwagen
+Der Weihnachtsmann im Burnout
+Ein Einhorn beim TÜV
+Meerjungfrau im Freibad
+Ein Skelett auf Diät
+Katze hält eine Bewerbungsrede
+Ein Roboter verliebt sich in einen Toaster
+Zombies stehen beim Bäcker an
+Ein Bär bestellt Sushi
+Dinosaurier beim Yoga
+Ein Geist hat Angst vor Menschen
+Kuh springt vom Zehner
+Eine Kartoffel gewinnt den Marathon
+Ein Pirat mit Seekrankheit
+Schneemann im Hochsommer
+Ein Elefant im Aufzug
+Polizist verhaftet eine Banane
+Ein Ritter an der Selbstbedienungskasse
+Ente fährt Motorrad
+Ein Wikinger beim Friseur
+Marsmensch isst seine erste Currywurst
+Ein Faultier als Lieferfahrer
+Hamster stemmt Gewichte
+Drache pustet Geburtstagskerzen aus
+Ein Clown auf der Beerdigung
+Oktopus spielt Schlagzeug
+Ein Cowboy reitet auf einem Schwein
+Der Sensenmann macht Urlaub
+Ein Igel im Bällebad
+Frosch küsst den Prinzen
+Ein Yeti beim Skikurs
+Hund geht mit Herrchen Gassi
+Ein Zauberer zersägt aus Versehen den Tisch
+Wal im Planschbecken
+Ein Ninja stolpert
+Spinne strickt einen Pullover
+Ein Kater hat einen Kater
+Känguru klaut Handys
+Ein Ufo steht im Halteverbot
+Waschbär plündert den Kühlschrank
+Ein Astronaut hat den Schlüssel vergessen
+Pizza bestellt einen Menschen
+Ein König auf dem Klo
+Schaf kann nicht einschlafen
+Ein Baum umarmt einen Menschen
+Mumie verliert ihr Klopapier
+Ein Kaktus sucht Kuschelpartner
+Feuerwehr rettet einen Fisch vom Baum
+Ein Affe repariert den Drucker
+Alle im Zug schlafen außer dem Hund
+Ein Gorilla im Ballettkleid
+Schildkröte wird geblitzt
+Ein Krokodil trägt Crocs
+Brautpaar im Schlammbad
+Ein Flamingo auf Rollschuhen
+Der Osterhase versteckt eine Leiche
+Ein Superheld mit Höhenangst
+Wecker wird aus dem Fenster geworfen
+Ein Taucher in der Badewanne
+Möwe klaut Pommes
+Ein Opa auf dem Skateboard
+Sumoringer auf der Wippe
+Ein Alien im Bürgeramt
+Eichhörnchen vergisst, wo die Nüsse sind
+Ein Dieb klaut ein Klavier
+Mücke spendet Blut
+Ein Chef schläft im Meeting
+Lama spuckt in die Suppe
+Ein Surfer auf dem Bügelbrett
+Wolf in der Selbsthilfegruppe
+Ein Koch rennt vor einem Hummer weg
+Biene mit Heuschnupfen
+Ein Gespenst in der Waschmaschine
+Camping im Wohnzimmer
+Ein Maulwurf mit Sonnenbrille
+Der Mond schnarcht
+Ein Trojanisches Pferd vor dem Club
+Hexe mit leerem Akku im Besen
+Ein Papagei verrät ein Geheimnis
+Regenwurm beim Limbo
+Ein Hulahoop-Wettbewerb unter Kühen
+Kellner jongliert mit Tellern
+Ein Löwe beim Föhnen
+Tauben übernehmen die Weltherrschaft
+Ein Baby fährt Taxi
+Nilpferd auf der Luftmatratze
+Ein Detektiv verfolgt sich selbst
+Karaoke im Kloster
+Ein Fisch mit Regenschirm
+Erdbeere und Spargel heiraten
+Ein Vogel verpasst den Flug
+Käse flieht vor Mäusen
+Ein Muskelprotz weint beim Zwiebelschneiden`;
