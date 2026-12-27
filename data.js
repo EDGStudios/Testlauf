@@ -2,16 +2,16 @@
 
 /* Imposter: Kategorie -> "Wort|Hinweis für den Imposter" */
 const WORDS = {
-  "Essen & Trinken": `Döner|Hand;Raclette|Winter;Spargel|Saison;Sushi|Reis;Currywurst|Imbiss;Avocado|Kern;Lasagne|Schichten;Brezel|Salz;Popcorn|Hitze;Espresso|klein;Glühwein|kalt;Fondue|Topf;Pommes|Gabel;Ananas|Schale;Knoblauch|Geruch;Nutella|Glas;Mozzarella|weiß;Bubble Tea|Strohhalm;Spätzle|Süden;Tiramisu|Löffel;Wassermelone|Sommer;Schnitzel|flach;Zuckerwatte|klebrig;Honig|Tier;Aperol Spritz|orange;Käsespätzle|Röstzwiebeln;Bratwurst|Grill;Smoothie|Mixer;Croissant|Krümel;Chili|Tränen;Ramen|schlürfen;Pfannkuchen|wenden;Radler|halb;Gurke|grün;Lakritz|Geschmackssache;Müsli|Schüssel;Kaugummi|kauen;Toast Hawaii|Dose;Spiegelei|Pfanne;Mettigel|Oma;Energydrink|Flügel;Marmelade|Frühstück;Falafel|Kugel;Eiswürfel|kalt;Austern|schlucken;Kartoffelsalat|Streit;Zimtschnecke|gerollt;Tequila|Zitrone;Rosinen|umstritten`.split(';'),
-  "Orte": `Flughafen|warten;Sauna|Wärme;Friseur|Spiegel;Fitnessstudio|Vorsätze;Baumarkt|Wochenende;Zahnarzt|Angst;Kino|dunkel;Zoo|Zaun;Autobahnraststätte|Pause;Bibliothek|leise;Berghütte|Aussicht;Escape Room|Rätsel;Freibad|Handtuch;Festivalgelände|Matsch;U-Bahn|Tunnel;Casino|Glück;Campingplatz|Nachbarn;Leuchtturm|Küste;Möbelhaus|Pfeile;Museum|nicht anfassen;Tankstelle|nachts;Kreuzfahrtschiff|Buffet;Standesamt|Unterschrift;Achterbahn|Schlange;Fahrstuhl|Knopf;Dönerladen|nachts;Wartezimmer|Zeitschriften;Dachboden|Staub;Freizeitpark|anstehen;Schrebergarten|Regeln;Waschsalon|Münzen;Schulhof|Pause;Aufzug|Schweigen;Bahnhof|Durchsage;Weinberg|Hang;Parkhaus|Ebene;Krankenhaus|Flur;Kletterhalle|Hände;Spukhaus|knarren;Skihütte|Stiefel;Flohmarkt|handeln;Wüste|Sand;Tropfsteinhöhle|feucht;Eisdiele|Schlange;Tierheim|Augen;Raumstation|eng;Theater|Pause`.split(';'),
-  "Dinge": `Regenschirm|vergessen;Fernbedienung|Sofa;Zahnbürste|täglich;Wecker|Morgen;Ladekabel|kurz;Kühlschrank|Licht;Sonnenbrille|Gesicht;Luftmatratze|Luft;Staubsauger|laut;Drohne|oben;Kopfhörer|Ohren;Toaster|springen;Kerze|Stimmung;Koffer|Rollen;Klebeband|Rolle;Föhn|Bad;Schlüssel|Tasche;Bügeleisen|heiß;Hängematte|Bäume;Taschenlampe|dunkel;Rollator|langsam;Gießkanne|Wasser;Waage|Zahl;Diskokugel|glitzern;Schneekugel|schütteln;Wasserwaage|gerade;Lichterkette|Knoten;Schneeschaufel|Einfahrt;Handtuch|reservieren;Korkenzieher|drehen;Teppich|Flecken;Rucksack|Rücken;Rauchmelder|Batterie;Socke|einzeln;Pfanne|Griff;Stempel|Behörde;Magnet|anziehend;Laubbläser|nervt;Türmatte|Eingang;Ohrstöpsel|Schnarchen;Mausefalle|zuschnappen;Fahrradschloss|Code;Spieluhr|Melodie;Zollstock|knicken;Thermoskanne|heiß;Kuckucksuhr|Schwarzwald;Boxsack|Wut;Luftpolsterfolie|Knall;Feuerzeug|verschwinden`.split(';'),
-  "Tiere": `Pinguin|Kälte;Giraffe|hoch;Faultier|Zeit;Igel|Garten;Wespe|Sommer;Flamingo|Farbe;Hamster|Rad;Oktopus|Arme;Känguru|springen;Dackel|kurz;Chamäleon|Farbe;Biber|Holz;Fledermaus|Nacht;Qualle|Strand;Papagei|reden;Waschbär|Müll;Eule|Augen;Krokodil|Zähne;Lama|spucken;Mücke|Sommernacht;Maulwurf|unten;Pfau|angeben;Schildkröte|alt;Hai|Film;Ameise|viele;Schnabeltier|seltsam;Goldfisch|Glas;Specht|Kopfschmerzen;Hummel|rund;Esel|stur;Erdmännchen|Wache;Seepferdchen|Papa;Strauß|rennen;Gorilla|Brust;Taube|Stadt;Hirsch|Wand;Koala|schlafen;Zecke|Wiese;Truthahn|Fest;Skorpion|Schuh;Delfin|schlau;Hahn|früh;Nilpferd|unterschätzt;Alpaka|Wolle;Regenwurm|Boden;Wildschwein|Vorgarten;Ziege|Bart;Glühwürmchen|leuchten;Seestern|fünf`.split(';'),
-  "Leute & Berufe": `Türsteher|Nein;Influencer|Licht;Hausmeister|Schlüssel;Pilot|oben;Fahrlehrer|Bremse;Weihnachtsmann|Jahr;Clown|Farbe;Barkeeper|zuhören;Schiedsrichter|unbeliebt;Schwiegermutter|Besuch;DJ|Knöpfe;Zauberer|Trick;Bestatter|schwarz;Tätowierer|für immer;Pirat|Meer;Trauzeuge|Rede;Paketbote|klingeln;Vermieter|Monat;Astronaut|schweben;Babysitter|Abend;Kontrolleur|Schein;Friseurin|Gespräche;Bademeister|pfeifen;Imker|Anzug;Mitbewohner|Küche;Lokführer|vorne;Steuerberater|Belege;Yogalehrer|atmen;Butler|Tablett;Spion|Tarnung;Kellner|merken;Gärtner|Verdacht;Wahrsagerin|Zukunft;Model|laufen;Archäologe|graben;Bauchredner|Lippen;Förster|Hund;Hebamme|Anfang;Kapitän|Schiff;Stuntman|Ersatz;Müllmann|früh;Richter|Hammer;Nachbar|Paket;Praktikant|Kaffee;Komiker|Publikum;Straßenmusiker|Hut`.split(';'),
-  "Party & Freizeit": `Karaoke|Mut;Kater|Morgen;Bierpong|Tisch;Junggesellenabschied|Gruppe;Silvester|laut;Tanzfläche|Füße;Garderobe|Nummer;Afterhour|spät;Flaschendrehen|Kreis;Tinder|wischen;Polonaise|hintereinander;Fotobox|eng;Kostümparty|verkleidet;Lagerfeuer|Gitarre;Speeddating|Uhr;Wohnzimmerkonzert|nah;Bowling|Schuhe;WG-Party|Küche;Festivalbändchen|Arm;Taxi nach Hause|Ende;Selfie|Arm;Grillabend|Rauch;Minigolf|Bahn;Paintball|blaue Flecken;Spieleabend|Streit;Cocktail|Schirmchen;Limbo|tief;Playlist|Streit;Mottoparty|Kostüm;Festivaldusche|kalt;Dosenwerfen|Pyramide;Geburtstagskuchen|pusten;Bungee-Jumping|Seil;Grillparty|Rauch;Taxifahrt|heim;Whirlpool|Blasen;Tischkicker|drehen;Schnitzeljagd|Hinweis;Karneval|Umzug;Pubcrawl|weiter;Open-Air-Kino|Decke;Trinkspiel|Regeln;Tanzkurs|Partner;Skiurlaub|Muskelkater;Weinprobe|spucken;Nachtclub|Stempel`.split(';'),
-  "Länder & Städte": `Italien|Hände;Paris|Liebe;Island|Vulkan;Las Vegas|Lichter;Schweiz|teuer;Japan|höflich;Venedig|Wasser;Mallorca|Eimer;Australien|unten;Ägypten|Dreieck;Berlin|spät;Norwegen|Küste;Rom|alt;Brasilien|tanzen;Amsterdam|Fahrrad;London|Regen;Türkei|Bazar;New York|gelb;Mexiko|scharf;Wien|Kaffee;Hamburg|Hafen;Kanada|Ahorn;Griechenland|Inseln;Indien|Gewürze;Dubai|hoch;Spanien|spät essen;Prag|Brücke;Köln|jeck;Kuba|Zigarre;Thailand|Tempel;Irland|grün;Finnland|schwitzen;München|Bier;Marokko|Tee;Barcelona|bunt;Südkorea|Pop;Kroatien|Küste;Budapest|Bäder;Portugal|Kacheln;Schottland|Rock;Los Angeles|Schild;Neuseeland|Schafe;Dänemark|Steine;Lissabon|steil;Peru|hoch oben`.split(';'),
-  "Schule & Arbeit": `Klassenfahrt|Bus;Spickzettel|klein;Betriebsfeier|peinlich;Kopierer|Stau;Kantine|Tablett;Homeoffice|Jogginghose;Meeting|E-Mail;Sportunterricht|Umkleide;Zeugnis|Eltern;Gehaltserhöhung|fragen;Referat|Karteikarten;Praktikum|kurz;Kündigung|Brief;Tafel|quietschen;Hausaufgaben|Hund;Mathearbeit|schwitzen;Bürostuhl|Rollen;Feierabend|Uhr;Schulranzen|schwer;Videokonferenz|stumm;Abiball|Kleid;Krankmeldung|Montag;Nachsitzen|Strafe;Drucker|Hass;Pausenbrot|tauschen;Elternabend|kleine Stühle;Bewerbungsgespräch|Hemd;Überstunden|dunkel;Pausenhof|Lärm;Kaffeeküche|Klatsch;Vertretungslehrer|Film;Gehaltsabrechnung|Zahlen;Schließfach|Zahlen;Klassensprecher|Wahl;Praktikant|Kaffee;Passwort|vergessen;Teamevent|gezwungen;Geodreieck|zerbrochen;Firmenwagen|Schlüssel;Probezeit|Monate;Vokabeltest|gestern Abend;Schulkiosk|Schlange;Visitenkarte|Tasche;Gruppenarbeit|einer;Urlaubsantrag|Unterschrift`.split(';'),
-  "Winter & Weihnachten": `Schneemann|Karotte;Weihnachtsmarkt|Gedränge;Schlitten|Hügel;Plätzchen|Dose;Tannenbaum|Nadeln;Schneeballschlacht|nass;Weihnachtsgans|Ofen;Eiskratzer|morgens;Christkind|Fenster;Lebkuchen|Haus;Krippenspiel|Rolle;Handschuhe|verlieren;Eisblume|Scheibe;Wunschzettel|schreiben;Schlittschuhe|wackelig;Adventskranz|vier;Rentier|Nase;Bleigießen|deuten;Kaminfeuer|knistern;Weihnachtspullover|hässlich;Lawine|Berg;Punsch|dampfen;Eiszapfen|spitz;Wichtelgeschenk|unbrauchbar;Mütze|Frisur;Nikolaus|Stiefel;Schneepflug|früh;Wärmflasche|Bett;Weihnachtsmann|Bart;Skilift|Bügel;Heizung|teuer;Kartoffelsalat|Streit;Geschenkpapier|Klebeband;Mistelzweig|Kuss;Iglu|rund;Glatteis|Gips;Schal|Oma;Kerze|Feuerwehr;Rodelbahn|Kurve;Winterreifen|Termin;Heiße Schokolade|Haube;Raclettepfännchen|warten;Schneesturm|blind;Lichterkette|verheddert;Umtausch|Januar`.split(';'),
-  "Gefühle & Alltag": `Lampenfieber|Bühne;Déjà-vu|nochmal;Heimweh|weg;Langeweile|Decke;Schadenfreude|Sturz;Liebeskummer|Eis;Vorfreude|Tage;Höhenangst|Knie;Ausrede|Bahn;Niesen|dreimal;Schnarchen|Stoß;Mittagsschlaf|zu lang;Diät|Montag;Montagmorgen|Wecker;Funkloch|Dorf;Regenschauer|unpassend;Stromausfall|Kerzen;Frühjahrsputz|Fenster;Gänsehaut|Arme;Kitzeln|Füße;Eifersucht|Handy;Peinliche Stille|räuspern;Glücksbringer|Tasche;Albtraum|fallen;Gähnen|ansteckend;Muskelkater|Treppe;Nervosität|Hände;Einkaufszettel|zu Hause;Ohrwurm|Endlosschleife;Fernweh|Karte;Verschlafen|Panik;Neid|Nachbar;Zahnschmerzen|Backe;Wäscheberg|Stuhl;Erleichterung|ausatmen;Paketbote|Klingel;Müllabfuhr|Dienstag;Stau|Radio;Überraschung|Tür;Reue|nächster Tag;Trotz|Fuß;Parkplatzsuche|Kreis;Aufschieben|morgen;Schlüssel verloren|Tasche;Lachanfall|Bauch`.split(';')
+  "Essen & Trinken": `Döner|Hand;Raclette|Winter;Spargel|Saison;Sushi|Reis;Currywurst|Imbiss;Avocado|Kern;Lasagne|Schichten;Brezel|Salz;Popcorn|Hitze;Espresso|klein;Glühwein|kalt;Fondue|Topf;Pommes|Gabel;Ananas|Schale;Knoblauch|Geruch;Nutella|Glas;Mozzarella|weiß;Bubble Tea|Strohhalm;Spätzle|Süden;Tiramisu|Löffel;Wassermelone|Sommer;Schnitzel|flach;Zuckerwatte|klebrig;Honig|Tier;Aperol Spritz|orange;Käsespätzle|Röstzwiebeln;Bratwurst|Grill;Smoothie|Mixer;Croissant|Krümel;Chili|Tränen;Ramen|schlürfen;Pfannkuchen|wenden;Radler|halb;Gurke|grün;Lakritz|Geschmackssache;Müsli|Schüssel;Kaugummi|kauen;Toast Hawaii|Dose;Spiegelei|Pfanne;Mettigel|Oma;Energydrink|Flügel;Marmelade|Frühstück;Falafel|Kugel;Eiswürfel|kalt;Austern|schlucken;Kartoffelsalat|Streit;Zimtschnecke|gerollt;Tequila|Zitrone;Rosinen|umstritten;`.split(';'),
+  "Orte": `Flughafen|warten;Sauna|Wärme;Friseur|Spiegel;Fitnessstudio|Vorsätze;Baumarkt|Wochenende;Zahnarzt|Angst;Kino|dunkel;Zoo|Zaun;Autobahnraststätte|Pause;Bibliothek|leise;Berghütte|Aussicht;Escape Room|Rätsel;Freibad|Handtuch;Festivalgelände|Matsch;U-Bahn|Tunnel;Casino|Glück;Campingplatz|Nachbarn;Leuchtturm|Küste;Möbelhaus|Pfeile;Museum|nicht anfassen;Tankstelle|nachts;Kreuzfahrtschiff|Buffet;Standesamt|Unterschrift;Achterbahn|Schlange;Fahrstuhl|Knopf;Dönerladen|nachts;Wartezimmer|Zeitschriften;Dachboden|Staub;Freizeitpark|anstehen;Schrebergarten|Regeln;Waschsalon|Münzen;Schulhof|Pause;Aufzug|Schweigen;Bahnhof|Durchsage;Weinberg|Hang;Parkhaus|Ebene;Krankenhaus|Flur;Kletterhalle|Hände;Spukhaus|knarren;Skihütte|Stiefel;Flohmarkt|handeln;Wüste|Sand;Tropfsteinhöhle|feucht;Eisdiele|Schlange;Tierheim|Augen;Raumstation|eng;Theater|Pause;Aussichtsturm|Treppen;Rastplatz|Autobahn`.split(';'),
+  "Dinge": `Regenschirm|vergessen;Fernbedienung|Sofa;Zahnbürste|täglich;Wecker|Morgen;Ladekabel|kurz;Kühlschrank|Licht;Sonnenbrille|Gesicht;Luftmatratze|Luft;Staubsauger|laut;Drohne|oben;Kopfhörer|Ohren;Toaster|springen;Kerze|Stimmung;Koffer|Rollen;Klebeband|Rolle;Föhn|Bad;Schlüssel|Tasche;Bügeleisen|heiß;Hängematte|Bäume;Taschenlampe|dunkel;Rollator|langsam;Gießkanne|Wasser;Waage|Zahl;Diskokugel|glitzern;Schneekugel|schütteln;Wasserwaage|gerade;Lichterkette|Knoten;Schneeschaufel|Einfahrt;Handtuch|reservieren;Korkenzieher|drehen;Teppich|Flecken;Rucksack|Rücken;Rauchmelder|Batterie;Socke|einzeln;Pfanne|Griff;Stempel|Behörde;Magnet|anziehend;Laubbläser|nervt;Türmatte|Eingang;Ohrstöpsel|Schnarchen;Mausefalle|zuschnappen;Fahrradschloss|Code;Spieluhr|Melodie;Zollstock|knicken;Thermoskanne|heiß;Kuckucksuhr|Schwarzwald;Boxsack|Wut;Luftpolsterfolie|Knall;Feuerzeug|verschwinden;Fernglas|weit;Bügelbrett|heiß;Sanduhr|Zeit`.split(';'),
+  "Tiere": `Pinguin|Kälte;Giraffe|hoch;Faultier|Zeit;Igel|Garten;Wespe|Sommer;Flamingo|Farbe;Hamster|Rad;Oktopus|Arme;Känguru|springen;Dackel|kurz;Chamäleon|Farbe;Biber|Holz;Fledermaus|Nacht;Qualle|Strand;Papagei|reden;Waschbär|Müll;Eule|Augen;Krokodil|Zähne;Lama|spucken;Mücke|Sommernacht;Maulwurf|unten;Pfau|angeben;Schildkröte|alt;Hai|Film;Ameise|viele;Schnabeltier|seltsam;Goldfisch|Glas;Specht|Kopfschmerzen;Hummel|rund;Esel|stur;Erdmännchen|Wache;Seepferdchen|Papa;Strauß|rennen;Gorilla|Brust;Taube|Stadt;Hirsch|Wand;Koala|schlafen;Zecke|Wiese;Truthahn|Fest;Skorpion|Schuh;Delfin|schlau;Hahn|früh;Nilpferd|unterschätzt;Alpaka|Wolle;Regenwurm|Boden;Wildschwein|Vorgarten;Ziege|Bart;Glühwürmchen|leuchten;Seestern|fünf;Stachelschwein|spitz;Tukan|Schnabel`.split(';'),
+  "Leute & Berufe": `Türsteher|Nein;Influencer|Licht;Hausmeister|Schlüssel;Pilot|oben;Fahrlehrer|Bremse;Weihnachtsmann|Jahr;Clown|Farbe;Barkeeper|zuhören;Schiedsrichter|unbeliebt;Schwiegermutter|Besuch;DJ|Knöpfe;Zauberer|Trick;Bestatter|schwarz;Tätowierer|für immer;Pirat|Meer;Trauzeuge|Rede;Paketbote|klingeln;Vermieter|Monat;Astronaut|schweben;Babysitter|Abend;Kontrolleur|Schein;Friseurin|Gespräche;Bademeister|pfeifen;Imker|Anzug;Mitbewohner|Küche;Lokführer|vorne;Steuerberater|Belege;Yogalehrer|atmen;Butler|Tablett;Spion|Tarnung;Kellner|merken;Gärtner|Verdacht;Wahrsagerin|Zukunft;Model|laufen;Archäologe|graben;Bauchredner|Lippen;Förster|Hund;Hebamme|Anfang;Kapitän|Schiff;Stuntman|Ersatz;Müllmann|früh;Richter|Hammer;Nachbar|Paket;Praktikant|Kaffee;Komiker|Publikum;Straßenmusiker|Hut;Schornsteinfeger|Glück;Notar|Unterschrift`.split(';'),
+  "Party & Freizeit": `Karaoke|Mut;Kater|Morgen;Bierpong|Tisch;Junggesellenabschied|Gruppe;Silvester|laut;Tanzfläche|Füße;Garderobe|Nummer;Afterhour|spät;Flaschendrehen|Kreis;Tinder|wischen;Polonaise|hintereinander;Fotobox|eng;Kostümparty|verkleidet;Lagerfeuer|Gitarre;Speeddating|Uhr;Wohnzimmerkonzert|nah;Bowling|Schuhe;WG-Party|Küche;Festivalbändchen|Arm;Taxi nach Hause|Ende;Selfie|Arm;Grillabend|Rauch;Minigolf|Bahn;Paintball|blaue Flecken;Spieleabend|Streit;Cocktail|Schirmchen;Limbo|tief;Playlist|Streit;Mottoparty|Kostüm;Festivaldusche|kalt;Dosenwerfen|Pyramide;Geburtstagskuchen|pusten;Bungee-Jumping|Seil;Grillparty|Rauch;Taxifahrt|heim;Whirlpool|Blasen;Tischkicker|drehen;Schnitzeljagd|Hinweis;Karneval|Umzug;Pubcrawl|weiter;Open-Air-Kino|Decke;Trinkspiel|Regeln;Tanzkurs|Partner;Skiurlaub|Muskelkater;Weinprobe|spucken;Nachtclub|Stempel;Escape Room|Rätsel;Flunkyball|Wiese;Silent Disco|Kopfhörer;Pubquiz|Fragen`.split(';'),
+  "Länder & Städte": `Italien|Hände;Paris|Liebe;Island|Vulkan;Las Vegas|Lichter;Schweiz|teuer;Japan|höflich;Venedig|Wasser;Mallorca|Eimer;Australien|unten;Ägypten|Dreieck;Berlin|spät;Norwegen|Küste;Rom|alt;Brasilien|tanzen;Amsterdam|Fahrrad;London|Regen;Türkei|Bazar;New York|gelb;Mexiko|scharf;Wien|Kaffee;Hamburg|Hafen;Kanada|Ahorn;Griechenland|Inseln;Indien|Gewürze;Dubai|hoch;Spanien|spät essen;Prag|Brücke;Köln|jeck;Kuba|Zigarre;Thailand|Tempel;Irland|grün;Finnland|schwitzen;München|Bier;Marokko|Tee;Barcelona|bunt;Südkorea|Pop;Kroatien|Küste;Budapest|Bäder;Portugal|Kacheln;Schottland|Rock;Los Angeles|Schild;Neuseeland|Schafe;Dänemark|Steine;Lissabon|steil;Peru|hoch oben;Marrakesch|Markt`.split(';'),
+  "Schule & Arbeit": `Klassenfahrt|Bus;Spickzettel|klein;Betriebsfeier|peinlich;Kopierer|Stau;Kantine|Tablett;Homeoffice|Jogginghose;Meeting|E-Mail;Sportunterricht|Umkleide;Zeugnis|Eltern;Gehaltserhöhung|fragen;Referat|Karteikarten;Praktikum|kurz;Kündigung|Brief;Tafel|quietschen;Hausaufgaben|Hund;Mathearbeit|schwitzen;Bürostuhl|Rollen;Feierabend|Uhr;Schulranzen|schwer;Videokonferenz|stumm;Abiball|Kleid;Krankmeldung|Montag;Nachsitzen|Strafe;Drucker|Hass;Pausenbrot|tauschen;Elternabend|kleine Stühle;Bewerbungsgespräch|Hemd;Überstunden|dunkel;Pausenhof|Lärm;Kaffeeküche|Klatsch;Vertretungslehrer|Film;Gehaltsabrechnung|Zahlen;Schließfach|Zahlen;Klassensprecher|Wahl;Praktikant|Kaffee;Passwort|vergessen;Teamevent|gezwungen;Geodreieck|zerbrochen;Firmenwagen|Schlüssel;Probezeit|Monate;Vokabeltest|gestern Abend;Schulkiosk|Schlange;Visitenkarte|Tasche;Gruppenarbeit|einer;Urlaubsantrag|Unterschrift;`.split(';'),
+  "Winter & Weihnachten": `Schneemann|Karotte;Weihnachtsmarkt|Gedränge;Schlitten|Hügel;Plätzchen|Dose;Tannenbaum|Nadeln;Schneeballschlacht|nass;Weihnachtsgans|Ofen;Eiskratzer|morgens;Christkind|Fenster;Lebkuchen|Haus;Krippenspiel|Rolle;Handschuhe|verlieren;Eisblume|Scheibe;Wunschzettel|schreiben;Schlittschuhe|wackelig;Adventskranz|vier;Rentier|Nase;Bleigießen|deuten;Kaminfeuer|knistern;Weihnachtspullover|hässlich;Lawine|Berg;Punsch|dampfen;Eiszapfen|spitz;Wichtelgeschenk|unbrauchbar;Mütze|Frisur;Nikolaus|Stiefel;Schneepflug|früh;Wärmflasche|Bett;Weihnachtsmann|Bart;Skilift|Bügel;Heizung|teuer;Kartoffelsalat|Streit;Geschenkpapier|Klebeband;Mistelzweig|Kuss;Iglu|rund;Glatteis|Gips;Schal|Oma;Kerze|Feuerwehr;Rodelbahn|Kurve;Winterreifen|Termin;Heiße Schokolade|Haube;Raclettepfännchen|warten;Schneesturm|blind;Lichterkette|verheddert;Umtausch|Januar;Christstollen|Puderzucker;Handwärmer|Tasche`.split(';'),
+  "Gefühle & Alltag": `Lampenfieber|Bühne;Déjà-vu|nochmal;Heimweh|weg;Langeweile|Decke;Schadenfreude|Sturz;Liebeskummer|Eis;Vorfreude|Tage;Höhenangst|Knie;Ausrede|Bahn;Niesen|dreimal;Schnarchen|Stoß;Mittagsschlaf|zu lang;Diät|Montag;Montagmorgen|Wecker;Funkloch|Dorf;Regenschauer|unpassend;Stromausfall|Kerzen;Frühjahrsputz|Fenster;Gänsehaut|Arme;Kitzeln|Füße;Eifersucht|Handy;Peinliche Stille|räuspern;Glücksbringer|Tasche;Albtraum|fallen;Gähnen|ansteckend;Muskelkater|Treppe;Nervosität|Hände;Einkaufszettel|zu Hause;Ohrwurm|Endlosschleife;Fernweh|Karte;Verschlafen|Panik;Neid|Nachbar;Zahnschmerzen|Backe;Wäscheberg|Stuhl;Erleichterung|ausatmen;Paketbote|Klingel;Müllabfuhr|Dienstag;Stau|Radio;Überraschung|Tür;Reue|nächster Tag;Trotz|Fuß;Parkplatzsuche|Kreis;Aufschieben|morgen;Schlüssel verloren|Tasche;Lachanfall|Bauch;Heißhunger|nachts;Tagträumen|Fenster`.split(';')
 };
 
 /* Imposter mit Fragen: "Frage der Gruppe|Frage des Imposters" */
@@ -104,7 +104,34 @@ Welche Schlagzeile würdest du gern lesen?|Welche Schlagzeile würde über dich 
 Welches Tier wäre ein guter Chef?|Welches Tier wäre ein guter Mitbewohner?
 Was trinkst du morgens?|Was trinkst du auf einer Hochzeit?
 Was kannst du auswendig?|Was kannst du dir nie merken?
-Welchen Laden vermisst du?|In welchem Laden gibst du zu viel Geld aus?`.split('\n');
+Welchen Laden vermisst du?|In welchem Laden gibst du zu viel Geld aus?
+Wie oft putzt du deine Wohnung im Monat?|Wie oft gehst du im Monat feiern?
+Was bestellst du immer beim Döner?|Was bestellst du immer im Restaurant?
+Was ist dein liebstes Partyspiel?|Was ist dein liebstes Brettspiel?
+Welches Tier wäre der schlechteste Mitbewohner?|Welches Tier wäre der beste Türsteher?
+Welcher Geruch erinnert dich an deine Kindheit?|Welcher Geruch macht dir Hunger?
+Was nimmst du immer in den Urlaub mit?|Was nimmst du immer auf ein Festival mit?
+Was wäre dein Beruf im Mittelalter?|Was wäre dein Beruf in einem Zirkus?
+Welcher Gegenstand liegt neben deinem Bett?|Welcher Gegenstand liegt in deinem Auto oder Rucksack?
+Wie viel Geld hast du gerade bar dabei?|Wie viel gibst du an einem guten Abend aus?
+Was ist die schlechteste Farbe für ein Auto?|Was ist die schlechteste Farbe für ein Sofa?
+Welches Essen ist völlig überbewertet?|Welches Essen magst du überhaupt nicht?
+Was wäre ein schlechter Name für ein Kind?|Was wäre ein schlechter Name für einen Hund?
+Welcher Ort ist perfekt für ein erstes Date?|Welcher Ort ist perfekt, um Schluss zu machen?
+Was ist dein schlechtestes Talent?|Was ist dein heimliches Talent?
+Wie viele Minuten zu spät ist noch okay?|Wie viele Minuten wartest du auf jemanden, bevor du gehst?
+Was gehört auf jedes Sandwich?|Was gehört auf jede Pizza?
+Was sagst du, wenn du den Namen von jemandem vergessen hast?|Was sagst du, wenn du jemanden nicht verstanden hast?
+Welches Geräusch hasst du am meisten?|Welches Geräusch weckt dich sofort auf?
+Was würdest du als Erstes verbieten?|Was würdest du als Erstes kostenlos machen?
+Welche Sprache würdest du gern sofort können?|In welchem Land würdest du gern ein Jahr leben?
+Welcher Wochentag ist der schlimmste?|Welcher Wochentag ist der beste zum Feiern?
+Was würdest du nie online bestellen?|Was hast du zuletzt online bestellt?
+Wie viele Stunden dauert die perfekte Wanderung?|Wie viele Stunden dauert der perfekte Filmabend?
+Welches Küchengerät brauchst du wirklich?|Welches Küchengerät ist völlig unnötig?
+Was ist das beste Katerfrühstück?|Was ist das beste Sonntagsfrühstück?
+Wofür bist du zu alt?|Wofür bist du zu jung?
+Was ist die beste Jahreszeit?|In welchem Monat würdest du heiraten?`.split('\n');
 
 /* Tabu: "Begriff|verboten,verboten,…"  (5 verbotene Wörter) */
 const TABU = `Muskelkater|Sport,weh,Training,Schmerz,Tag danach
@@ -401,7 +428,64 @@ Taschendieb|klauen,Portemonnaie,Hose,Tourist,Bahnhof
 Zimmerservice|Hotel,Essen,bringen,klopfen,Bett
 Schlummertaste|Wecker,Morgen,schlafen,Minuten,aufstehen
 Nachtisch|süß,Essen,Pudding,danach,Eis
-Schatzkarte|Pirat,Insel,Kreuz,Gold,suchen`;
+Schatzkarte|Pirat,Insel,Kreuz,Gold,suchen
+Bluetooth-Box|Musik,laut,Lautsprecher,Handy,kabellos
+Pfandautomat|Flasche,Dose,Bon,Supermarkt,Geld
+Balkonkraftwerk|Strom,Sonne,Solar,Wohnung,sparen
+Flunkyball|Bier,werfen,Flasche,trinken,Wiese
+Airfryer|Pommes,heiß,Luft,Fett,Küche
+Spieleabend|Brett,Freunde,Würfel,Monopoly,gewinnen
+Junggesellenabschied|Hochzeit,Freunde,trinken,T-Shirt,feiern
+E-Scooter|Roller,fahren,Strom,leihen,Bürgersteig
+Kaffeevollautomat|Bohne,Maschine,Milch,Büro,Tasse
+Homeoffice|Arbeit,zu Hause,Laptop,Büro,Jogginghose
+Influencer|Instagram,Follower,Werbung,berühmt,Video
+Sauerteig|Brot,backen,Mehl,Hefe,Bäcker
+Ladekabel|Handy,Akku,Strom,Steckdose,leer
+Schlafsack|Zelt,Camping,warm,liegen,Nacht
+Umkleidekabine|Kleidung,anziehen,Laden,Sport,Spiegel
+Flohmarkt|gebraucht,verkaufen,billig,Stand,Trödel
+Mitbewohner|WG,Wohnung,Zimmer,teilen,Küche
+Hafermilch|Kaffee,vegan,Kuh,trinken,Getreide
+Escape Room|Rätsel,Raum,Schlüssel,Zeit,raus
+Grillzange|Fleisch,Feuer,Wurst,Sommer,wenden
+Badeente|Wanne,gelb,Wasser,Gummi,quietschen
+Nachbarskatze|Tier,nebenan,Haus,miau,füttern
+Kopfhörer|Musik,Ohr,hören,Kabel,laut
+Treppenlift|Oma,Stufe,fahren,sitzen,alt
+Sprungbrett|Schwimmbad,Wasser,hoch,hüpfen,Meter
+Kreuzfahrt|Schiff,Meer,Urlaub,Büfett,Kapitän
+Mikrowelle|warm,Essen,Küche,Minute,Teller
+Schnitzel|Fleisch,Pommes,paniert,Wien,Pfanne
+Krawatte|Hals,Anzug,binden,Büro,Hemd
+Wasserbombe|Ballon,werfen,nass,Sommer,Kinder
+Fahrradschloss|Rad,klauen,Schlüssel,Kette,abschließen
+Geheimrezept|kochen,Zutat,Oma,verraten,Soße
+Zimmerlautstärke|laut,leise,Nachbar,Musik,Ruhe
+Gummibärchen|süß,Haribo,Tüte,kauen,bunt
+Sonnenbrille|Augen,Sommer,hell,dunkel,Nase
+Lebkuchenhaus|Weihnachten,Hexe,süß,backen,Hänsel
+Kratzbaum|Katze,Kralle,Möbel,klettern,Tier
+Handtuchkrieg|Hotel,Pool,Liege,reservieren,Urlaub
+Stadtführung|Tourist,Gruppe,laufen,erklären,Sehenswürdigkeit
+Achselhaare|rasieren,Arm,Schweiß,Deo,Körper
+Dosenöffner|Büchse,Küche,aufmachen,Metall,drehen
+Vogelhaus|Futter,Garten,Holz,Winter,Meise
+Rauchmelder|Feuer,piepen,Decke,Alarm,Batterie
+Schlüsselanhänger|Tasche,Tür,Ring,Bund,Deko
+Biergarten|trinken,Sommer,Bank,draußen,Bayern
+Zugverspätung|Bahn,warten,Bahnhof,spät,Minuten
+Bingo|Zahl,Reihe,rufen,Oma,gewinnen
+Lieblingspulli|anziehen,warm,kuscheln,Kleidung,tragen
+Eiswürfel|kalt,Glas,Gefrierfach,Wasser,Getränk
+Schatzsuche|Karte,Pirat,Gold,finden,Kinder
+Weltkarte|Land,Kontinent,Wand,Erde,reisen
+Türsteher|Club,Einlass,stark,Ausweis,rein
+Zuckerwatte|Kirmes,süß,Stiel,rosa,kleben
+Fußpilz|Schwimmbad,Zeh,jucken,Creme,Haut
+Schulhof|Pause,Kinder,Lehrer,spielen,Klingel
+Kniffel|Würfel,fünf,Block,Pasch,Straße
+Tandem|Rad,zwei,fahren,treten,hinten`;
 const TABU18 = `One-Night-Stand|Sex,Nacht,einmal,Bett,fremd
 Knutschfleck|Hals,Mund,saugen,blau,Schal
 Walk of Shame|Morgen,nach Hause,Nacht,laufen,peinlich
@@ -443,15 +527,15 @@ Pille danach|Verhütung,schwanger,Apotheke,vergessen,Sex
 Wingman|flirten,helfen,Freund,Bar,ansprechen
 Paartherapie|Beziehung,reden,Couch,streiten,retten`;
 
-const MIME = `Angeln;Zahnarzt;Pinguin;Yoga;Zombie;Boxen;Friseur;Tango;Roboter;Affe;Marionette;Dirigent;Torwart;Mumie;Skifahren;Golf;Schwimmen;Fallschirm;Kellner;Türsteher;Polizist;Ballett;Zauberer;Cowboy;Ritter;Vampir;Werwolf;Gespenst;Hexe;König;Baby;Oma;Koch;Pizza;Spaghetti;Zwiebel;Banane;Eis;Kaffee;Popcorn;Kaugummi;Suppe;Sushi;Sekt;Kater;Schluckauf;Niesen;Schnarchen;Gähnen;Kitzeln;Frieren;Schwitzen;Weinen;Lachen;Eifersucht;Angst;Langeweile;Verliebt;Müde;Betrunken;Seekrank;Muskelkater;Sonnenbrand;Mückenstich;Hund;Katze;Känguru;Schlange;Krokodil;Elefant;Giraffe;Hai;Krabbe;Spinne;Huhn;Frosch;Gorilla;Faultier;Biene;Pferd;Kamel;Schildkröte;Flamingo;Hase;Adler;Tennis;Fußball;Basketball;Bowling;Surfen;Klettern;Reiten;Bogenschießen;Gewichtheben;Fechten;Judo;Marathon;Trampolin;Seilspringen;Schlittschuhlaufen;Limbo;Breakdance;Gitarre;Schlagzeug;Klavier;Geige;Trompete;Karaoke;DJ;Opernsänger;Rapper;Selfie;Handy;Computer;Staubsauger;Bügeln;Fahrstuhl;Rolltreppe;Drehtür;Regenschirm;Spiegel;Schlüssel;Leiter;Hängematte;Dusche;Toilette;Zähneputzen;Rasieren;Schminken;Fahrrad;Motorrad;Busfahrer;Pilot;Astronaut;U-Boot;Achterbahn;Karussell;Stau;Einparken;Heiratsantrag;Hochzeit;Silvester;Schneemann;Weihnachtsmann;Osterhase;Geburtstag;Massage;Tätowierer;Bodybuilder;Detektiv;Einbrecher;Spion;Pirat;Clown;Jongleur;Hypnose;Statue;Zeitlupe;Schlafwandler;Lagerfeuer;Gewitter;Sturm;Erdbeben;Kettensäge;Hammer;Maler;Gärtner;Holzfäller;Windeln;Umarmung;Kuss;Flirten`.split(';');
+const MIME = `Angeln;Zahnarzt;Pinguin;Yoga;Zombie;Boxen;Friseur;Tango;Roboter;Affe;Marionette;Dirigent;Torwart;Mumie;Skifahren;Golf;Schwimmen;Fallschirm;Kellner;Türsteher;Polizist;Ballett;Zauberer;Cowboy;Ritter;Vampir;Werwolf;Gespenst;Hexe;König;Baby;Oma;Koch;Pizza;Spaghetti;Zwiebel;Banane;Eis;Kaffee;Popcorn;Kaugummi;Suppe;Sushi;Sekt;Kater;Schluckauf;Niesen;Schnarchen;Gähnen;Kitzeln;Frieren;Schwitzen;Weinen;Lachen;Eifersucht;Angst;Langeweile;Verliebt;Müde;Betrunken;Seekrank;Muskelkater;Sonnenbrand;Mückenstich;Hund;Katze;Känguru;Schlange;Krokodil;Elefant;Giraffe;Hai;Krabbe;Spinne;Huhn;Frosch;Gorilla;Faultier;Biene;Pferd;Kamel;Schildkröte;Flamingo;Hase;Adler;Tennis;Fußball;Basketball;Bowling;Surfen;Klettern;Reiten;Bogenschießen;Gewichtheben;Fechten;Judo;Marathon;Trampolin;Seilspringen;Schlittschuhlaufen;Limbo;Breakdance;Gitarre;Schlagzeug;Klavier;Geige;Trompete;Karaoke;DJ;Opernsänger;Rapper;Selfie;Handy;Computer;Staubsauger;Bügeln;Fahrstuhl;Rolltreppe;Drehtür;Regenschirm;Spiegel;Schlüssel;Leiter;Hängematte;Dusche;Toilette;Zähneputzen;Rasieren;Schminken;Fahrrad;Motorrad;Busfahrer;Pilot;Astronaut;U-Boot;Achterbahn;Karussell;Stau;Einparken;Heiratsantrag;Hochzeit;Silvester;Schneemann;Weihnachtsmann;Osterhase;Geburtstag;Massage;Tätowierer;Bodybuilder;Detektiv;Einbrecher;Spion;Pirat;Clown;Jongleur;Hypnose;Statue;Zeitlupe;Schlafwandler;Lagerfeuer;Gewitter;Sturm;Erdbeben;Kettensäge;Hammer;Maler;Gärtner;Holzfäller;Windeln;Umarmung;Kuss;Flirten;Paparazzi;Fahrlehrer;Schnorcheln;Hula-Hoop;Schlagsahne;Bungee;Barkeeper;Kopfschmerzen;Zeitung;Marienkäfer;Pfau;Skorpion;Koala;Waschbär;Delfin;Wal;Dudelsack;Harfe;Triangel;Billard;Darts;Curling;Rodeo;Rudern;Sumoringer;Freiheitsstatue;Vogelscheuche;Fensterputzer;Zugbegleiter;Bauarbeiter;Schneeschippen;Melken;Fliegenklatsche;Zwinkern;Heimweh;Gänsehaut;Verstecken;Stolpern;Applaus;Hypochonder`.split(';');
 
-const DRAW = `Diskokugel;Kater;Leuchtturm;Handyvertrag;Wolkenkratzer;Döner;Faultier;Zahnfee;Achterbahn;Stau;Heiratsantrag;WLAN;Schneekugel;Regenbogen;Vulkan;Ohrwurm;Bierpong;Fahrschule;Spiegelei;Kaktus;Flugzeugtoilette;Meerjungfrau;Schubkarre;Gartenzwerg;U-Boot;Toilettenpapier;Dinosaurier;Pizzabote;Schatzkarte;Riesenrad;Mückenstich;Tischkicker;Zahnspange;Wasserrutsche;Glühwein;Einhorn;Hängematte;Sonnenbrand;Kopfstand;Campingplatz;Schlüsselbund;Ampel;Wasserpistole;Vogelscheuche;Zeitreise;Raclette;Wackelkontakt;Marionette;Eiffelturm;Fledermaus;Waschbär;Brieftaube;Hamsterrad;Luftschloss;Bauchnabel;Schweinehund;Nachtisch;Hexenschuss;Handschuhfach;Zebrastreifen;Eselsbrücke;Löwenzahn;Fingerhut;Schildkröte;Hochstapler;Kuhglocke;Glühbirne;Geisterfahrer;Wasserhahn;Donauwelle;Pinguin;Schlagzeug;Kaffeefahrt;Ananas;Katzenklo;Bohrmaschine;Geisterbahn;Wurstbrot;Fahrstuhl;Krokodil;Zahnbürste;Festivalzelt;Skilift;Glatze;Heißluftballon;Taucher;Müllabfuhr;Banküberfall;Brautpaar;Kühlschrank;Kuckucksuhr;Gießkanne;Bademeister;Windmühle;Hochzeitstorte;Schlafmütze;Osterhase;Boxring;Popcorn;Rucksack;Schatten;Dönerspieß;Fischstäbchen;Himmelbett;Handstand;Maulwurf;Fahrradtour;Schlange;Wäscheleine;Froschkönig;Eishockey;Kirschkuchen;Regenwurm;Blumentopf;Tintenfisch;Spinnennetz;Hai;Pyramide;Bierkrug;Raupe;Kompass;Lagerfeuer;Drachenboot;Ohrring;Schornsteinfeger;Tresor;Leiter;Kopfhörer;Meerschweinchen;Hotdog;Schaukel;Sandburg;Rollschuhe;Brücke;Sternschnuppe;Ritterburg;Schnurrbart;Toaster;Giraffe;Ventilator;Luftballon;Trampolin;Bumerang;Seiltänzer;Quietscheente;Wachhund;Doppelbett;Pechsträhne;Wolkenbruch;Bücherwurm;Schwarzfahrer;Tomatensaft;Mondlandung;Blitzableiter;Flaschenpost;Apfelstrudel;Kettenkarussell;Lampenfieber;Affenhitze;Stubenhocker;Elefantenrüssel;Schnapsglas;Kartenhaus;Sauna;Gewitter;Ohrfeige;Nachtwächter;Zeitungsente;Partyhut;Trojanisches Pferd`.split(';');
+const DRAW = `Diskokugel;Kater;Leuchtturm;Handyvertrag;Wolkenkratzer;Döner;Faultier;Zahnfee;Achterbahn;Stau;Heiratsantrag;WLAN;Schneekugel;Regenbogen;Vulkan;Ohrwurm;Bierpong;Fahrschule;Spiegelei;Kaktus;Flugzeugtoilette;Meerjungfrau;Schubkarre;Gartenzwerg;U-Boot;Toilettenpapier;Dinosaurier;Pizzabote;Schatzkarte;Riesenrad;Mückenstich;Tischkicker;Zahnspange;Wasserrutsche;Glühwein;Einhorn;Hängematte;Sonnenbrand;Kopfstand;Campingplatz;Schlüsselbund;Ampel;Wasserpistole;Vogelscheuche;Zeitreise;Raclette;Wackelkontakt;Marionette;Eiffelturm;Fledermaus;Waschbär;Brieftaube;Hamsterrad;Luftschloss;Bauchnabel;Schweinehund;Nachtisch;Hexenschuss;Handschuhfach;Zebrastreifen;Eselsbrücke;Löwenzahn;Fingerhut;Schildkröte;Hochstapler;Kuhglocke;Glühbirne;Geisterfahrer;Wasserhahn;Donauwelle;Pinguin;Schlagzeug;Kaffeefahrt;Ananas;Katzenklo;Bohrmaschine;Geisterbahn;Wurstbrot;Fahrstuhl;Krokodil;Zahnbürste;Festivalzelt;Skilift;Glatze;Heißluftballon;Taucher;Müllabfuhr;Banküberfall;Brautpaar;Kühlschrank;Kuckucksuhr;Gießkanne;Bademeister;Windmühle;Hochzeitstorte;Schlafmütze;Osterhase;Boxring;Popcorn;Rucksack;Schatten;Dönerspieß;Fischstäbchen;Himmelbett;Handstand;Maulwurf;Fahrradtour;Schlange;Wäscheleine;Froschkönig;Eishockey;Kirschkuchen;Regenwurm;Blumentopf;Tintenfisch;Spinnennetz;Hai;Pyramide;Bierkrug;Raupe;Kompass;Lagerfeuer;Drachenboot;Ohrring;Schornsteinfeger;Tresor;Leiter;Kopfhörer;Meerschweinchen;Hotdog;Schaukel;Sandburg;Rollschuhe;Brücke;Sternschnuppe;Ritterburg;Schnurrbart;Toaster;Giraffe;Ventilator;Luftballon;Trampolin;Bumerang;Seiltänzer;Quietscheente;Wachhund;Doppelbett;Pechsträhne;Wolkenbruch;Bücherwurm;Schwarzfahrer;Tomatensaft;Mondlandung;Blitzableiter;Flaschenpost;Apfelstrudel;Kettenkarussell;Lampenfieber;Affenhitze;Stubenhocker;Elefantenrüssel;Schnapsglas;Kartenhaus;Sauna;Gewitter;Ohrfeige;Nachtwächter;Zeitungsente;Partyhut;Trojanisches Pferd;Knoblauch;Seepferdchen;Wasserfall;Baumhaus;Fahrradhelm;Zeltplatz;Ufo;Feuerwehrauto;Eisbecher;Fernglas;Ritterhelm;Flamingo;Gipsbein;Teekanne;Skateboard;Igel;Qualle;Geschenk;Hexenbesen;Zauberwürfel;Mausefalle;Fußballtor;Wecker;Angler;Mülltonne;Hubschrauber;Vogelnest;Sparschwein;Lippenstift;Kronleuchter;Gefängnis;Nilpferd;Piratenflagge;Kinderwagen;Staubsauger;Katapult;Zitrone;Spielautomat;Iglu;Schaukelpferd;Seifenblasen;Fingerabdruck;Maske;Schneemann;Wasserwaage;Sushi;Paketbote;Käsefondue;Stinktier;Wendeltreppe`.split(';');
 
 /* „Nur ein Wort“: gut in einem Wort zu umschreiben */
-const EINS = `Honig;Schnee;Vampir;Wecker;Kaffee;Hochzeit;Pirat;Zahnarzt;Wüste;Orchester;Spinne;Gefängnis;Brille;Regenschirm;Pinguin;Kater;Geist;Friseur;Fallschirm;Schokolade;Sauna;Bibliothek;Vulkan;Koffer;Zirkus;Pommes;Leiter;Krone;Detektiv;Kissen;Aquarium;Rakete;Ampel;Gitarre;Käse;Schatten;Tattoo;Oktoberfest;Schere;Briefkasten;Diät;Feuerwehr;Sanduhr;Zebra;Strand;Pizza;Hexe;Lotto;Anker;Igel;Banane;Spiegel;Drache;Parfüm;Marathon;Taxi;Nikolaus;Schach;Trommel;Wolke;Zwilling;Lagerfeuer;Kompass;Popcorn;Staubsauger;Roboter;Eiffelturm;Bienen;Trauzeuge;Kopfhörer;Schwert;Sushi;Ritter;Luftballon;Golf;Nebel;Kaktus;Mikrofon;Magnet;Champagner;Zucker;Pfeffer;Kühlschrank;Mond;Sonne;Flughafen;Schildkröte;Papagei;Königin;Ehering;Tresor;Zitrone;Schaf;Biene;Regen;Donner;Bauernhof;Polizist;Lehrer;Vegetarier;Kino;Theater;Klavier;Geige;Opa;Baby;Schnuller;Windel;Fußball;Torwart;Tennis;Boxer;Ski;Schlitten;Eiszapfen;Igluzelt;Kamel;Oase;Palme;Kokosnuss;Hai;Taucher;U-Boot;Leuchtturm;Kapitän;Schatz;Papierflieger;Passwort;Tastatur;Bildschirm;Drucker;Batterie;Steckdose;Kerze;Streichholz;Vollmond;Werwolf;Zauberer;Hase;Karotte;Ostern;Silvester;Feuerwerk;Champion;Medaille;Führerschein;Tankstelle;Fahrrad;Helm;Motorrad;Stau;Tunnel;Brücke;Insel;Italien;Paris;Ägypten;China;Oper;Ballett;Museum;Statue;Dinosaurier;Skelett;Friedhof;Blut;Knoblauch;Zwiebel;Träne;Clown;Witz;Geburtstag;Kuchen;Kellner;Trinkgeld;Hotel;Rezeption;Wolle;Socken;Teppich;Gardine;Balkon;Garten;Frosch;Prinz;Schneewittchen;Apfel;Schlange;Paradies`.split(';');
+const EINS = `Honig;Schnee;Vampir;Wecker;Kaffee;Hochzeit;Pirat;Zahnarzt;Wüste;Orchester;Spinne;Gefängnis;Brille;Regenschirm;Pinguin;Kater;Geist;Friseur;Fallschirm;Schokolade;Sauna;Bibliothek;Vulkan;Koffer;Zirkus;Pommes;Leiter;Krone;Detektiv;Kissen;Aquarium;Rakete;Ampel;Gitarre;Käse;Schatten;Tattoo;Oktoberfest;Schere;Briefkasten;Diät;Feuerwehr;Sanduhr;Zebra;Strand;Pizza;Hexe;Lotto;Anker;Igel;Banane;Spiegel;Drache;Parfüm;Marathon;Taxi;Nikolaus;Schach;Trommel;Wolke;Zwilling;Lagerfeuer;Kompass;Popcorn;Staubsauger;Roboter;Eiffelturm;Bienen;Trauzeuge;Kopfhörer;Schwert;Sushi;Ritter;Luftballon;Golf;Nebel;Kaktus;Mikrofon;Magnet;Champagner;Zucker;Pfeffer;Kühlschrank;Mond;Sonne;Flughafen;Schildkröte;Papagei;Königin;Ehering;Tresor;Zitrone;Schaf;Biene;Regen;Donner;Bauernhof;Polizist;Lehrer;Vegetarier;Kino;Theater;Klavier;Geige;Opa;Baby;Schnuller;Windel;Fußball;Torwart;Tennis;Boxer;Ski;Schlitten;Eiszapfen;Igluzelt;Kamel;Oase;Palme;Kokosnuss;Hai;Taucher;U-Boot;Leuchtturm;Kapitän;Schatz;Papierflieger;Passwort;Tastatur;Bildschirm;Drucker;Batterie;Steckdose;Kerze;Streichholz;Vollmond;Werwolf;Zauberer;Hase;Karotte;Ostern;Silvester;Feuerwerk;Champion;Medaille;Führerschein;Tankstelle;Fahrrad;Helm;Motorrad;Stau;Tunnel;Brücke;Insel;Italien;Paris;Ägypten;China;Oper;Ballett;Museum;Statue;Dinosaurier;Skelett;Friedhof;Blut;Knoblauch;Zwiebel;Träne;Clown;Witz;Geburtstag;Kuchen;Kellner;Trinkgeld;Hotel;Rezeption;Wolle;Socken;Teppich;Gardine;Balkon;Garten;Frosch;Prinz;Schneewittchen;Apfel;Schlange;Paradies;Känguru;Lakritz;Butter;Fernseher;Astronaut;Zwerg;Riese;Bart;Zopf;Lippenstift;Handschuh;Schal;Bikini;Rucksack;Zelt;Kamin;Asche;Teufel;Engel;Kirche;Pyramide;Safari;Dschungel;Schnecke;Eule;Bär;Fuchs;Schmetterling;Spargel;Erdbeere;Nudeln;Suppe;Senf;Salz;Whisky;Rotwein;Kreuzfahrt;Rolltreppe;Tornado;Erdbeben`.split(';');
 
 /* Nur mit Geräuschen darstellen */
-const LAUT = `Zahnarztbohrer;Kaffeemaschine;Hahn am Morgen;Rasenmäher;Motorrad startet;Babygeschrei;Schnarchen;Regen auf dem Dach;Feuerwehrsirene;Kettensäge;Popcorn in der Mikrowelle;Laserschwertkampf;Pferd im Galopp;Handy vibriert;Tür knarrt;Eule bei Nacht;Dampflok;Staubsauger;Katzenkampf;Tennismatch;Sektkorken;Schreibmaschine;Mücke am Ohr;Ziege;Hubschrauber;Klospülung;Toaster springt raus;Fußballstadion beim Tor;Geist im Schloss;Weinende Möwe;Formel-1-Rennen;Wasserkocher;Schluckauf;Hund träumt;Kuhherde;Alter Computer fährt hoch;Fahrradklingel;Frosch im Teich;Dudelsack;Gewitter;Wolf bei Vollmond;Kasse im Supermarkt;Jemand isst Suppe;Reißverschluss;Truthahn;Bowlingkugel;Zug fährt ein;Schlagzeugsolo;Dose öffnen;Rückwärts fahrender Lkw;Affe;Gummiente;Niesanfall;Flugzeugstart;Hexe lacht;Wackelnder Zahn beim Zahnarzt;Kreissäge;Bienenstock;Türklingel;Telefon mit Besetztzeichen;Elefant;Seifenblase platzt;Sprinkleranlage;Pfeifender Teekessel;Bauchgrummeln;Drache speit Feuer;Skateboard;Luftballon verliert Luft;Kirchenglocken;Feueralarm;Kreide quietscht;Wasserhahn tropft;Eiswürfel im Glas;Kaugummiblase platzt;Rolltor geht hoch;Hahn mit Heiserkeit;Tür im Horrorfilm;Raketenstart;Papagei;Schlange;Alte Standuhr;Delfin;Sandpapier;Marschkapelle;Schneeschritte;Navi verrechnet sich;Uhu mit Schluckauf;Wellen am Strand;Trillerpfeife;Fritteuse`.split(';');
+const LAUT = `Zahnarztbohrer;Kaffeemaschine;Hahn am Morgen;Rasenmäher;Motorrad startet;Babygeschrei;Schnarchen;Regen auf dem Dach;Feuerwehrsirene;Kettensäge;Popcorn in der Mikrowelle;Laserschwertkampf;Pferd im Galopp;Handy vibriert;Tür knarrt;Eule bei Nacht;Dampflok;Staubsauger;Katzenkampf;Tennismatch;Sektkorken;Schreibmaschine;Mücke am Ohr;Ziege;Hubschrauber;Klospülung;Toaster springt raus;Fußballstadion beim Tor;Geist im Schloss;Weinende Möwe;Formel-1-Rennen;Wasserkocher;Schluckauf;Hund träumt;Kuhherde;Alter Computer fährt hoch;Fahrradklingel;Frosch im Teich;Dudelsack;Gewitter;Wolf bei Vollmond;Kasse im Supermarkt;Jemand isst Suppe;Reißverschluss;Truthahn;Bowlingkugel;Zug fährt ein;Schlagzeugsolo;Dose öffnen;Rückwärts fahrender Lkw;Affe;Gummiente;Niesanfall;Flugzeugstart;Hexe lacht;Wackelnder Zahn beim Zahnarzt;Kreissäge;Bienenstock;Türklingel;Telefon mit Besetztzeichen;Elefant;Seifenblase platzt;Sprinkleranlage;Pfeifender Teekessel;Bauchgrummeln;Drache speit Feuer;Skateboard;Luftballon verliert Luft;Kirchenglocken;Feueralarm;Kreide quietscht;Wasserhahn tropft;Eiswürfel im Glas;Kaugummiblase platzt;Rolltor geht hoch;Hahn mit Heiserkeit;Tür im Horrorfilm;Raketenstart;Papagei;Schlange;Alte Standuhr;Delfin;Sandpapier;Marschkapelle;Schneeschritte;Navi verrechnet sich;Uhu mit Schluckauf;Wellen am Strand;Trillerpfeife;Fritteuse;Pinguin auf Eis;Specht;Föhn;Geldautomat;Drucker mit Papierstau;Zahnbürste;Rollkoffer auf Pflaster;Angelrute;Presslufthammer;Lachanfall;Wasserbombe;Alarmanlage am Auto;Meerschweinchen;Schlittschuhe;Fahrradreifen platzt;Weinflasche entkorken;Heiserer Rabe;Zirkusmusik;Wolfsrudel;Rakete an Silvester;Rasierapparat;Chipstüte;Sägender Holzfäller;Computerspiel aus den Achtzigern;Klapperschlange`.split(';');
 
 /* Quiz: "Frage|Antwort" */
 const QUIZ = `Wie viele Herzen hat ein Oktopus?|Drei
@@ -630,7 +714,62 @@ Wie viele Grad hat ein rechter Winkel?|90
 Wie viele Grad haben die Winkel eines Dreiecks zusammen?|180
 Welche römische Zahl steht für fünfzig?|L
 Welche römische Zahl steht für hundert?|C
-Wie heißt der Fluss durch Rom?|Tiber`.split('\n');
+Wie heißt der Fluss durch Rom?|Tiber
+Wie heißt die Hauptstadt von Island?|Reykjavik
+Wie heißt die Hauptstadt von Marokko?|Rabat
+Wie heißt die Hauptstadt von Brasilien?|Brasília
+Wie heißt die Hauptstadt von Norwegen?|Oslo
+Wie heißt die Hauptstadt von Ungarn?|Budapest
+Wie heißt die Hauptstadt von Südkorea?|Seoul
+Wie heißt die Hauptstadt von Kuba?|Havanna
+Wie heißt die Hauptstadt von Sachsen-Anhalt?|Magdeburg
+Wie heißt die Hauptstadt von Schleswig-Holstein?|Kiel
+Welches chemische Zeichen hat Eisen?|Fe
+Welches chemische Zeichen hat Silber?|Ag
+Welches ist das leichteste Element?|Wasserstoff
+Wie viele Planeten hat unser Sonnensystem?|Acht
+Welcher ist der größte Kontinent?|Asien
+Welcher ist der kleinste Kontinent?|Australien
+Wie heißt der höchste Berg Afrikas?|Kilimandscharo
+Wie heißt der höchste Berg der Alpen?|Mont Blanc
+An welchem Fluss liegt Hamburg?|Elbe
+An welchem Fluss liegt Frankfurt in Hessen?|Main
+An welchem Fluss liegt Wien?|Donau
+Wer schrieb „Die Räuber“?|Friedrich Schiller
+Wer schrieb „1984“?|George Orwell
+Wer schrieb „Der Herr der Ringe“?|J. R. R. Tolkien
+Wer schuf die Skulptur „David“ in Florenz?|Michelangelo
+Welcher Komponist wurde im Alter taub?|Beethoven
+Wie viele weiße Tasten hat ein normales Klavier?|52
+Wie viele Saiten hat ein normaler E-Bass?|Vier
+Wie viele Spieler hat ein Handballteam auf dem Feld?|Sieben
+Wie viele Spieler hat ein Basketballteam auf dem Feld?|Fünf
+In welcher Sportart gewinnt man den Stanley Cup?|Eishockey
+Auf welchem Belag wird in Wimbledon gespielt?|Rasen
+Wie hoch ist die Zugspitze, in Metern?|2962
+Wie viele Flügel hat eine Biene?|Vier
+Wie viele Arme hat ein Oktopus?|Acht
+Wie nennt man das Junge vom Schwein?|Ferkel
+Wie nennt man das Junge vom Fuchs?|Welpe
+Wie heißt das männliche Huhn?|Hahn
+Welches Tier baut Dämme aus Ästen?|Biber
+Aus welcher Pflanze wird Schokolade gemacht?|Kakao
+Aus welchen Bohnen macht man Sojasoße?|Sojabohnen
+Welcher Käse gehört klassisch auf Tiramisu?|Mascarpone
+Welches Getreide steckt in klassischem Sushi?|Reis
+Was bedeutet „al dente“?|Bissfest
+Wie viele Tage hat der November?|30
+Wie viele Stunden hat eine Woche?|168
+Was ist sieben mal acht?|56
+Was ist die Wurzel aus 225?|15
+Wie viele Ecken hat ein Würfel?|Acht
+Wie viele Kanten hat ein Würfel?|Zwölf
+Welche römische Zahl steht für tausend?|M
+In welchem Jahr sank die Titanic?|1912
+In welchem Jahr endete der Zweite Weltkrieg?|1945
+Wer war der erste Bundeskanzler der Bundesrepublik?|Konrad Adenauer
+Welche Farbe hat ein Smaragd?|Grün
+Welche Farbe hat ein Rubin?|Rot`.split('\n');
 
 /* Schätzfragen: "Frage|Antwort" */
 const SCHAETZ = `Wie hoch ist der Eiffelturm mit Antennen, in Metern?|330 Meter
@@ -732,7 +871,16 @@ const RUNDE = {
 2|{a}, mach zehn Kniebeugen, während alle mitzählen, und {vi3}. Oder {i2}.
 2|{a}, was würdest du an {b} sofort ändern? Zu diplomatisch? Dann {i2}.
 2|{a}, welche Person hier würdest du als Letzte einstellen? Antworten oder {i3}.
-2|{a}, führ deinen besten Partymove vor. Macht ihn jemand nach, {vi3}.`.split('\n'),
+2|{a}, führ deinen besten Partymove vor. Macht ihn jemand nach, {vi3}.
+1|{a}, erzähl einen schlechten Witz. Lacht niemand, {i2}.
+1|{a}, mach das Geräusch deines Weckers nach. Erkennt es niemand, {i1}.
+1|{a}, nenn drei Hauptstädte mit B in zehn Sekunden oder {i2}.
+1|{a}, zeig der Runde dein Hintergrundbild oder {i2}.
+1|{a}, sprich bis zu deiner nächsten Karte wie ein Nachrichtensprecher oder {i2}.
+1|{a}, balancier dein Handy fünf Sekunden auf dem Kopf. Fällt es, {i2}.
+2|{a}, zeig das peinlichste Foto auf deinem Handy oder {i3}.
+2|{a}, verrat deine Bildschirmzeit von gestern oder {i3}.
+2|{a}, lass {b} fünf Sekunden durch deine Galerie scrollen oder {i3}.`.split('\n'),
   duell: `1|Schere, Stein, Papier: {a} gegen {b}. Zwei Siege entscheiden.
 1|Starrduell: {a} und {b} schauen sich in die Augen. Wer zuerst blinzelt oder lacht, verliert.
 1|{a} und {b} nennen abwechselnd Biermarken. Wer hängt, verliert.
@@ -769,7 +917,13 @@ const RUNDE = {
 1|{a} und {b} balancieren einen Gegenstand auf dem Handrücken. Wer ihn zuerst verliert, verliert.
 1|{a} und {b} erzählen je einen Flachwitz. Der größere Lacher gewinnt.
 1|{a} und {b} schätzen, wie viele Fotos auf dem Handy liegen, mit dem ihr gerade spielt. Wer weiter weg ist, verliert.
-1|{a} und {b} nennen abwechselnd Dinge aus dem Kühlschrank. Wer hängt, verliert.`.split('\n'),
+1|{a} und {b} nennen abwechselnd Dinge aus dem Kühlschrank. Wer hängt, verliert.
+1|{a} und {b} summen je ein Lied. Wessen Lied zuerst erraten wird, gewinnt.
+1|{a} und {b} nennen abwechselnd Pizzabeläge. Wer hängt, verliert.
+1|{a} und {b} halten die Luft an. Wer zuerst atmet, verliert.
+1|{a} und {b} erzählen je eine Lüge über sich. Die überzeugendere gewinnt.
+2|{a} und {b} machen sich abwechselnd Komplimente. Wer zuerst lacht, verliert.
+2|{a} und {b} schreiben gleichzeitig eine Bewerbung als Klomann in einem Satz. Die Runde entscheidet.`.split('\n'),
   alle: `1|Alle, die heute schon Kaffee getrunken haben, {T1}.
 1|Alle mit weniger als 50 Prozent Akku {T2}.
 1|Alle, die gerade Socken mit Muster tragen, {V2}.
@@ -813,7 +967,15 @@ const RUNDE = {
 2|Alle, die ihr Konto gerade lieber nicht anschauen, {T1}.
 2|Alle, die schon mal betrunken online bestellt haben, {T2}.
 2|Alle, die schon mal eine Nachricht an die falsche Person geschickt haben, {T2}.
-2|Alle, die schon mal ein Tattoo wollten und es zum Glück gelassen haben, {T1}.`.split('\n'),
+2|Alle, die schon mal ein Tattoo wollten und es zum Glück gelassen haben, {T1}.
+1|Alle, die gerade Socken mit Loch tragen, {T2}.
+1|Alle, die schon mal in der Bahn eingeschlafen sind, {T1}.
+1|Alle, die heute noch kein Wasser getrunken haben, {T1}. Danach bitte ein Glas Wasser.
+1|Alle, deren Handyakku unter 30 Prozent ist, {T2}.
+1|Alle, die ein Instrument angefangen und aufgegeben haben, {T1}.
+2|Alle, die schon mal so getan haben, als würden sie telefonieren, {T1}.
+2|Alle, die noch Fotos vom Ex auf dem Handy haben, {T2}.
+2|Alle, die eine Serie heimlich ohne Partner weitergeschaut haben, {T1}.`.split('\n'),
   regel: `1|{a} ist König oder Königin der Daumen. Legt {a} den Daumen auf den Tisch, müssen alle nachziehen. Wer Letzter ist, {t1}.
 1|Vornamen sind verboten. Wer einen sagt, {t1}.
 1|Getrunken wird nur mit der schwachen Hand. Wer es vergisst, {t1}.
@@ -869,7 +1031,17 @@ const RUNDE = {
 2|Wer wäre der schlimmste Chef?
 2|Wer hat den fragwürdigsten Musikgeschmack?
 2|Wer bestellt nichts und isst dann bei allen mit?
-2|Wer würde im Streit die Zugangsdaten zum Streaming ändern?`.split('\n'),
+2|Wer würde im Streit die Zugangsdaten zum Streaming ändern?
+1|Wer würde bei einer Schnitzeljagd die Karte falsch herum halten?
+1|Wer hätte den besten eigenen Podcast?
+1|Wer würde als Erstes mit einem Roboter Freundschaft schließen?
+1|Wer kann am schlechtesten verlieren?
+1|Wer hat die meisten ungelesenen Nachrichten?
+1|Wer würde im Zirkus arbeiten?
+2|Wer hat das schlimmste Passwort?
+2|Wer würde für eine Million seinen Namen ändern?
+2|Wer schreibt nachts die schlimmsten Nachrichten?
+2|Wer hat schon mal im Meeting geschlafen?`.split('\n'),
   reihum: `1|Cocktails
 1|Dinge im Badezimmer
 1|Pizzabeläge
@@ -905,7 +1077,15 @@ const RUNDE = {
 2|Sachen, die man betrunken für eine gute Idee hält
 2|Peinliche Orte zum Einschlafen
 2|Dinge, die man im Fahrstuhl nicht tut
-2|Red Flags in einer WG-Anzeige`.split('\n'),
+2|Red Flags in einer WG-Anzeige
+1|Kartoffelgerichte
+1|Zeichentrickfiguren
+1|Automarken
+1|Dinge, die man verliert
+1|Tiere mit vier Buchstaben
+2|Schlechte Ausreden fürs Zuspätkommen
+2|Dinge, die man nicht zur Schwiegermutter sagt
+2|Schlechte Anmachsprüche`.split('\n'),
   oder: `1|Berge|Meer
 1|Pizza|Döner
 1|Früh aufstehen|Lang wach bleiben
@@ -935,7 +1115,15 @@ const RUNDE = {
 2|Mit dem Chef in den Urlaub|Mit dem Ex in den Urlaub
 2|Nie wieder feiern|Nie wieder verreisen
 2|Wissen, wann du stirbst|Wissen, wie du stirbst
-2|Peinliches Tattoo im Gesicht|Peinlicher Name für immer`.split('\n'),
+2|Peinliches Tattoo im Gesicht|Peinlicher Name für immer
+1|Zeitreise in die Vergangenheit|Zeitreise in die Zukunft
+1|Nie wieder Käse|Nie wieder Schokolade
+1|Campingplatz|Hotel
+1|Immer Winter|Immer Sommer
+1|Mit Tieren reden|Alle Sprachen sprechen
+2|Gedanken lesen|Eigene Gedanken geheim halten
+2|Ein Jahr kein Sex|Ein Jahr kein Internet
+2|Vor allen singen|Vor allen strippen`.split('\n'),
   fluch: `1|Der Wirt gibt eine Runde aus. Alle {T1}.
 1|Der Schattenwirt hat {a} vergessen. {a} darf {n3} verteilen.
 1|Kerzenwechsel: Alle rücken einen Platz nach links. Wer sitzen bleibt, {t2}.
@@ -1258,7 +1446,37 @@ Traurige Farbe|Fröhliche Farbe
 Leicht zu verlieren|Verliert man nie
 Schlecht gealtert|Zeitlos
 Sonntag|Samstagnacht
-Schwer zu verpacken|Leicht zu verpacken`.split('\n'),
+Schwer zu verpacken|Leicht zu verpacken
+Schlechter Name für eine Band|Bester Name für eine Band
+Wird sofort weggeworfen|Wird ewig aufgehoben
+Tut gar nicht weh|Tut höllisch weh
+Mag jeder|Mag niemand
+Braucht keinen Strom|Frisst Strom
+Schlechte Verkleidung|Beste Verkleidung
+Passt zu Käse|Passt niemals zu Käse
+Kurzer Weg|Weltreise
+Klebt nicht|Klebt für immer
+Schnell gelangweilt davon|Kann man ewig machen
+Schlechtes Versteck|Perfektes Versteck
+Etwas für den Keller|Etwas fürs Wohnzimmer
+Unsportlich|Olympiareif
+Kinderleicht zu zeichnen|Unmöglich zu zeichnen
+Macht keinen Dreck|Macht riesige Sauerei
+Schlechter Klingelton|Bester Klingelton
+Schmilzt nie|Schmilzt sofort
+Schlecht fürs Handgepäck|Perfekt fürs Handgepäck
+Kein Dessert|Eindeutig ein Dessert
+Unnützes Wissen|Lebenswichtiges Wissen
+Leise lachen|Tränen lachen
+Schlechter Urlaubsort|Traumziel
+Verschläft man|Verpasst man nie
+Gehört ins Museum|Gehört in die Zukunft
+Schwimmt oben|Geht sofort unter
+Schlechtes Werkzeug|Löst jedes Problem
+Harmloses Wetter|Weltuntergang
+Kann man allein tragen|Braucht einen Kran
+Schlechtes Maskottchen|Perfektes Maskottchen
+Kennt Oma nicht|Kennt nur Oma`.split('\n'),
   frech: `Red Flag|Green Flag
 Ungeil|Geil
 Peinlich|Legendär
@@ -1328,7 +1546,22 @@ Kluge Idee|Dumme, aber lustige Idee
 Blockieren|Heiraten
 Sofort ablehnen|Sofort zusagen
 Billiger Trick|Echtes Charisma
-Schlechter Grund, die Party zu verlassen|Guter Grund, die Party zu verlassen`.split('\n')
+Schlechter Grund, die Party zu verlassen|Guter Grund, die Party zu verlassen
+Schlechter Grund für einen Streit|Guter Grund für einen Streit
+Sofort löschen|Als Hintergrundbild
+Schlechtes Pyjama-Outfit|Heißes Pyjama-Outfit
+Verrät man dem Date sofort|Verrät man dem Date nie
+Schlechter Moment für einen Lachanfall|Bester Moment für einen Lachanfall
+Harmlose Suchanfrage|Verlauf sofort löschen
+Schlechter Abschleppsong|Bester Abschleppsong
+Peinlich vor den Eltern|Völlig egal vor den Eltern
+Kater wert|Nicht den Kater wert
+Mieser Flirtort|Perfekter Flirtort
+Kleine Schwäche|Totale Obsession
+Geht mit 20|Geht auch noch mit 60
+Unschuldige Nachricht|Muss man erklären
+Schlechtes Party-Outfit|Bestes Party-Outfit
+Verzeiht man Freunden|Beendet die Freundschaft`.split('\n')
 };
 
 /* Lügenbaron: Frage|Antwort oder Frage|Zahl|Einheit */
@@ -1414,7 +1647,45 @@ Womit wollte der Erfinder Alexander Graham Bell Anrufe begrüßen lassen?|Ahoi
 Aus wessen Kot wird der teure Kaffee Kopi Luwak gewonnen?|Aus dem der Schleichkatze
 Auf welchem Planeten geht die Sonne im Westen auf?|Auf der Venus
 Wie hieß New York früher?|Neu-Amsterdam
-Wie nennt man eine Gruppe Flamingos auf Englisch?|Flamboyance`.split('\n');
+Wie nennt man eine Gruppe Flamingos auf Englisch?|Flamboyance
+Wie viele Stockwerke hat der Burj Khalifa?|163|Stockwerke
+Wie viele Jahre saß Nelson Mandela im Gefängnis?|27|Jahre
+Wie viele Stufen führen im Kölner Dom auf den Südturm?|533|Stufen
+Wie lang ist der Äquator?|40075|Kilometer
+Wie weit ist der Mond im Durchschnitt entfernt?|384400|Kilometer
+Wie viele Monate ist ein Elefant ungefähr trächtig?|22|Monate
+Wie viele Zähne hat ein ausgewachsener Hund?|42|Zähne
+Wie viele Halswirbel hat eine Giraffe?|7|Halswirbel
+Wie viele Punkte bringt das perfekte Break im Snooker?|147|Punkte
+In welchem Jahr wurde Coca-Cola erfunden?|1886|Jahr
+In welchem Jahr erschien der erste Duden?|1880|Jahr
+In welchem Jahr kam das erste iPhone in den Handel?|2007|Jahr
+In welchem Jahr bekam Deutschland fünfstellige Postleitzahlen?|1993|Jahr
+In welchem Jahr durften Frauen in Deutschland zum ersten Mal landesweit wählen?|1919|Jahr
+Wie heißt Barbie mit vollem Namen?|Barbara Millicent Roberts
+Wie hieß der Vogel im alten Twitter-Logo?|Larry
+Was verkaufte der IKEA-Gründer schon als Kind?|Streichhölzer
+Was war das erste verkaufte Stück auf eBay?|Ein kaputter Laserpointer
+Was verkaufte Amazon ganz am Anfang?|Bücher
+Was heißt „Volvo“ auf Latein?|Ich rolle
+Was bedeutet „Fjällräven“ auf Schwedisch?|Polarfuchs
+Was bedeutet „Orang-Utan“?|Waldmensch
+Was heißt „Vermicelli“ wörtlich?|Würmchen
+Was heißt „Emoji“ wörtlich?|Bildschriftzeichen
+Wofür war Luftpolsterfolie ursprünglich gedacht?|Als Tapete
+Wofür wurde die Knete Play-Doh ursprünglich benutzt?|Zum Reinigen von Tapeten
+Welchen Nebenjob hatte Papst Franziskus in jungen Jahren?|Türsteher
+Was wurde 1911 aus dem Louvre gestohlen?|Die Mona Lisa
+Wen wollte Kaiser Caligula der Legende nach zum Konsul machen?|Sein Pferd
+Was gab die NASA 1977 den Voyager-Sonden mit ins All?|Goldene Schallplatten
+Woraus waren die Oscars während des Zweiten Weltkriegs?|Aus bemaltem Gips
+Welches Instrument spielte Albert Einstein?|Geige
+Was steckt absichtlich im sardischen Käse Casu Marzu?|Lebende Maden
+Was ist „Surströmming“ aus Schweden?|Vergorener Hering
+Welche Tiere gibt es auf den Falklandinseln viel häufiger als Menschen?|Schafe
+Welches Fabelwesen ziert die Flagge von Wales?|Ein roter Drache
+Welche Waffe ist auf der Flagge von Mosambik zu sehen?|Ein Sturmgewehr
+Wovor hat man bei Triskaidekaphobie Angst?|Vor der Zahl 13`.split('\n');
 
 /* Garlic Phone: Ideen für den ersten Satz */
 const GARIDEE = `Ein Pinguin im Fitnessstudio
