@@ -1788,3 +1788,173 @@ Erdbeere und Spargel heiraten
 Ein Vogel verpasst den Flug
 Käse flieht vor Mäusen
 Ein Muskelprotz weint beim Zwiebelschneiden`;
+/* Kauderwelsch: Lautsalat|Lösung|Tipp|Spruch */
+const KAUD = `gahdof felsa lahd|Kartoffelsalat|Fehlt auf keiner Grillparty|Omas ist trotzdem besser.
+schwi germ uddar|Schwiegermutter|Gibt es zur Hochzeit dazu|Umtausch ausgeschlossen.
+wai nachds mah gd|Weihnachtsmarkt|Kalt draußen, warm in der Tasse|Nur einen. Pro Bude.
+schdau bsau gah|Staubsauger|Der Feind jeder Katze|Hat schon drei Socken auf dem Gewissen.
+gühl schrang dühr|Kühlschranktür|Geht nachts von allein auf|Vielleicht liegt jetzt was Neues drin.
+dobbl deh gah|Doppeldecker|Eine Etage mehr|Oben sitzen die Coolen.
+ahn ruhf behand wohrda|Anrufbeantworter|Spricht nach dem Piep|Hinterlassen hat da seit 2009 keiner was.
+fuhs balwelt mais dah schafd|Fußballweltmeisterschaft|Alle vier Jahre|Plötzlich 80 Millionen Trainer.
+kran kenwah gen|Krankenwagen|Macht laut Platz|Tatütata.
+schog goh lah denn kuh chehn|Schokoladenkuchen|Braun und süß|Ein kleines Stück. Noch eins.
+gumm ihb ärchn|Gummibärchen|Die Weißen bleiben übrig|Kopf zuerst.
+schbih gehl ai|Spiegelei|Frühstück aus der Pfanne|Sieht sich selbst gar nicht.
+prahd wuhrs dbuh deh|Bratwurstbude|Riecht man drei Straßen weiter|Mit Senf, bitte.
+foi ahw ehr audoh|Feuerwehrauto|Rot und eilig|Der Kindheitstraum auf Rädern.
+ged rängge audo mahd|Getränkeautomat|Schluckt Münzen|Und behält die Cola.
+mohn dahk moh gehn|Montagmorgen|Kommt jede Woche und keiner hat ihn eingeladen|Schon wieder?
+schdeu ahr klehr ungg|Steuererklärung|Einmal im Jahr|Mach ich morgen.
+rohld rebb eh|Rolltreppe|Rechts stehen, links gehen|Sport für Faule.
+zah nahr dsdeh mihn|Zahnarzttermin|Mund auf|Ich putze immer. Wirklich.
+füh rah schain brüh fungg|Führerscheinprüfung|Erst mal Spiegel einstellen|Rechts vor links gilt auch für dich.
+schlahf mü zeh|Schlafmütze|Trägt man auf dem Kopf oder ist man selbst|Nur noch fünf Minuten.
+gloh bah bier roh leh|Klopapierrolle|Merkt man erst, wenn sie leer ist|Wer hat die letzte genommen?
+ailehg en dewoll milchsau|Eierlegende Wollmilchsau|Kann einfach alles|Steht in jeder Stellenanzeige.
+ig glaub mainsch wain faifd|Ich glaub, mein Schwein pfeift|Tierisch verwundert|Musikalisch, das Vieh.
+doh mahd nau fdeh nau gehn|Tomaten auf den Augen|Rotes Gemüse am falschen Platz|Steht doch direkt vor dir.
+dahl ihg dehr hunn dbeg rahbn|Da liegt der Hund begraben|Tierischer Kern der Sache|Armer Bello.
+ahl ess hahd ainen deh|Alles hat ein Ende|Nur die Wurst hat zwei|Tiefer wird es heute nicht mehr.
+ähn dlih chfai ah bähnd|Endlich Feierabend|Stift fallen lassen|Handy aus, Chef weg.
+gai nehah nungg|Keine Ahnung|Schulterzucken|Frag wen anders.
+guhd ehn rudsch|Guten Rutsch|Einmal im Jahr, ganz am Ende|Aber bitte nicht wörtlich.
+froh esn eue sjah|Frohes neues Jahr|Mitternacht, alle umarmen sich|Bis März darf man das sagen.
+prohsd neu jah|Prost Neujahr|Anstoßen um zwölf|Gute Vorsätze ab morgen.
+dsumm woh lsain|Zum Wohlsein|Gläser hoch|In die Augen schauen!
+geh schihr schbü lah|Geschirrspüler|Zwei räumen ein, einer räumt um|Das passt noch rein.
+wah schmah schih neh|Waschmaschine|Dreht sich im Keller|Aus zwei Socken wird eine.
+sogg ehn schuh blahdeh|Sockenschublade|Lauter Singles|Irgendwo ist der zweite.
+reh gehn schirrm|Regenschirm|Lässt man immer in der Bahn liegen|Scheint, sobald man ihn dabeihat.
+sohn enk rehm eh|Sonnencreme|Der Rücken fehlt immer|Riecht nach Urlaub.
+uhr lauhb sfoh doh|Urlaubsfoto|Füße, Strand, Meer|Hier sind noch 400 davon.
+hahn duch auf dehr lieh geh|Handtuch auf der Liege|Sechs Uhr morgens am Pool|Besetzt ist besetzt.
+bomm ess schrahn geh|Pommesschranke|Rot-weiß|Macht mal Mittag.
+gäh seh fohn düh|Käsefondue|Brot am Spieß|Wer es verliert, muss abwaschen.
+schbah gedi ais|Spaghettieis|Sieht herzhaft aus, ist es aber nicht|Mit Parmesan aus Schokolade.
+bih ahg ahrt en|Biergarten|Kastanien und Bänke|Noch eine Maß und dann heim.
+krill dsan geh|Grillzange|Zweimal klicken, dann greifen|Wer sie hält, hat das Sagen.
+zwih behl kuh chehn|Zwiebelkuchen|Schmeckt im Herbst|Danach bitte lüften.
+abb fehl schdru dehl|Apfelstrudel|Mit Vanillesoße|Österreich lässt grüßen.
+rüh rahai|Rührei|Misslungenes anderes Gericht aus der Pfanne|Sollte eigentlich ein Omelett werden.
+oh sdah hah seh|Osterhase|Versteckt Sachen und findet sie selbst nicht mehr|Seit wann legt der Eier?
+geh burz dahks kind|Geburtstagskind|Darf heute alles|Und muss trotzdem aufräumen.
+hohch zaiz dohr deh|Hochzeitstorte|Wer die Hand oben hat, gewinnt|Schmeckt nach Marzipan und Streit.
+tahn zschuh leh|Tanzschule|Eins, zwei, Wiegeschritt|Aua, mein Fuß.
+lah gah foi ah|Lagerfeuer|Knistert und riecht zwei Tage nach|Einer hat immer eine Gitarre dabei.
+schlah fsagg|Schlafsack|Reißverschluss klemmt|Mensch im Burrito.
+wahn dah schuh eh|Wanderschuhe|Machen Blasen|Der Weg war als leicht markiert.
+sel bah schulld|Selber schuld|Kein Mitleid|Hab ich doch gleich gesagt.
+achdu krüh neh noi neh|Ach du grüne Neune|Farbe und Zahl|Sagt keiner unter 60.
+hahl süh bah kobbf|Hals über Kopf|Verliebt oder gestolpert|Oder beides.
+gahd zehn gloh|Katzenklo|Macht jemanden froh|Du bist dran mit Saubermachen.
+wih soh ihm ahig|Wieso immer ich|Bringt ständig den Müll raus|Weil du gefragt hast.
+woh sinn dmain eschlü sehl|Wo sind meine Schlüssel|Kurz vor dem Losgehen|In der anderen Jacke.
+ihch binn fär dig|Ich bin fertig|Müde oder am Ziel|Sagt man auf der Couch.
+nohch fümf mih nuhdn|Noch fünf Minuten|Der Wecker hat schon geklingelt|Anderthalb Stunden später.
+achd ungg hoh gschban nungg|Achtung Hochspannung|Gelbes Schild mit Blitz|Nicht anfassen. Auch nicht kurz.
+bahn schdaig gahn deh|Bahnsteigkante|Bitte zurücktreten|Vorsicht bei der Einfahrt.
+fehr schbäh dungg|Verspätung|Danke für Ihr Verständnis|Heute nur 45 Minuten.
+audoh bahn auff ahrt|Autobahnauffahrt|Jetzt aber Gas geben|Blinker setzen nicht vergessen.
+pahrg schain audo mahd|Parkscheinautomat|Nimmt keine Scheine und keine Karte|Bin gleich zurück, ehrlich.
+schdrahs sehn bahnhal deh schdäl leh|Straßenbahnhaltestelle|Hier wartet man auf Schienen|Sie fährt gerade weg.
+gugehl schrai bah|Kugelschreiber|Leiht sich jeder, gibt keiner zurück|Klick, klick, klick.
+bü roh glah mah|Büroklammer|Kleiner gebogener Draht|Öffnet jedes SIM-Fach.
+gaff eh pau seh|Kaffeepause|Länger als erlaubt|Ohne läuft hier gar nichts.
+mih dahk schlahf|Mittagsschlaf|Kinder hassen ihn, Erwachsene träumen davon|Nur kurz die Augen zu.
+pahs wohrd fah gehsn|Passwort vergessen|Der Link kommt per Mail|Das neue darf nicht das alte sein.
+weh lahn pahs wohrd|WLAN-Passwort|Erste Frage beim Besuch|Alles klein, ohne Leerzeichen.
+aggu lehr|Akku leer|Ein Prozent|Hat jemand ein Ladekabel?
+nahch tisch lamm peh|Nachttischlampe|Den Schalter findet man im Dunkeln nie|Mach mal aus jetzt.
+bahd ewann ehn rahnd|Badewannenrand|Da steht das Shampoo|Rutschgefahr.
+oh rwuhrm|Ohrwurm|Geht nicht mehr raus|Bitte sehr, bis morgen Abend.
+luhfd gih dahr eh|Luftgitarre|Instrument ohne Gewicht|Du spielst fantastisch.
+dih sgoh guh gehl|Diskokugel|Hängt und glitzert|Die Siebziger haben angerufen.
+gah rah oh geh ahbehnd|Karaokeabend|Text steht auf dem Bildschirm|Noch zwei Bier, dann singe ich.
+wehrw ollf|Werwolf|Nachts wach|Ich war es nicht. Ich schwöre.
+gehsch bähn stahsch loss|Gespensterschloss|Uralt und es spukt|Die Miete ist erstaunlich günstig.
+rih tah rühs dungg|Ritterrüstung|Mode aus Blech|Und wie geht man damit aufs Klo?
+schahds gahr deh|Schatzkarte|Ein X markiert die Stelle|Maßstab: ungefähr.
+schneh balsch lahchd|Schneeballschlacht|Kalt, rund und in den Nacken|Der Gelbe zählt nicht.
+schlih denn fahrd|Schlittenfahrt|Runter geht es schneller als rauf|Bremsen? Welche Bremsen?
+fahr radk eh deh|Fahrradkette|Springt im falschen Moment ab|Danach sind die Finger schwarz.
+schuhb gah reh|Schubkarre|Ein Rad, zwei Griffe|Transportiert Erde und Betrunkene.
+gahrd ehnz werg|Gartenzwerg|Rote Mütze, kein Gehalt|Er beobachtet dich.
+rah sehn mä ah|Rasenmäher|Samstag um acht|Der Nachbar grüßt.
+hänk ehm adde|Hängematte|Zwischen zwei Bäumen|Rein ist leicht, raus ist lustig.
+maul wuhrfs hüh gehl|Maulwurfshügel|Überraschung im Rasen|Papa ist außer sich.
+mehr schwain chehn|Meerschweinchen|Kann weder schwimmen noch grunzen|Quiekt, sobald die Tüte raschelt.
+schill dkröh deh|Schildkröte|Hat ihr Haus dabei|Zahlt keine Miete.
+gahn ihn chehn schdall|Kaninchenstall|Holz, Draht, Karotten|Gestern waren es noch zwei.
+flaisch frehs ehn deh pflahn seh|Fleischfressende Pflanze|Bitte nicht den Finger reinstecken|Vegetarier mag sie auch.
+ehle fahnd imm bohr zell ahn lahdn|Elefant im Porzellanladen|Sehr groß, sehr ungeschickt|Wer es umwirft, bezahlt es.
+hah dschih gehs undhaid|Hatschi Gesundheit|Frage und Antwort|Ab dreimal sagt keiner mehr was.
+gnoh blau chbrohd|Knoblauchbrot|Danach küsst dich keiner|Außer, alle haben es gegessen.
+döh nahmi dahl ehm|Döner mit allem|Und scharf|Drei Uhr nachts, beste Entscheidung.
+gahl deh bih zah|Kalte Pizza|Frühstück am Tag danach|Besser als warm. Fakt.
+wah sah meh lohn eh|Wassermelone|Grün, rot und voller Kerne|Niemand trägt sie gern heim.
+nuh sknah gah|Nussknacker|Beißt für dich|Steht elf Monate im Keller.
+ahd fähnz gahl ändah|Adventskalender|24 Türen|Am dritten schon leer.
+klüh wain schdahnd|Glühweinstand|Heiß, rot und klebrig|Die Tasse nehme ich mit.
+fai ah wehrg|Feuerwerk|Ooooh! Aaaah!|Zehn Minuten Spaß, drei Tage Papier.
+plai gihsn|Bleigießen|Orakel aus dem Löffel|Das ist eindeutig ein Klumpen.
+sähgt kohrg en|Sektkorken|Knallt|Vorsicht, die Lampe!
+rahgl ett|Raclette|Kleine Pfännchen|Nach drei Stunden immer noch hungrig.`.split('\n'), KAUD18 = `wonn neid schdend|One-Night-Stand|Bleibt selten zum Frühstück|Wie hieß er noch gleich?
+hahn dschäl ehn imm bedd|Handschellen im Bett|Klick|Und wo ist jetzt der Schlüssel?
+säggs schbiehl zoig|Sexspielzeug|Batterien nicht enthalten|Summt es hier irgendwo?
+kohn dohm audo mahd|Kondomautomat|Hängt in der Kneipe auf dem Klo|Mit Erdbeergeschmack. Warum auch immer.
+nahgd bah deh schdrahnd|Nacktbadestrand|Keine Taschen|Sonnencreme wirklich überall.
+unn dah hohs eh fah gehsn|Unterhose vergessen|Heute etwas luftiger|Merkt doch keiner.
+schdrih bohgah|Strip-Poker|Wer verliert, dem wird kalt|Zum Glück trage ich vier Socken.
+gnuh dschf legg|Knutschfleck|Schal im Sommer|Ich bin gegen die Tür gelaufen.
+tsungn guhs|Zungenkuss|Kein Kuss für die Oma|Weniger ist mehr, Dieter.
+moh gehn lahdeh|Morgenlatte|Vor dir wach|Guten Morgen, ihr zwei.
+pedd geh schih chdeh|Bettgeschichte|Keine zum Einschlafen|Wir sind nur Freunde.
+drai ah midd dehm nahch bahn|Dreier mit dem Nachbarn|Nicht nur Eier ausleihen|Seitdem grüßt er freundlicher.
+inn dihm rah suhr|Intimrasur|Ruhige Hand nötig|Aua.
+främmd gäng ah|Fremdgänger|Hat zwei Handys|Es ist nicht das, wonach es aussieht.
+kwi gih imm auf zuhk|Quickie im Aufzug|Bis in den dritten Stock|Stockwerk verpasst.
+säggs aufd ehm küh chen disch|Sex auf dem Küchentisch|Bitte danach abwischen|Und hier essen wir morgen.
+poh rnoh samm lungg|Pornosammlung|Der Ordner heißt „Steuer 2014“|Nur wegen der Handlung.
+swing ahgl uhb|Swingerclub|Handtuch mitbringen|Ach, hallo Chef.
+rohd lichd vier tehl|Rotlichtviertel|Hier ist die Ampel immer auf eine Farbe|Ich hab mich nur verlaufen.
+beh hah fär schluhs|BH-Verschluss|Mit einer Hand? Niemals.|Vorne! Der ist vorne!
+schdring dahn gah|Stringtanga|Sehr wenig Stoff|Zahnseide in groß.
+raids wäsch eh|Reizwäsche|Trägt man, um sie nicht lange zu tragen|Vom Wühltisch, aber heiß.
+klahb sauf dehn poh|Klaps auf den Po|Klatsch|Noch mal!
+fähs ehl schbieh leh|Fesselspiele|Pfadfinder sind im Vorteil|Den Knoten kriege ich nicht mehr auf.
+ferr bunn deh nau gehn|Verbundene Augen|Nichts sehen, viel spüren|Bist du das überhaupt?
+lieh behs guh gehln|Liebeskugeln|Rund und keine Schokolade|Das Klackern kommt nicht von mir.
+klaid gehl|Gleitgel|Flutscht|Bitte nicht mit Haargel verwechseln.
+wieh brah dohr|Vibrator|Liegt in der Nachttischschublade|Nur ein Massagegerät. Für den Nacken.
+blü schand schäl ehn|Plüschhandschellen|Meistens rosa|Weich verhaftet.
+nahgg dsäl fih|Nacktselfie|Bitte ohne Gesicht|Und jetzt in der Familiengruppe.
+schmuh dsih geh gehd anng gehn|Schmutzige Gedanken|Passiert alles im Kopf|Deine sehe ich dir gerade an.
+haim lih chah fäh reh|Heimliche Affäre|Überstunden, schon klar|Alle wissen es.
+säggs midd ehm ähgs|Sex mit dem Ex|Wieder von vorn|Das war das letzte Mal. Wie letztes Mal.
+foh geh doi schdah oh gahs muhs|Vorgetäuschter Orgasmus|Oscarreif|Ja. Oh ja. Bist du fertig?
+lahn gehs foh schbiehl|Langes Vorspiel|Eile mit Weile|Bin kurz eingeschlafen.
+mihsi onahrs schdell ungg|Missionarsstellung|Der Klassiker|Kennt sogar der Pfarrer.
+gah mah suh drah|Kamasutra|Buch mit vielen Bildern|Seite 47 und ein Hexenschuss.
+teh leh fohn säggs|Telefonsex|Was hast du gerade an?|Jogginghose und Wollsocken.
+hai seh nahchd|Heiße Nacht|Nicht wegen der Heizung|Fenster auf!
+zuh mihr ohdah zuh dihr|Zu mir oder zu dir|Die Frage um drei Uhr nachts|Zu dir. Bei mir ist nicht aufgeräumt.
+dsih dihg auhs|Zieh dich aus|Sagt der Arzt auch|Socken bitte zuerst.
+fäh füh rah rih schah blihg|Verführerischer Blick|Von unten nach oben|Hast du was im Auge?
+main ähgs schraib dwieh dah|Mein Ex schreibt wieder|„Na, noch wach?“|Nicht antworten. Handy her!
+dih pill eh fah gehsn|Die Pille vergessen|Kleine Tablette, großer Schreck|Wie findest du den Namen Kevin?
+hohch zaids nahchd|Hochzeitsnacht|Nach der Torte|Erst mal Umschläge zählen.
+nahgd inn deh sau nah|Nackt in der Sauna|Heiß, und alle schauen an die Decke|Oh, hallo Frau Müller.
+fähr gahd ahd ah moh gehn|Verkaterter Morgen|Nie wieder Alkohol|Bis Samstag.
+filmm rihs|Filmriss|Der Teil des Abends fehlt|Wessen Schuhe sind das?
+lah däggs ahn dsuhk|Latexanzug|Geht nur mit Puder an|Quietscht beim Hinsetzen.
+lehd ah unnd bai dscheh|Leder und Peitsche|Kein Reitverein|Das Codewort ist Ananas.
+doh mih nah schduh dioh|Domina-Studio|Hier hat die Chefin wirklich das Sagen|Ja, Herrin.
+hai seh öhl mah sah scheh|Heiße Ölmassage|Danach sind die Laken hin|Der Rücken war es gar nicht.
+froind schahfd bluhs|Freundschaft Plus|Kompliziert mit Extras|Einer verliebt sich immer.
+döh dih dohg|Dirty Talk|Schmutzig, aber nur in Worten|Sag das noch mal, aber ohne Lachen.
+nahgd foh doh ahn dehn schäf|Nacktfoto an den Chef|Falscher Chat|Kündigung oder Beförderung?
+dih wän deh sinn dzuh dünn|Die Wände sind zu dünn|Klopf, klopf|Die Nachbarn klatschen schon.
+fahs mih chahn|Fass mich an|Aufforderung mit Körperkontakt|Kalte Hände!
+dih nahch bahn höh rehn ahl ehs|Die Nachbarn hören alles|Morgen im Treppenhaus wird es peinlich|Note: eins minus.
+umm glai deh gah bi neh|Umkleidekabine|Eng, Spiegel, dünner Vorhang|Brauchen Sie da drin noch lange?`.split('\n');
