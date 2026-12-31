@@ -349,7 +349,7 @@ const werwolf = async (zus = '') => { if (!FREI) return ask('Nur über eure Webs
 /* Zurück aus dem Seitenspeicher: Vorhang wieder auf */
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 /* bei jedem Hochladen eins hochzählen */
-const VERSION = '1.36';
+const VERSION = '1.37';
 scr.menu = { cls: '', id: 'menu', music: 'menu', make(el) {
   if (chef() && ra().wahl) { ra().wahl = ''; if (NET.on) NET.send(lage()); }
   const gl = ra() && S.garn && S.garn.phase !== 'ende', n = S.players.length, krn = S.kri.run, rr = S.run.run, tl = ra() ? S.tabn : S.tab.run, gr = ra() ? S.gedn : S.ged.run, lu = S.lug.run && S.lug.run.phase !== 'ende' ? S.lug.run : null, ku = ka() && ka().phase !== 'ende' ? ka() : null;
