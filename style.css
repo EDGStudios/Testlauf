@@ -594,4 +594,7 @@ textarea{width:100%;border:0;border-radius:18px;padding:14px 16px;background:rgb
 .cgit .vorn{z-index:5!important;opacity:1!important}.cgit .vorn b{opacity:1!important;text-decoration:none!important}.cgit.span button:not(.vorn){opacity:.38}.cgit button{transition:opacity .25s,transform .25s cubic-bezier(.2,1.400,.4,1)}.cwel{position:absolute;inset:0;border-radius:11px;border:3px solid #ffe6a0;opacity:0;pointer-events:none}
 .cgit .mein{animation:cschweb 1.500s ease-in-out infinite}@keyframes cschweb{0%,100%{transform:scale(1.06)}50%{transform:scale(1.06) translateY(-3px)}}
 .cod .foot .csicht{min-height:40px;padding-top:6px;padding-bottom:6px;font-size:15px}
+/* ---------- Ton aus ---------- */
+.tonk svg{width:24px;height:24px}.tonk .aus,.stumm .tonk .an{display:none}.stumm .tonk .aus{display:inline}.stumm .tonk{color:#ff9a8a}.bar>.tonk{margin-left:auto}.bar:has(.tonk) .tmb{margin-right:0}.tonk.frei{position:absolute;right:14px;top:calc(var(--st) + 10px);z-index:9}.phead{position:relative}.phead .tonk{position:absolute;left:calc(50% + 47px);top:calc(var(--st) + 12px);width:40px;height:40px}
+@media(max-width:400px){.mre{gap:5px}.mre .ic{width:40px;height:40px}#mtop .plp .stack>:nth-child(n+4){display:none}}@media(max-width:350px){.phead .tonk{width:34px;height:34px}#mtop{padding-left:10px;padding-right:10px}#mtop .plp .stack>:nth-child(n+3){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

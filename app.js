@@ -20,7 +20,7 @@ const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Gespeicherter Stand ---------- */
 const KEY = 'buehnefrei1';
-const S = { players: [], vol: 80, ton: 2, sfx: true, hap: true, used: {},
+const S = { players: [], stumm: false, vol: 80, ton: 2, sfx: true, hap: true, used: {},
   imp: { count: 1, cats: Object.keys(WORDS), hint: true, time: 3, score: {}, mode: 'wort', v: 0 },
   tab: { teams: 2, names: ['Haus Rabe', 'Haus Wolf', 'Haus Natter', 'Haus Eule'], sec: 60, goal: 25, kinds: ['say', 'mime', 'draw', 'one', 'laut', 'quiz'], adult: false, run: null, v: 0 },
   run: { mode: 'trink', lv: [1, 2], len: 45, run: null }, own: { imp: '', run: '' },
@@ -68,7 +68,7 @@ const roh = {}; /* Dateien schon vor dem ersten Tippen holen */
 const hol = n => roh[n] = roh[n] || fetch(`a/${n}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(e => { delete roh[n]; throw e; });
 function load(n) { if (!buf[n]) buf[n] = hol(n).then(b => new Promise((ok, no) => { const p = ac.decodeAudioData(b.slice(0), ok, no); if (p && p.catch) p.catch(no); })).catch(() => { delete buf[n]; return null; }); return buf[n]; }
 const mVol = () => (S.vol / 100) ** 1.5 * 2.6;
-const vol = () => { if (ac) { musicBus.gain.setTargetAtTime(mVol(), ac.currentTime, .05); sfxBus.gain.value = S.sfx ? 1 : 0; } if (tag) { tag.volume = Math.min(1, S.vol / 100); S.vol ? tag.play().catch(() => {}) : tag.pause(); } };
+const vol = () => { if (S.stumm) return; if (ac) { musicBus.gain.setTargetAtTime(mVol(), ac.currentTime, .05); sfxBus.gain.value = S.sfx ? 1 : 0; } if (tag) { tag.volume = Math.min(1, S.vol / 100); S.vol ? tag.play().catch(() => {}) : tag.pause(); } };
 function baue() { /* Musik und Geräusche laufen durch einen Begrenzer: laut genug fürs Handy, ohne zu verzerren */
   const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
@@ -76,8 +76,18 @@ function baue() { /* Musik und Geräusche laufen durch einen Begrenzer: laut gen
   musicBus = ac.createGain(); sfxBus = ac.createGain(); musicBus.connect(lim); sfxBus.connect(lim); musicBus.gain.value = 0; vol(); curM = null; FX.forEach(n => load('s_' + n)); music(wantM, true);
 }
 /* Ein stiller Ton im Hintergrund, damit das iPhone auch bei stummgeschalteter Klingel spielt */
-function stille() { if (!iOS || still) return; const n = 4000, d = new Uint8Array(44 + n), v = new DataView(d.buffer), w = (o, t) => [...t].forEach((c, i) => d[o + i] = c.charCodeAt(0)); w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); d.fill(128, 44); let b = ''; d.forEach(x => b += String.fromCharCode(x)); still = new Audio('data:audio/wav;base64,' + btoa(b)); still.loop = true; still.setAttribute('playsinline', ''); still.play().catch(() => { still = null; }); }
+function stille() { if (!iOS || still || S.stumm || document.hidden) return; const n = 4000, d = new Uint8Array(44 + n), v = new DataView(d.buffer), w = (o, t) => [...t].forEach((c, i) => d[o + i] = c.charCodeAt(0)); w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); d.fill(128, 44); let b = ''; d.forEach(x => b += String.fromCharCode(x)); still = new Audio('data:audio/wav;base64,' + btoa(b)); still.loop = true; still.setAttribute('playsinline', ''); still.play().catch(() => { still = null; }); }
+/* Audio-Element ganz loslassen, sonst zeigt der Sperrbildschirm es weiter als laufende Musik */
+const tonWeg = a => { if (!a) return; try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) {} };
+function tonAus() { const a = ac; ac = null; curM = null; tonT = 0; if (a) try { const p = a.close(); p && p.catch && p.catch(() => {}); } catch (e) {} tonWeg(still); still = null; tonWeg(tag); tag = null; for (const k in buf) delete buf[k]; try { if (navigator.mediaSession) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; } } catch (e) {} try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {} }
+const TONK = `<button class="ic tonk" data-ton="1" aria-label="Ton aus" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z" fill="currentColor" fill-opacity=".25"/><path class="an" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="aus" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>`;
+const tonBild = () => { document.documentElement.classList.toggle('stumm', S.stumm); $$('[data-ton]').forEach(b => { b.setAttribute('aria-pressed', S.stumm); b.setAttribute('aria-label', S.stumm ? 'Ton an' : 'Ton aus'); }); };
+function stummen(an) { S.stumm = an; if (an) tonAus(); else { if (!S.vol && !S.sfx) { S.vol = 80; S.sfx = true; } unlock(); } save(); tonBild(); }
+addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ton]'); if (!b) return; e.stopPropagation(); e.preventDefault(); hap(10); stummen(!S.stumm); toast(S.stumm ? 'Ton aus auf diesem Handy' : 'Ton an'); }, true);
+/* der Knopf kommt in jede obere Leiste, ohne Leiste schwebt er oben rechts */
+const tonRein = el => { const b = $('.bar', el), h = $('.phead', el), q = document.createElement('template'); q.innerHTML = TONK; const k = q.content.firstChild; if (el.id === 'menu') { const z = $('.mre', el); k.classList.add('glass'); z && z.append(k); } else if (b) { const l = b.lastElementChild; if (l && l.matches('.kbr')) l.prepend(k); else if (l && !l.matches('.mid,.back,[data-a=quit]')) { l.before(k); if (l.matches('span:empty')) l.remove(); } else b.append(k); } else if (h) h.append(k); else { k.classList.add('frei'); el.append(k); } tonBild(); };
 function unlock() {
+  if (S.stumm) return;
   if (!ac) baue(); stille(); if (!ac) return ersatz(wantM);
   if (ac.state !== 'running') ac.resume().catch(() => {});
   const now = Date.now(); if (now - tonT < 4000) return; tonT = now; const t0 = ac.currentTime, alt = ac; /* Läuft die Uhr nicht, hängt der Ton: neu aufbauen */
@@ -86,10 +96,10 @@ function unlock() {
 /* Notfalls spielt ein ganz normales Audio-Element die Musik */
 function ersatz(n) { if (tag && tag.n === n) return tag.play().catch(() => {}); if (tag) tag.pause(); tag = new Audio(`a/${n}.mp3`); tag.n = n; tag.loop = true; tag.setAttribute('playsinline', ''); tag.volume = Math.min(1, S.vol / 100); if (S.vol) tag.play().catch(() => {}); }
 ['touchend', 'pointerup', 'click', 'keydown'].forEach(t => addEventListener(t, unlock, { capture: true, passive: true }));
-document.addEventListener('visibilitychange', () => { if (document.hidden) { ac && ac.suspend().catch(() => {}); still && still.pause(); tag && tag.pause(); } else { ac && ac.resume().catch(() => {}); still && still.play().catch(() => { still = null; }); tag && S.vol && tag.play().catch(() => {}); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { ac && ac.suspend().catch(() => {}); tonWeg(still); still = null; tag && tag.pause(); } else if (!S.stumm) { ac && ac.resume().catch(() => {}); ac && stille(); tag && S.vol && tag.play().catch(() => {}); } });
 async function music(n, force) {
-  if (n === wantM && !force) return; wantM = n; if (!ac) { if (tag) ersatz(n); return; }
-  const A = ac, b = await load(n); if (A !== ac || wantM !== n || (curM && curM.n === n)) return; if (!b) return ersatz(n); if (tag) { tag.pause(); tag = null; }
+  if (n === wantM && !force) return; wantM = n; if (S.stumm) return; if (!ac) { if (tag) ersatz(n); return; }
+  const A = ac, b = await load(n); if (A !== ac || wantM !== n || (curM && curM.n === n)) return; if (S.stumm) return; if (!b) return ersatz(n); if (tag) { tag.pause(); tag = null; }
   const old = curM, g = ac.createGain(), s = ac.createBufferSource(), t = ac.currentTime;
   s.buffer = b; s.loop = true; s.loopStart = .12; s.loopEnd = Math.min(b.duration, .12 + LOOP[n]); s.connect(g); g.connect(musicBus);
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .5); s.start(0, .12); curM = { n, s, g };
@@ -97,8 +107,8 @@ async function music(n, force) {
 }
 function duck(sec) { if (!curM || !ac) return; const g = curM.g.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(.22, t, .08); g.setTargetAtTime(1, t + sec, .4); }
 async function sfx(n, gain = 1) { if (!ac || !S.sfx) return; const b = await load('s_' + n); if (!b || !ac) return; const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = gain; s.buffer = b; s.connect(g); g.connect(sfxBus); s.start(); }
-const tonStand = () => !S.vol ? 'Musik steht auf null. Schieb den Regler nach rechts.' : tag ? 'Musik läuft im einfachen Modus.' : !ac ? 'Tippe auf „Ton neu starten“.' : ac.state !== 'running' ? 'Der Browser hält den Ton an. Tippe auf „Ton neu starten“.' : curM ? 'Nichts zu hören? Drück die Lauter-Taste.' : 'Musik wird geladen.';
-function tonNeu() { try { ac && ac.close(); } catch (e) {} ac = null; curM = null; if (still) still.pause(); still = null; if (tag) tag.pause(); tag = null; for (const k in buf) delete buf[k]; tonT = 0; if (S.vol < 40) S.vol = 80; save(); unlock(); }
+const tonStand = () => S.stumm ? 'Der Ton ist auf diesem Handy ganz aus.' : !S.vol ? 'Musik steht auf null. Schieb den Regler nach rechts.' : tag ? 'Musik läuft im einfachen Modus.' : !ac ? 'Tippe auf „Ton neu starten“.' : ac.state !== 'running' ? 'Der Browser hält den Ton an. Tippe auf „Ton neu starten“.' : curM ? 'Nichts zu hören? Drück die Lauter-Taste.' : 'Musik wird geladen.';
+function tonNeu() { S.stumm = false; tonBild(); try { ac && ac.close(); } catch (e) {} ac = null; curM = null; if (still) still.pause(); still = null; if (tag) tag.pause(); tag = null; for (const k in buf) delete buf[k]; tonT = 0; if (S.vol < 40) S.vol = 80; save(); unlock(); }
 let hapBusy = false;
 function hap(ms = 8) { if (!S.hap) return; if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } else { hapBusy = true; $('#hap').click(); hapBusy = false; } }
 let wl = null; async function awake(on) { try { if (on && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => wl = null); } else if (!on && wl) { wl.release(); wl = null; } } catch (e) {} }
@@ -133,7 +143,7 @@ const AMB = `<div class="amb" aria-hidden="true"><i class="nb1"></i><i class="nb
 const scr = {}; /* Name -> {cls, back, music, make(el, p)} */
 function build(name, p = {}) {
   const d = scr[name], el = document.createElement('section'); el.className = 'scr ' + d.cls; el.id = d.id || '';
-  const o = { name, p, el, d }; o.off = d.make(el, p, o) || null; if (name !== 'menu') el.insertAdjacentHTML('beforeend', AMB); return o;
+  const o = { name, p, el, d }; o.off = d.make(el, p, o) || null; tonRein(el); if (name !== 'menu') el.insertAdjacentHTML('beforeend', AMB); return o;
 }
 const enter = o => { if (S.wo !== o.name && !(o.name === 'menu' && !stack[1] && !S.wob)) { S.wo = o.name; save(); } if (o.d.music) music(o.d.music); const s = $('.scroll', o.el), b = $('.bar', o.el); if (s && b) s.onscroll = () => b.classList.toggle('on', s.scrollTop > 150); o.d.shown && o.d.shown(o.el, o.p); };
 /* Auftritt einer neuen Seite: Bild springt auf, Titel leuchtet ein, Zeilen klappen nach */
@@ -291,7 +301,7 @@ function playersSheet(done) {
 }
 function soundSheet() {
   sheet('Ton', `<p class="cap">Musik</p><div class="grp"><div class="li"><input type="range" id="vol" min="0" max="100" value="${S.vol}" style="--v:${S.vol}%" aria-label="Musiklautstärke"></div></div><div class="grp">${sw('sfx', 'Soundeffekte', '', S.sfx)}${sw('hap', 'Vibration', '', S.hap)}</div><p class="cap" id="tst" role="status" style="line-height:1.4"></p><button class="btn2" data-a="neu">Ton neu starten</button>${FREI ? '<button class="btn2" data-a="teil" style="margin-top:10px">App mit Freunden teilen</button>' : '<div style="display:grid;place-items:center;margin-top:12px"><claude-share></claude-share></div>'}`, s => { const t = $("#tst", s), iv = setInterval(() => { if (!s.isConnected) return clearInterval(iv); t.textContent = tonStand(); }, 400); t.textContent = tonStand();
-    $('#vol', s).oninput = e => { S.vol = +e.target.value; e.target.style.setProperty('--v', S.vol + '%'); vol(); save(); }; on(s, { teil: async () => { const u = location.href.split(/[?#]/)[0]; try { if (navigator.share) await navigator.share({ title: 'Umbra', url: u }); else { await navigator.clipboard.writeText(u); toast('Link kopiert'); } } catch (e) {} }, neu: () => { tonNeu(); const v = $('#vol', s); v.value = S.vol; v.style.setProperty('--v', S.vol + '%'); setTimeout(() => sfx('ok'), 700); }, sfx: b => { S.sfx = flip(b); vol(); save(); }, hap: b => { S.hap = flip(b); save(); } }); });
+    $('#vol', s).oninput = e => { S.vol = +e.target.value; if (S.stumm && S.vol) stummen(false); e.target.style.setProperty('--v', S.vol + '%'); vol(); save(); }; on(s, { teil: async () => { const u = location.href.split(/[?#]/)[0]; try { if (navigator.share) await navigator.share({ title: 'Umbra', url: u }); else { await navigator.clipboard.writeText(u); toast('Link kopiert'); } } catch (e) {} }, neu: () => { tonNeu(); const v = $('#vol', s); v.value = S.vol; v.style.setProperty('--v', S.vol + '%'); setTimeout(() => sfx('ok'), 700); }, sfx: b => { S.sfx = flip(b); vol(); save(); }, hap: b => { S.hap = flip(b); save(); } }); });
 }
 const quitAsk = (t = 'Runde beenden?') => ask(t, 'Diese Runde wird nicht gewertet.', [['Beenden', () => pop('curtain')], ['Weiterspielen', null, 1]]);
 const need = (n, f) => { if (S.players.length >= n) return true; playersSheet(() => { refresh(top()); if (S.players.length >= n) setTimeout(f, 420); }); return false; };
@@ -349,7 +359,7 @@ const werwolf = async (zus = '') => { if (!FREI) return ask('Nur über eure Webs
 /* Zurück aus dem Seitenspeicher: Vorhang wieder auf */
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 /* bei jedem Hochladen eins hochzählen */
-const VERSION = '1.38';
+const VERSION = '1.39';
 scr.menu = { cls: '', id: 'menu', music: 'menu', make(el) {
   if (chef() && ra().wahl) { ra().wahl = ''; if (NET.on) NET.send(lage()); }
   const gl = ra() && S.garn && S.garn.phase !== 'ende', n = S.players.length, krn = S.kri.run, rr = S.run.run, tl = ra() ? S.tabn : S.tab.run, gr = ra() ? S.gedn : S.ged.run, lu = S.lug.run && S.lug.run.phase !== 'ende' ? S.lug.run : null, ku = ka() && ka().phase !== 'ende' ? ka() : null;
@@ -619,7 +629,7 @@ scr.tabRaum = { cls: 'tab', music: 'tabu', make(el) {
       const strip = $('.reel div', B); if (!erst || strip.dataset.k === tKey(r)) return auf(); strip.dataset.k = tKey(r); foot(''); walze(el, strip, r.kinds, r.k).then(auf); return; }
     el.style.setProperty('--acc', r.phase === 'brett' ? '' : KC[r.k]); el.dataset.k = r.k || '';
     if (r.phase === 'spiel') { const K = KIND[r.k], w = r.karten[A.idx % r.karten.length], [wort, rest = ''] = w.split('|'), geg = !mit && mt >= 0, bl = r.k === 'draw';
-      if (erst || !$('.phead', B)) { B.innerHTML = `<div class="phead"><span class="wer1">${av(P(r.ak), 46)}<small>${nm(r.ak)}</small></span>${ringH(76, r.sec)}<div class="n"><span id="pt">${A.pts}</span><small>Punkte</small></div></div><div class="deck"></div>`; lz = A.log.length; if (A.cd) cd(t.col); }
+      if (erst || !$('.phead', B)) { B.innerHTML = `<div class="phead"><span class="wer1">${av(P(r.ak), 46)}<small>${nm(r.ak)}</small></span>${ringH(76, r.sec)}<div class="n"><span id="pt">${A.pts}</span><small>Punkte</small></div>${TONK}</div><div class="deck"></div>`; tonBild(); lz = A.log.length; if (A.cd) cd(t.col); }
       const D = $('.deck', B), h = bl ? `<div class="paper seh"><canvas></canvas>${geg ? `<b class="peek">${esc(wort)}</b>` : ''}${A.a ? '' : `<p class="leer">${nm(r.ak)} liest das Wort …</p>`}</div>` : geg ? (r.k === 'say' ? `<div class="tc"><header><h2 style="font-size:${fit(wort, 46, 300)}px">${esc(wort)}</h2></header><ul>${rest.split(',').map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>` : r.k === 'quiz' ? `<div class="tc quiz"><header><h2>${esc(wort)}</h2></header><div><small>Antwort</small><b>${esc(rest)}</b></div></div>` : `<div class="tc solo">${kbild(r.k)}<h2 style="font-size:${fit(wort, 44, 290)}px">${esc(wort)}</h2></div>`) : `<div class="tc rate">${kbild(r.k)}<h2 style="font-size:${r.k === 'quiz' ? 24 : 32}px">${r.k === 'quiz' ? esc(wort) : mit ? 'Ratet laut!' : 'Zuschauen'}</h2><p>${K.n}</p></div>`;
       const altK = D.lastElementChild; D.innerHTML = h; const c = D.lastElementChild; anim(c, altK ? [{ transform: 'translateY(26px) scale(.92)', opacity: .3 }, { transform: 'none', opacity: 1 }] : [{ opacity: 0 }, { opacity: 1 }], SP.soft);
       if (erst) foot(geg && (r.k === 'say' || r.k === 'one') ? `<button class="btn rot" data-a="tabu">${r.k === 'say' ? 'Tabu! −1' : 'Regelbruch! −1'}</button>` : `<p class="fuss">${geg ? 'Verratet nichts' : ''}</p>`); const tb = $('[data-a=tabu]', F); if (tb) tb.disabled = false; if (bl) blatt(c); uhr(); iv = setInterval(uhr, 100); return; }
